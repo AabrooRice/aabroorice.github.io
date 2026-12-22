@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aabroo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aabroo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F5F5F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181A" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{color-scheme:light dark;--bg:#F5F5F2;--ink:#202124;--muted:#6b6b66;--accent:#A8452C}
+  @media (prefers-color-scheme: dark){:root{--bg:#17181A;--ink:#F0EEE9;--muted:#9a9890;--accent:#D0694C}}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;box-sizing:border-box;text-align:center}
+  img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+  h1{margin:0;font:400 34px/1.1 "Instrument Serif",Georgia,serif;letter-spacing:.2px}
+  p{margin:0;color:var(--muted);max-width:320px}
+  a.btn{display:inline-block;margin-top:6px;padding:13px 22px;border-radius:14px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+  .steps{font-size:14px}
+  .bar{width:120px;height:3px;border-radius:3px;background:rgba(127,127,127,.2);overflow:hidden}
+  .bar i{display:block;height:100%;width:40%;background:var(--accent);border-radius:3px;animation:s 1s ease-in-out infinite}
+  @keyframes s{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+</style>
+</head>
+<body>
+<main>
+  <img src="apple-touch-icon.png" alt="">
+  <h1>Aabroo</h1>
+  <div id="open" hidden><div class="bar"><i></i></div></div>
+  <div id="install" hidden>
+    <p class="steps">To add the app to your iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p>
+    <p style="margin-top:14px"><a class="btn" id="go" href="#">Open the app</a></p>
+  </div>
+</main>
+<script>
+  // The app itself lives on Google Apps Script. This page only gives it a home-screen icon and name.
+  var APP = 'https://script.google.com/macros/s/AKfycbyz6rsVXicx3t3Wm0RRx3s-PetDkn_POVpXrJImQnxCZh7eHpbs7AdB7RSEwx0Byjiy4w/exec';
+  document.getElementById('go').href = APP;
+  var launched = window.navigator.standalone === true
+    || window.matchMedia('(display-mode: standalone)').matches
+    || /[?&]launch=1/.test(location.search);
+  if (launched) { document.getElementById('open').hidden = false; location.replace(APP); }
+  else { document.getElementById('install').hidden = false; }
+</script>
+</body>
+</html>
