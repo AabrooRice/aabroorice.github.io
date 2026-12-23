@@ -784,6 +784,19 @@ a.lk{color:var(--accent);cursor:pointer;font-weight:600;white-space:nowrap}
 @media(max-width:400px){.ofc .three:has([data-f=date]){grid-template-columns:1fr 1fr}.ofc .three:has([data-f=date])>:first-child{grid-column:1/-1}}
 @media(max-width:899px) and (max-height:740px){.sheet .ftot{padding:10px 14px 9px}.sheet .ftot .v{font-size:25px}.sheet .ftot .pp{margin-top:3px;padding-top:6px}.sheet .hd h3{font-size:24px}}
 [data-theme=dark]{color-scheme:dark}[data-theme=light]{color-scheme:light}
+
+/* round 18 */
+.f>span[data-tag]::after{content:" · " attr(data-tag);color:var(--due);font-weight:700}
+.ofc.lock{pointer-events:none;opacity:.55;transition:opacity .2s}
+.okbox.wait{background:var(--dueBg);color:var(--due)}
+#cfSt:empty{display:none}#cfSt{margin:-4px 2px 10px}
+.cfacts b.late{color:var(--due)}
+.sync.off{top:auto;bottom:calc(env(safe-area-inset-bottom) + 96px);right:auto;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:auto;cursor:pointer;color:var(--due);padding:10px 15px}
+.sync.off i{animation:none;background:var(--due)}
+@media(min-width:900px){.sync.off{bottom:22px}}
+.sec a{padding:14px 6px;margin:-14px -6px}
+.buyf select{min-height:40px;margin:-4px 0}
+.row a.btn[aria-label]{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -876,8 +889,12 @@ const ICON={
 ICON.order=ICON.orders; ICON.client=ICON.clients;
 const LOGO=(s=34,dark)=>`<svg width="${s}" height="${s*96/84}" viewBox="0 0 84 96"><ellipse cx="28" cy="50" rx="10" ry="44" transform="rotate(18 28 50)" fill="#A8452C"/><ellipse cx="56" cy="50" rx="10" ry="44" transform="rotate(-18 56 50)" fill="${dark?'#F2F1EE':'currentColor'}"/><ellipse cx="42" cy="62" rx="5" ry="16" transform="rotate(90 42 62)" fill="#D9C7A3"/></svg>`;
 
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.toggle('tk',/saved|recorded|marked delivered|up to date/i.test(t)&&!/could not|only/i.test(t));e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.toggle('tk',/saved|recorded|marked delivered|up to date/i.test(t)&&!/could not|only/i.test(t));e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),/could not|check |still saving|earlier try/i.test(t)?5000:2200)}
 function call(fn,...args){return window.__GATE.call(fn,args)}
+/* every save is counted, so figures fetched before a save can never replace newer ones */
+let WSEQ=0, WBUSY=0, RDUE=0;
+{ const raw=call; call=(fn,...a)=>{ if(!/^app(Save|Set|Delete|Cancel|New)/.test(fn)||fn==='appSetPref') return raw(fn,...a);
+  WSEQ++; WBUSY++; return raw(fn,...a).finally(()=>{ WSEQ++; if(--WBUSY<=0){ WBUSY=0; if(RDUE){ RDUE=0; setTimeout(()=>refresh(true),60); } } }); }; }
 
 /* ===================== data helpers ===================== */
 const LS={get(k,d){try{const v=localStorage.getItem('aab_'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('aab_'+k,v)}catch(e){}}};
@@ -901,8 +918,8 @@ function stChip(st,late){
   if(st==='Due')return '<span class="chip c-due">Due</span>';
   return `<span class="chip c-mute">${esc(st||'—')}</span>`;
 }
-function whenLabel(d){ if(!d)return ''; const n=days(d,D.today); if(n===0)return 'Today'; if(n===1)return 'Tomorrow'; if(n>1)return 'In '+n+' days'; return Math.abs(n)+(n===-1?' day':' days')+' late'; }
-function whenChip(d){ if(!d)return ''; const n=days(d,D.today); return `<span class="chip ${n<0?'c-over':n<=2?'c-due':'c-mute'}">${whenLabel(d)}</span>`; }
+function whenLabel(d){ if(!d)return ''; const n=days(d,D.today); if(n===0)return 'Today'; if(n===1)return 'Tomorrow'; if(n>1)return 'In '+n+' days'; return 'Due '+Math.abs(n)+(n===-1?' day':' days')+' ago'; }
+function whenChip(d){ if(!d)return ''; const n=days(d,D.today); return `<span class="chip ${n<=2?'c-due':'c-mute'}">${whenLabel(d)}</span>`; }
 function waNum(p){ let d=String(p||'').replace(/\D/g,''); if(!d)return ''; if(d.startsWith('00'))d=d.slice(2); if(d.startsWith('0'))d='92'+d.slice(1); else if(d.length===10&&d.startsWith('3'))d='92'+d; return d; }
 function telNum(p){ let d=String(p||'').replace(/[^\d+]/g,''); if(/^3\d{9}$/.test(d))d='0'+d; else if(/^923\d{9}$/.test(d))d='+'+d; return d; }
 function phoneShow(p){ const d=telNum(p); return d.replace(/^(03\d{2})(\d{7})$/,'$1 $2'); }
@@ -1317,7 +1334,7 @@ VIEWS.clients=()=>{
 function clientRow(c){
   const SK=SORT.clients; const u=num(c['Balance'])/limitOf(c); const p=payDay(c['Shop name']); const pd=p&&p.d>=0&&!p.last?`<b class="dw dw${p.d}">${DOWS[p.d]}</b>`:'';
   const main=SK==='Most profitable'?num(c['Gross profit']):SK==='Most billed'?num(c['Billed']):num(c['Balance']);
-  const sub=num(c['Overdue'])>0?`<em class="bad">${rsk(c['Overdue'])} overdue</em>`:SK==='Most profitable'||SK==='Most billed'?`<em>owes ${rsk(c['Balance'])}</em>`:c['Next collection']&&num(c['Balance'])>0?`<em class="${days(c['Next collection'],D.today)<0?'bad':days(c['Next collection'],D.today)<=2?'pendt':''}">${esc(whenLabel(c['Next collection']))}</em>`:num(c['Balance'])>0?'':'<em class="ok">Settled</em>';
+  const sub=num(c['Overdue'])>0?`<em class="bad">${rsk(c['Overdue'])} overdue</em>`:SK==='Most profitable'||SK==='Most billed'?`<em>owes ${rsk(c['Balance'])}</em>`:c['Next collection']&&num(c['Balance'])>0?`<em class="${days(c['Next collection'],D.today)<=2?'pendt':''}">${esc(whenLabel(c['Next collection']))}</em>`:num(c['Balance'])>0?'':'<em class="ok">Settled</em>';
   let lp=String(c['Last payment']||'').split('·')[0].trim(); if(/^\d{4}-\d{2}-\d{2}/.test(lp)) lp=fd(lp.slice(0,10));
   const t2=[c['Owner'],c['Area'],c['Payment terms']].filter(Boolean).map(esc).join(' · ')+(SK==='Newest'&&c['Since']?' · since '+fd(c['Since']):'');
   return `<div class="krow" data-act="openClient" data-id="${esc(c['Client ID'])}">${AV('c',c['Shop name'])}
@@ -1381,7 +1398,7 @@ VIEWS.client=()=>{
     ${ph?`<a target="_blank" rel="noopener" href="${esc(waLink(ph,reminderText(c)))}"><i class="wa">${ICON.wa}</i><span>Remind</span></a><a href="tel:${esc(telNum(ph))}"><i>${ICON.phone}</i><span>Call</span></a>`:`<button data-act="editClient" data-id="${esc(c['Client ID'])}"><i>${ICON.phone}</i><span>Add phone</span></button>`}
    </div>
    <div class="cfacts">
-    <div><span>Next collection</span><b class="${nb&&days(c['Next collection'],D.today)<0?'bad':''}">${nb?fd(c['Next collection'])+' <em>'+esc(whenLabel(c['Next collection']))+'</em>':'—'}</b></div>
+    <div><span>Next collection</span><b class="${nb&&days(c['Next collection'],D.today)<0?'late':''}">${nb?fd(c['Next collection'])+' <em>'+esc(whenLabel(c['Next collection']))+'</em>':'—'}</b></div>
     <div><span>Usually pays</span><b>${p&&p.d>=0?`<i class="dw dw${p.d}">${DOWS[p.d]}</i>${p.last?' <em>last time</em>':''}`:'—'}</b></div>
     <div><span>Last payment</span><b>${esc(lp||'—')}</b></div>
     <div><span>On the map</span><b>${gg?`<a class="lnk" data-act="mapShow" data-n="${esc(name)}">${ICON.pin.replace('<svg','<svg width="13" height="13" style="vertical-align:-2px"')} View</a>`:`<a class="lnk" data-act="mapPlace" data-n="${esc(name)}">Place it</a>`}</b></div>
@@ -1395,9 +1412,23 @@ VIEWS.client=()=>{
 /* ===================== bottom sheet ===================== */
 let SHEET=null; // {kind, state}
 function openSheet(title,body,foot){ const sb=$('#shBody'); const same=$('#sheet').classList.contains('on')&&$('#shTitle').dataset.t===title; const st=same?sb.scrollTop:0; const op=same?[...sb.querySelectorAll('details')].map(d=>d.open):null;
-  $('#shTitle').innerHTML=title; $('#shTitle').dataset.t=title; sb.innerHTML=body; if(same) sb.querySelectorAll('details').forEach((d,i)=>{ if(op[i]!=null) d.open=op[i]; }); $('#shFoot').innerHTML=foot||''; $('#shFoot').style.display=foot?'flex':'none';
+  $('#shTitle').innerHTML=title; $('#shTitle').dataset.t=title; sb.innerHTML=body; if(same) sb.querySelectorAll('details').forEach((d,i)=>{ if(op[i]!=null) d.open=op[i]; }); $('#shFoot').innerHTML=foot||''; $('#shFoot').style.display=foot?'flex':'none'; tagDates();
   $('#scrim').style.display='block'; document.documentElement.dataset.dim='1'; requestAnimationFrame(()=>{ $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); }); sb.scrollTop=st; }
-function closeSheet(){ if(SHEET&&(SHEET.kind==='orderForm'&&draftHas('orderForm',OF)&&LS.get('draft_orderForm','')||SHEET.kind==='collForm'&&draftHas('collForm',CF)&&LS.get('draft_collForm',''))) toast('Kept for later. Tap + to carry on.'); if(PK) pickClose(); delete document.documentElement.dataset.dim; $('#shTitle').dataset.t=''; $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); SHEET=null; setTimeout(()=>{ if(!SHEET) $('#sheet').classList.remove('wide'); },320); setTimeout(()=>{ if(!SHEET) $('#scrim').style.display='none'; },300); }
+const formNow=()=>!SHEET?null:SHEET.kind==='orderForm'?OF:SHEET.kind==='collForm'?CF:null;
+/* pages that would lose typing ask first; new orders and payments are kept as drafts instead */
+function mustAsk(){ if(!SHEET||PK) return ''; const f=formNow(); if(f&&!f.id) return ''; if(SHEET.saving) return 'saving';
+  return SHEET.dirty&&(f||['gform','clientForm','xform'].includes(SHEET.kind))?'dirty':''; }
+function askClose(){ const m=mustAsk(); if(!m) return closeSheet(); if($('#ialert')) return;
+  if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+  if(m==='saving') iaShow('Still saving','It is on its way to your sheet. You can wait here or close this and carry on.',[['Close',()=>closeSheet()],['Wait',null,1]]);
+  else iaShow('Discard this?','What you typed has not been saved.',[['Discard',()=>closeSheet()],['Keep editing',null,1]]); }
+function closeSheet(){ const f=formNow(); if(f&&!f.id&&!SHEET.gone){ if(FLY.has(f._tok)) toast('Still saving. You can carry on.'); else { draftFlush(); if(draftAll(SHEET.kind).some(x=>x.data._tok===f._tok)) toast('Kept for later. Tap + to carry on.'); } }
+  if(PK) pickClose(); delete document.documentElement.dataset.dim; $('#shTitle').dataset.t=''; $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); SHEET=null; setTimeout(()=>{ if(!SHEET) $('#sheet').classList.remove('wide'); },320); setTimeout(()=>{ if(!SHEET) $('#scrim').style.display='none'; },300); }
+/* a date that isn't today says so beside its name, on new entries only */
+function tagDates(){ const k=SHEET&&SHEET.kind, f=formNow(), nw=f?!f.id:k==='gform'&&GF&&!GF.rec[GF.idKey];
+  document.querySelectorAll('#sheet input[type=date]').forEach(i=>{ const l=i.closest('label.f'), s=l&&l.querySelector('span'); if(!s) return; let t='';
+    if(nw&&/^\d{4}-/.test(i.value)&&i.value!==D.today){ const n=days(i.value,D.today); t=n===-1?'yesterday':n<0?-n+' days ago':n===1?'tomorrow':'in '+n+' days'; }
+    if(t) s.dataset.tag=t; else delete s.dataset.tag; }); }
 const opt=(arr,sel,blank)=>(blank!=null?`<option value="">${esc(blank)}</option>`:'')+arr.map(v=>`<option ${String(v)===String(sel)?'selected':''}>${esc(v)}</option>`).join('');
 const fld=(label,html,cls)=>`<label class="f ${cls||''}"><span>${label}</span>${html}</label>`;
 const inp=(name,val,type,extra)=>`<input class="in" data-f="${name}" type="${type||'text'}" value="${esc(val==null?'':val)}" ${type==='number'?'inputmode="decimal"':''} ${extra||''}>`;
@@ -1462,7 +1493,7 @@ let OF=null;
 function defSup(){ const s=D.suppliers.map(x=>x['Supplier name']).filter(Boolean); return s.find(n=>/am rice/i.test(n))||s[0]||''; }
 function newLine(){ return {product:'',bags:'',rate:'',buyFrom:defSup(),cost:'',batch:'',_linked:false,_hint:''}; }
 function lastPaidBy(client){ const o=D.orders.filter(x=>x['Client']===client&&x['Delivery paid by']).sort(byDateDesc('Order date'))[0]; return o?o['Delivery paid by']:''; }
-function startOrder(id,client){
+function startOrder(id,client){ dayTick(true);
   if(id){
     const o=orderBy(id);
     OF={id,client:o['Client'],date:o['Order date'],status:o['Status'],delivered:o['Delivered on']||'',takenBy:o['Taken by']||'',staff:o['Staff']||'None',visitMode:o['Visit mode']||'',
@@ -1472,7 +1503,7 @@ function startOrder(id,client){
         return {product:l['Product'],bags:l['Bags'],rate:l['Sell rate'],batch:l['Batch ID']||'',buyFrom:p?p['Supplier']:'',cost:p?p['Cost per bag']:'',_linked:linked,stockSource:l['Stock source']||'',rateOverride:l['Rate override']||''}; })};
     if(!OF.lines.length)OF.lines=[newLine()];
   } else {
-    OF={id:'',client:client||'',date:D.today,status:'Delivered',delivered:D.today,takenBy:L('Taken by')[0]||'',staff:'None',visitMode:'',deliveryVia:'',deliveryCharge:'',deliveryPaidBy:'',deliverySettlement:'',other:'',discount:'',gatePass:'',loadedKg:'',receivedKg:'',ledger:'Unverified',notes:'',lines:[newLine()]};
+    OF={_tok:rid(),id:'',client:client||'',date:D.today,status:'Delivered',delivered:D.today,takenBy:L('Taken by')[0]||'',staff:'None',visitMode:'',deliveryVia:'',deliveryCharge:'',deliveryPaidBy:'',deliverySettlement:'',other:'',discount:'',gatePass:'',loadedKg:'',receivedKg:'',ledger:'Unverified',notes:'',lines:[newLine()]};
   }
   OF._auto={}; if(!OF.id&&OF.client&&!OF.deliveryPaidBy){ const pb=lastPaidBy(OF.client); if(pb){ OF.deliveryPaidBy=pb; OF._auto.deliveryPaidBy=1; } }
   SHEET={kind:'orderForm'}; if(!id) draftOffer('orderForm'); else DRAFT_OFFER=null; drawOrderForm(); if(!id&&client){ const p=$('[data-lf=bags]'); if(p){ try{ p.focus({preventScroll:true}); }catch(e){ p.focus(); } } }
@@ -1562,22 +1593,27 @@ async function saveOrder(btn){
   OF.lines.forEach(l=>delete l._auto); delete OF._auto;
   if(OF.status==='Delivered'&&!OF.delivered)OF.delivered=D.today;
   const payload=Object.assign({},OF,{delivered:OF.status==='Delivered'?OF.delivered:'',lines:lines.map(l=>({product:l.product,bags:num(l.bags),rate:num(l.rate),buyFrom:l.batch&&!l._linked?'':l.buyFrom,cost:num(l.cost)||'',batch:l.batch,_linked:l._linked,stockSource:l.stockSource||'',rateOverride:l.rateOverride||''}))});
-  if(!OF._tok)OF._tok=rid(); payload.token=OF._tok; delete payload._tok; delete payload._autoKg;
-  const tt=orderTotals();
-  await busy(btn,async()=>{ const r=await call('appSaveOrder',payload); const wasNew=!OF.id; try{ applyOrder(payload,r,tt); }catch(x){ console.error(x); } if(wasNew) hNewRecord('order',r.id,`New order ${r.id} for ${payload.client}`,payload,tt); OF=null; draftClear('orderForm'); closeSheet(); render(); toast(wasNew?'Order '+r.id+' saved':'Order updated'); setTimeout(()=>openOrder(r.id),350); refresh(true); });
+  if(!OF._tok)OF._tok=rid();
+  Object.assign(payload,{token:OF._tok}); Object.keys(payload).forEach(k=>{ if(k[0]==='_') delete payload[k]; });
+  const f=OF, wasNew=!f.id, tt=orderTotals();
+  await sendForm(btn,'orderForm',f,payload,'appSaveOrder',`Order for ${payload.client}`,(r,mine,twice)=>{
+    if(!twice){ try{ applyOrder(payload,r,tt); }catch(x){ console.error(x); } if(wasNew) hNewRecord('order',r.id,`New order ${r.id} for ${payload.client}`,payload,tt); }
+    if(mine){ OF=null; closeSheet(); render(); setTimeout(()=>{ if(!SHEET&&orderBy(r.id)) openOrder(r.id); },350); } else render(true);
+    toast(twice?`An earlier try may have saved ${r.id} first. Check its figures.`:wasNew?`Order ${r.id} for ${payload.client} saved`:'Order updated'); });
 }
 
 /* ---------- collection ---------- */
 let CF=null;
-function startColl(client,id){
-  if(id){ const c=D.collections.find(x=>x['Collection ID']===id); CF={id,client:c['Client'],amount:c['Amount'],date:c['Date'],method:c['Method'],account:c['Account'],collectedBy:c['Collected by']||'',status:c['Status']||'Cleared',clearedOn:c['Cleared on']||'',reference:c['Reference']||'',visitStaff:c['Visit pay staff']||'',visitPay:c['Visit pay']||'',notes:c['Notes']||''}; }
+function startColl(client,id){ dayTick(true);
+  if(id){ const c=D.collections.find(x=>x['Collection ID']===id); CF={id,client:c['Client'],amount:c['Amount'],date:c['Date'],method:c['Method'],account:c['Account'],collectedBy:c['Collected by']||'',status:c['Status']||'Cleared',clearedOn:c['Cleared on']||'',_clr:c['Cleared on']||'',reference:c['Reference']||'',visitStaff:c['Visit pay staff']||'',visitPay:c['Visit pay']||'',notes:c['Notes']||''}; }
   else { const cb=usualCollector()||L('Collected by')[0]||''; const sf=activeStaff().find(x=>x.name===cb);
-    CF={id:'',client:client||'',amount:'',date:D.today,method:L('Payment method')[0]||'Cash',account:'',collectedBy:cb,status:'Cleared',clearedOn:'',reference:'',visitStaff:sf?sf.name:'',visitPay:sf?(num(sf.visitPay)||num(S('Visit pay per collection'))||100):'',notes:''}; }
+    CF={_tok:rid(),id:'',client:client||'',amount:'',date:D.today,method:L('Payment method')[0]||'Cash',account:'',collectedBy:cb,status:'Cleared',clearedOn:'',reference:'',visitStaff:sf?sf.name:'',visitPay:sf?(num(sf.visitPay)||num(S('Visit pay per collection'))||100):'',notes:''}; }
   SHEET={kind:'collForm'}; if(!id) draftOffer('collForm'); else DRAFT_OFFER=null; drawCollForm();
   if(!id&&client){ const a=$('[data-f=amount]'); if(a){ try{ a.focus({preventScroll:true}); }catch(e){ a.focus(); } } }
 }
 function usualCollector(){ const n={}; D.collections.slice().sort(byDateDesc('Date')).slice(0,12).forEach(c=>{ const k=c['Collected by']; if(k) n[k]=(n[k]||0)+1; }); let best='',bv=0; Object.keys(n).forEach(k=>{ if(n[k]>bv){ bv=n[k]; best=k; } }); return L('Collected by').includes(best)?best:''; }
-const accFor=m=>({'Cash':'CASH','Bank':'BANK','Bank transfer':'BANK'}[m]||'');
+const accFor=m=>({'Cash':'CASH','Bank':'BANK','Bank transfer':'BANK','Cheque':'BANK'}[m]||'');
+const pendSt=()=>L('Collection status').find(x=>/^(received|pending)$/i.test(x))||'Received';
 function drawCollForm(){
   const cl=D.clients.map(c=>c['Shop name']); const accs=D.accounts.map(a=>a['Account ID']);
   const accName=id=>{const a=D.accounts.find(x=>x['Account ID']===id);return a?(a['Account name']||id):id};
@@ -1591,6 +1627,7 @@ function drawCollForm(){
    ${fld('Method',segF('method',L('Payment method'),CF.method))}
    <div class="hint" id="cfAcc">Goes to ${esc(accName(acct)||'—')}${accs.length?` · <a data-act="pickAcc" style="color:var(--accent);cursor:pointer">change</a>`:''}</div>
    <div class="two">${fld('Date',inp('date',CF.date,'date'))}${fld('Status',sel('status',L('Collection status'),CF.status))}</div>
+   <div class="hint" id="cfSt"></div>
    <div class="${CF.visitStaff?'three':'two'}">${fld('Collected by',sel('collectedBy',L('Collected by'),CF.collectedBy,'—'))}${fld('Visit pay to',sel('visitStaff',activeStaff().map(s=>s.name),CF.visitStaff,'None'))}${CF.visitStaff?fld('Visit pay',inp('visitPay',CF.visitPay,'number')):''}</div>
    <div id="cfFifo"></div>
    <details class="minor" ${CF.reference||CF.notes?'open':''}><summary>Reference, notes and account</summary>
@@ -1604,14 +1641,16 @@ function drawCollForm(){
 function refreshCollCalc(){
   if(!CF)return; const c=clientBy(CF.client); { const sv=$('#sheet [data-act=saveColl]'); if(sv) sv.classList.toggle('ready',!!c&&num(CF.amount)>0); } draftSave('collForm');
   const bal=$('#cfBal'), q=$('#cfQuick'), ff=$('#cfFifo'); if(!bal)return;
+  const clr=CF.status==='Cleared', st_=$('#cfSt'); if(st_) st_.textContent=/^(received|pending)$/i.test(CF.status)?`${CF.method==='Cheque'?'Cheque':'Money'} in hand, not cleared yet. When it clears, edit this payment and set it to Cleared.`:'';
   if(!c){ bal.innerHTML=''; q.innerHTML=''; ff.innerHTML=''; const ov=$('#cfOver'); if(ov) ov.innerHTML=''; return; }
   const pd=payDayText(payDay(c['Shop name'])); bal.innerHTML=`<div class="hint" style="margin-top:-4px">Owes ${rs(c['Balance'])}${num(c['Overdue'])>0?` · ${rs(c['Overdue'])} overdue`:''}${c['Next collection']?` · next due ${fd(c['Next collection'])}`:''}${pd?`<br>${esc(pd)}`:''}</div>`;
   const od=ordersOf(c['Shop name']).filter(o=>num(o['Balance'])>0).sort((a,b)=>String(a['Delivered on']).localeCompare(String(b['Delivered on'])));
   const quick=[]; if(num(c['Balance'])>0)quick.push(['Full balance',num(c['Balance'])]); if(od[0]&&od.length>1)quick.push(['Oldest order',num(od[0]['Balance'])]); if(num(c['Overdue'])>0&&num(c['Overdue'])!==num(c['Balance']))quick.push(['Overdue',num(c['Overdue'])]);
   keepHtml(q,quick.map(x=>`<button data-act="quickAmt" data-v="${x[1]}">${x[0]} · ${rsk(x[1])}</button>`).join(''));
   const amt=num(CF.amount); const ov=$('#cfOver');
-  if(ov){ const over=CF.id?0:amt-num(c['Balance']); ov.innerHTML=over>0?`<div class="warn ovw">This is ${rs(over)} more than ${esc(c['Shop name'])} owes. The extra will be kept as advance credit.</div>`:''; }
+  if(ov){ const over=CF.id||!clr?0:amt-num(c['Balance']); ov.innerHTML=over>0?`<div class="warn ovw">This is ${rs(over)} more than ${esc(c['Shop name'])} owes. The extra will be kept as advance credit.</div>`:''; }
   if(CF.id){ ff.innerHTML=''; return; }
+  if(amt>0&&!clr){ ff.innerHTML=`<div class="okbox wait"><b>Balance stays ${rs(c['Balance'])}</b><div style="margin-top:4px">It goes down by ${rs(amt)} once this payment is marked Cleared.</div></div>`; return; }
   if(amt>0){ const r=fifo(c['Shop name'],amt);
     ff.innerHTML=`<div class="okbox"><b>How this payment is applied</b>${r.out.map(x=>`<div class="kv" style="border-color:rgba(0,0,0,.06)"><span style="color:inherit">${esc(x.id)}${x.clears?' · cleared':''}</span><span class="mono">${rs(x.take)}</span></div>`).join('')}${r.advance>0?`<div class="kv" style="border-color:rgba(0,0,0,.06)"><span style="color:inherit">Advance (no unpaid orders left)</span><span class="mono">${rs(r.advance)}</span></div>`:''}
       <div style="margin-top:6px">Balance after: <b>${rs(Math.max(0,num(c['Balance'])-amt))}</b></div></div>`;
@@ -1621,8 +1660,13 @@ async function saveColl(btn){
   if(!CF.client)return toast('Choose a client'); if(!(num(CF.amount)>0))return toast('Enter the amount');
   if(CF.visitStaff&&!num(CF.visitPay)){ const s=D.staff.find(x=>x.name===CF.visitStaff); CF.visitPay=num(s&&s.visitPay)||num(S('Visit pay per collection'))||100; }
   if(!CF._tok)CF._tok=rid();
-  const payload=Object.assign({},CF,{amount:num(CF.amount),account:CF.account||accFor(CF.method),token:CF._tok}); delete payload._tok;
-  await busy(btn,async()=>{ const r=await call('appSaveCollection',payload); try{ applyCollection(payload,r); }catch(x){ console.error(x); } if(!payload.id&&r&&r.id) hNewRecord('coll',r.id,`Payment of ${rs(payload.amount)} from ${payload.client}`,payload); const nm=CF.client; CF=null; draftClear('collForm'); closeSheet(); render(); toast(`${rs(payload.amount)} from ${nm} saved`); refresh(true); });
+  const payload=Object.assign({},CF,{amount:num(CF.amount),account:CF.account||accFor(CF.method),token:CF._tok}); Object.keys(payload).forEach(k=>{ if(k[0]==='_') delete payload[k]; });
+  if(!payload.account){ ACT.pickAcc(); return toast('Choose which account this money goes to'); }
+  const f=CF;
+  await sendForm(btn,'collForm',f,payload,'appSaveCollection',`${rs(payload.amount)} from ${payload.client}`,(r,mine,twice)=>{
+    if(!twice){ try{ applyCollection(payload,r); }catch(x){ console.error(x); } if(!payload.id&&r&&r.id) hNewRecord('coll',r.id,`Payment of ${rs(payload.amount)} from ${payload.client}`,payload); }
+    if(mine){ CF=null; closeSheet(); render(); } else render(true);
+    toast(twice?`An earlier try may have saved ${r.id} first. Check its amount.`:`${rs(payload.amount)} from ${payload.client} saved`); });
 }
 function openColl(id){
   const c=D.collections.find(x=>x['Collection ID']===id); if(!c)return; SHEET={kind:'collView'};
@@ -1659,7 +1703,7 @@ function startClient(id){
 async function saveClient(btn){
   if(!String(KF['Shop name']).trim())return toast('Enter the shop name');
   if(!KF['Client ID']&&clientBy(KF['Shop name'].trim()))return toast('A client with that name already exists');
-  await busy(btn,async()=>{ const r=await call('appSaveClient',KF); try{ applyClient(KF,r); }catch(x){ console.error(x); } closeSheet(); go('client',r.id); toast('Client saved'); refresh(true); });
+  const k=KF; await busy(btn,async()=>{ const r=await call('appSaveClient',k); try{ applyClient(k,r); }catch(x){ console.error(x); } if(KF===k&&SHEET&&SHEET.kind==='clientForm'){ closeSheet(); go('client',r.id); } else render(true); toast('Client saved'); refresh(true); });
 }
 
 </script>
@@ -1908,9 +1952,12 @@ function drawGF(){
 async function gSave(btn){
   const err=GF.validate&&GF.validate(GF.rec); if(err) return toast(err);
   const rec=Object.assign({},GF.rec); GF.prep&&GF.prep(rec);
-  const g=GF;
-  const isNew=!rec[g.idKey];
-  await busy(btn,async()=>{ const r=await call('appSaveRecord',g.tab,rec); try{ g.apply&&g.apply(rec,r); }catch(x){ console.error(x); } if(isNew&&['Expenses','Supplier Payments','Cash & Bank'].includes(g.tab)) hNewSimple(g,rec,r); GF=null; closeSheet(); render(); toast(g.done?g.done(rec,r):'Saved'); refresh(true); });
+  const g=GF; const isNew=!rec[g.idKey]; if(!g._tok) g._tok=rid();
+  const sig=JSON.stringify(rec), changed=g._sent&&g._sent!==sig; g._sent=sig;
+  await busy(btn,async()=>{ let r; try{ r=await call('appSaveRecord',g.tab,rec,isNew?g._tok:''); }catch(x){ if(!unsure(x&&x.message||x)) delete g._sent; throw x; } const twice=!!(r&&r.dup&&changed);
+    if(!twice){ try{ g.apply&&g.apply(rec,r); }catch(x){ console.error(x); } if(isNew&&['Expenses','Supplier Payments','Cash & Bank'].includes(g.tab)) hNewSimple(g,rec,r); }
+    if(GF===g&&SHEET&&SHEET.kind==='gform'){ GF=null; closeSheet(); render(); } else render(true);
+    toast(twice?`An earlier try had already saved ${r.id}. Check its figures.`:g.done?g.done(rec,r):'Saved'); refresh(true); });
 }
 function rid(){ return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12); }
 function sure(btn,label){ if(btn.dataset.sure) return true; btn.dataset.sure='1'; const t=btn.innerHTML; btn.textContent='Tap again to delete'; setTimeout(()=>{ if(btn.isConnected){ btn.dataset.sure=''; btn.innerHTML=t; } },3000); return false; }
@@ -1973,7 +2020,7 @@ function pendDelete(label,fn,serverCall){ if(PEND) commitDelete(); const snap=JS
   PEND={snap,serverCall,t:setTimeout(commitDelete,5000)}; const u=$('#undo'); u.querySelector('span').textContent=label; u.classList.remove('on'); void u.offsetWidth; u.classList.add('on'); }
 async function commitDelete(){ const p=PEND; if(!p) return; PEND=null; clearTimeout(p.t); $('#undo').classList.remove('on'); syncSet('saving');
   try{ await p.serverCall(); syncSet('saved'); refresh(true); }catch(e){ syncSet(''); toast('Could not delete: '+(e&&e.message||e)); D=JSON.parse(p.snap); render(true); refresh(true); } }
-function undoDelete(){ const p=PEND; if(!p) return; PEND=null; clearTimeout(p.t); D=JSON.parse(p.snap); $('#undo').classList.remove('on'); if(p.onRestore) p.onRestore(); render(true); toast('Restored'); }
+function undoDelete(){ const p=PEND; if(!p) return; PEND=null; clearTimeout(p.t); D=JSON.parse(p.snap); $('#undo').classList.remove('on'); if(p.onRestore) p.onRestore(); render(true); toast('Restored'); refresh(true); }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&PEND) commitDelete(); });
 window.addEventListener('pagehide',()=>{ if(PEND) commitDelete(); });
 function delOrder(btn){ if(!sure(btn)) return; doDelOrder(btn.dataset.id); }
@@ -2406,7 +2453,7 @@ function remindGroups(){
     ['Due in the next 3 days',rest.filter(c=>c['Next collection']>t&&c['Next collection']<=soon),'']].filter(g=>g[1].length);
 }
 const remindRow=c=>`<div class="row" style="cursor:default"><div data-act="openClient" data-id="${esc(c['Client ID'])}" style="cursor:pointer;display:contents">${AV('c',c['Shop name'])}</div>
-  <div class="grow" data-act="openClient" data-id="${esc(c['Client ID'])}" style="cursor:pointer"><div class="t1">${esc(c['Shop name'])}</div><div class="t2">${(()=>{const p=payDay(c['Shop name']);return p&&p.d>=0&&!p.last?`<b class="dw dw${p.d}">${DOWS[p.d]}</b> `:'';})()}${num(c['Overdue'])>0?`<span class="ovr">${rsc(c['Overdue'])} late</span>`:rsc(c['Balance'])+(c['Next collection']?' · '+fd(c['Next collection']):'')}</div></div>
+  <div class="grow" data-act="openClient" data-id="${esc(c['Client ID'])}" style="cursor:pointer"><div class="t1">${esc(c['Shop name'])}</div><div class="t2">${(()=>{const p=payDay(c['Shop name']);return p&&p.d>=0&&!p.last?`<b class="dw dw${p.d}">${DOWS[p.d]}</b> `:'';})()}${num(c['Overdue'])>0?`<span class="ovr">${rsc(c['Overdue'])} overdue</span>`:rsc(c['Balance'])+(c['Next collection']?' · '+fd(c['Next collection']):'')}</div></div>
   ${c['Phone']?`<a class="btn s" style="padding:9px 10px;color:#25A35A" target="_blank" rel="noopener" href="${esc(waLink(c['Phone'],reminderText(c)))}" aria-label="Send reminder">${ICON.wa}</a><a class="btn s" style="padding:9px 10px" href="tel:${esc(telNum(c['Phone']))}" aria-label="Call">${ICON.phone}</a>`:`<button class="btn s" data-act="editClient" data-id="${esc(c['Client ID'])}">Add phone</button>`}</div>`;
 VIEWS.reminders=()=>{
   const gs=remindGroups(); const tot=gs.reduce((s,g)=>s+g[1].reduce((x,c)=>x+num(c['Balance']),0),0); const n=gs.reduce((s,g)=>s+g[1].length,0);
@@ -2527,7 +2574,7 @@ const DOCS={
       <div style="max-width:230px"><div class="lbl">Details</div><div class="kv"><span>Order date</span><span>${dfmt(o['Order date'])}</span></div>${delivered?`<div class="kv"><span>Delivered</span><span>${dfmt(o['Delivered on'])}</span></div>`:''}
       ${o['Payment terms']||c&&c['Payment terms']?`<div class="kv"><span>Terms</span><span>${esc(o['Payment terms']||c['Payment terms'])}</span></div>`:''}${o['Clear by']&&!isPaid?`<div class="kv"><span>Please clear by</span><b>${dfmt(o['Clear by'])}</b></div>`:''}</div></div>
       <table><thead><tr><th>Item</th><th class="r" style="width:12%">Bags</th><th class="r" style="width:18%">Rate / bag</th><th class="r" style="width:20%">Amount</th></tr></thead><tbody>
-      ${ls.map(l=>{ const p=D.products.find(x=>x['Product']===l['Product']); return `<tr><td>${esc(l['Product'])}${p&&num(p['Bag kg'])?`<div class="d">${num(p['Bag kg'])} kg bag</div>`:''}</td><td class="r">${num(l['Bags'])}</td><td class="r">${rs(l['Sell rate'])}</td><td class="r">${rs(l['Amount'])}</td></tr>`; }).join('')}</tbody></table>
+      ${ls.map(l=>{ const p=D.products.find(x=>x['Product name']===l['Product']); return `<tr><td>${esc(l['Product'])}${p&&num(p['Bag kg'])?`<div class="d">${num(p['Bag kg'])} kg bag</div>`:''}</td><td class="r">${num(l['Bags'])}</td><td class="r">${rs(l['Sell rate'])}</td><td class="r">${rs(l['Amount'])}</td></tr>`; }).join('')}</tbody></table>
       <div class="tots"><div>${delivered?`<div class="stamp">${isPaid?DOC_SEAL(128,'PAID','#2E6243','s1'):bal>0?DOC_SEAL(128,'DUE','#A8452C','s1'):''}</div>`:''}</div><div class="tbox">
        <div class="kv"><span>Goods (${ls.reduce((a,l)=>a+num(l['Bags']),0)} bags)</span><span>${rs(goods)}</span></div>${ex.map(x=>`<div class="kv"><span>${x[0]}</span><span>${x[1]<0?'− '+rs(-x[1]):rs(x[1])}</span></div>`).join('')}
        <div class="grand"><span>Total</span><b class="serif">${rs(inv)}</b></div>${paid>0?`<div class="kv" style="margin-top:6px"><span>Paid so far</span><span>− ${rs(paid)}</span></div>`:''}
@@ -2535,7 +2582,7 @@ const DOCS={
       <div class="pay">${isPaid?'<div class="sp"></div>':docBank()}</div>`+docFoot();
     return {title:'Invoice '+id,file:`Invoice ${id} - ${o['Client']}`,html:docWrap(body),phone:c&&c['Phone'],text:orderText(o)}; },
   slip(id){ const o=orderBy(id); if(!o) return null; const c=clientBy(o['Client']); const ls=linesOf(id); let tb=0,tk=0;
-    const rows=ls.map(l=>{ const p=D.products.find(x=>x['Product']===l['Product']); const kg=p?num(p['Bag kg']):0; tb+=num(l['Bags']); tk+=kg*num(l['Bags']); return `<tr><td>${esc(l['Product'])}</td><td class="r">${kg?kg+' kg':'—'}</td><td class="r">${num(l['Bags'])}</td><td class="r">${kg?(kg*num(l['Bags'])).toLocaleString('en-US')+' kg':'—'}</td></tr>`; }).join('');
+    const rows=ls.map(l=>{ const p=D.products.find(x=>x['Product name']===l['Product']); const kg=p?num(p['Bag kg']):0; tb+=num(l['Bags']); tk+=kg*num(l['Bags']); return `<tr><td>${esc(l['Product'])}</td><td class="r">${kg?kg+' kg':'—'}</td><td class="r">${num(l['Bags'])}</td><td class="r">${kg?(kg*num(l['Bags'])).toLocaleString('en-US')+' kg':'—'}</td></tr>`; }).join('');
     const w=[['Gate pass',esc(o['Gate pass']||'')],['Loaded',num(o['Loaded kg'])?num(o['Loaded kg']).toLocaleString('en-US')+' kg':''],['Received',num(o['Received kg'])?num(o['Received kg']).toLocaleString('en-US')+' kg':''],['Difference',num(o['Weight diff kg'])?num(o['Weight diff kg'])+' kg':''],['Delivery by',esc(o['Delivery via']||'')]];
     const body=docHead('Delivery slip',`No. ${esc(id)}`)+`<div class="meta"><div><div class="lbl">Deliver to</div>${clientBlock(c,o['Client'])}</div>
       <div style="max-width:230px"><div class="lbl">Details</div><div class="kv"><span>Order date</span><span>${dfmt(o['Order date'])}</span></div><div class="kv"><span>Delivery date</span><span>${dfmt(o['Delivered on']||D.today)}</span></div></div></div>
@@ -2607,12 +2654,26 @@ async function docShare(){ const p=DOCV&&DOCV.pdf; if(!p) return;
 function docOpen(){ const p=DOCV&&DOCV.pdf; if(!p) return; const w=window.open(p.url,'_blank'); if(!w&&p.drive) window.open(p.drive,'_blank'); if(!w&&!p.drive){ const a=document.createElement('a'); a.href=p.url; a.download=p.name; document.body.appendChild(a); a.click(); a.remove(); } }
 
 /* ===================== actions ===================== */
-async function busy(btn,fn){ const h=btn.innerHTML; btn.disabled=true; btn.innerHTML='<span class="spin"></span> Saving'; syncSet('saving'); try{ await fn(); syncSet('saved'); }catch(e){ syncSet(''); toast('Could not save: '+(e&&e.message||e)); btn.disabled=false; btn.innerHTML=h; } }
+async function busy(btn,fn){ const h=btn.innerHTML, sh=btn.closest('#sheet')?SHEET:null; if(sh) sh.saving=1; btn.disabled=true; btn.innerHTML='<span class="spin"></span> Saving'; syncSet('saving'); try{ await fn(); syncSet('saved'); }catch(e){ syncSet(''); toast('Could not save: '+(e&&e.message||e)); btn.disabled=false; btn.innerHTML=h; } finally{ if(sh) sh.saving=0; } }
+/* orders and payments: each form carries its own ticket, so a retry can't save it twice and a finished save only touches its own form */
+const FLY=new Set();
+/* no answer came back, so the save may or may not have gone through */
+const unsure=m=>/reach the server|offline|network|connection|timed? ?out/i.test(String(m));
+async function sendForm(btn,kind,f,payload,fn,label,done){
+  if(FLY.has(f._tok)) return; const sig=JSON.stringify(payload), changed=!f.id&&!!f._sent&&f._sent!==sig; f._sent=sig; FLY.add(f._tok);
+  if(!f.id) draftPut(kind,f);
+  const mine=()=>(kind==='orderForm'?OF:CF)===f&&!!SHEET&&SHEET.kind===kind; const h=btn.innerHTML, sh=SHEET, box=$('#sheet .ofc');
+  sh.saving=1; btn.disabled=true; btn.innerHTML='<span class="spin"></span> Saving'; if(box) box.classList.add('lock'); if(document.activeElement&&document.activeElement.closest('#sheet')) document.activeElement.blur(); syncSet('saving');
+  let r; try{ r=await call(fn,payload); }
+  catch(e){ FLY.delete(f._tok); sh.saving=0; syncSet(''); btn.disabled=false; btn.innerHTML=h; if(box) box.classList.remove('lock'); const m=e&&e.message||e; if(f.id) f._tok=rid(); else { if(!unsure(m)) delete f._sent; draftPut(kind,f); }
+    return toast(mine()?'Could not save: '+m:`Could not save: ${label}. ${f.id?'Please make the change again.':'It is kept, tap + to try again.'}`); }
+  FLY.delete(f._tok); sh.saving=0; if(!f.id) draftDel(kind,f._tok); syncSet('saved');
+  try{ done(r,mine(),changed); }catch(x){ console.error(x); } refresh(true); }
 let SYNCST='';
 function syncSet(st){ SYNCST=st; const e=$('#sync'); if(!e) return; clearTimeout(syncSet.t);
   if(st==='saving'){ e.classList.remove('ok'); e.querySelector('span').textContent='Saving…'; e.classList.add('on'); return; }
-  if(st==='saved'){ e.classList.add('ok','on'); e.querySelector('span').textContent='Saved'; syncSet.t=setTimeout(()=>{ SYNCST=''; e.classList.remove('ok'); if(SYNCING>0){ e.querySelector('span').textContent='Updating'; } else e.classList.remove('on'); },1400); return; }
-  e.classList.remove('ok'); if(SYNCING>0){ e.querySelector('span').textContent='Updating'; e.classList.add('on'); } else e.classList.remove('on'); }
+  if(st==='saved'){ e.classList.add('ok','on'); e.querySelector('span').textContent='Saved'; syncSet.t=setTimeout(()=>{ SYNCST=''; e.classList.remove('ok'); if(SYNCING>0){ e.querySelector('span').textContent='Updating'; } else { e.classList.remove('on'); offPaint(); } },1400); return; }
+  e.classList.remove('ok'); if(SYNCING>0){ e.querySelector('span').textContent='Updating'; e.classList.add('on'); } else e.classList.remove('on'); offPaint(); }
 function agoDate(ms){ ms=Number(ms)||0; if(!ms) return '—'; const m=Math.floor((Date.now()-ms)/60000); if(m<1) return 'just now'; if(m<60) return m+' min ago'; if(m<1440) return Math.floor(m/60)+' h ago'; const d=Math.floor(m/1440); if(d<7) return d===1?'yesterday':d+' days ago';
   return new Date(ms).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:new Date(ms).getFullYear()===new Date().getFullYear()?undefined:'numeric'}); }
 function agoText(){ if(!D||!D._at) return ''; const m=Math.floor((Date.now()-D._at)/60000); return m<1?'Updated just now':m<60?`Updated ${m} min ago`:`Updated ${Math.floor(m/60)} h ago`; }
@@ -2625,11 +2686,26 @@ function softRender(){
   render(true);
   if(SHEET&&SHEET.kind==='orderView'&&orderBy(SHEET.id)) openOrder(SHEET.id);
 }
+let OFFL=false;
+/* no connection: say how old the figures are, on every page, until they are fresh again */
+function offPaint(){ const e=$('#sync'); if(!e) return; const on=OFFL&&!SYNCST&&SYNCING<=0; e.classList.toggle('off',on); if(!on) return; const t=D&&(D._at||D._was); let w='may be old';
+  if(t){ const d=new Date(t), tm=d.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true}); w='from '+(d.toDateString()===new Date().toDateString()?tm:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+tm); }
+  e.querySelector('span').textContent=`Not updated · figures ${w}`; e.classList.add('on'); }
+/* the date moves on by itself, even if the app was left open overnight */
+function dayTick(quiet){ if(!D) return; const t=todayPK(); if(D.today===t) return; D.today=t; if(!quiet&&!SHEET) render(true); }
+setInterval(()=>dayTick(),30000); document.addEventListener('click',()=>dayTick(true),true);
+window.addEventListener('online',()=>{ if(D&&OFFL) refresh(true); });
+$('#sync').addEventListener('click',()=>{ if(OFFL) refresh(); });
 async function refresh(silent){
-  SYNCING++; if(!SYNCST){ $('#sync').querySelector('span').textContent='Updating'; $('#sync').classList.add('on'); }
-  try{ const d=await call('appBoot'); d.today=todayPK(); d._at=Date.now(); D=d; softRender(); if(!silent)toast('Up to date'); }
-  catch(e){ if(!silent)toast('Could not refresh'); }
-  finally{ if(--SYNCING<=0){ SYNCING=0; if(!SYNCST) $('#sync').classList.remove('on'); } agoSet(); }
+  SYNCING++; $('#sync').classList.remove('off'); if(!SYNCST){ $('#sync').querySelector('span').textContent='Updating'; $('#sync').classList.add('on'); }
+  const s=WSEQ; let again=false;
+  try{ const d=await call('appBoot'); OFFL=false;
+    if(WBUSY||PEND) RDUE=WBUSY?1:RDUE;
+    else if(s!==WSEQ) again=SYNCING<=1;
+    else { d.today=todayPK(); d._at=Date.now(); D=d; softRender(); if(!silent)toast('Up to date'); } }
+  catch(e){ OFFL=true; if(!silent)toast('Could not refresh'); }
+  finally{ if(--SYNCING<=0){ SYNCING=0; if(!SYNCST) $('#sync').classList.remove('on'); } agoSet(); offPaint(); }
+  if(again) return refresh(silent);
 }
 /* ---------- instant updates while the sheet recalculates ---------- */
 function addDays(iso,n){ const d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
@@ -2678,7 +2754,7 @@ const ACT={
   setQClear:()=>{ SETQ=''; const i=$('#setQ'); if(i){ i.value=''; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus(); } },
   srchBack:e=>{ const k=e.dataset.k; Q[k]=''; SRCH=''; saveUI(); if(document.activeElement) document.activeElement.blur(); render(true); },
   clearRecent:e=>{ UIP.recent[e.dataset.k]=[]; saveUI(); render(true); const n=$('#main .search.on input'); if(n) n.focus({preventScroll:true}); },
-  goFilter:e=>{ FILTER.orders=e.dataset.id; go('orders'); },
+  goFilter:e=>{ FILTER.orders=e.dataset.id; Q.orders=''; go('orders'); },
   openClient:e=>{ closeSheet(); Q.clientTab='Orders'; go('client',e.dataset.id); },
   clientTab:e=>{ const v=e.dataset.v; const prev=CTABS.indexOf(Q.clientTab||'Orders'); Q.clientTab=v; const c=clientById(PARAM); const w=$('.ctabs'), b=$('#ctBody'); if(!c||!w||!b) return render(true);
     const i=CTABS.indexOf(v); if(i===prev) return; w.style.setProperty('--i',i); w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===e)); if(window.__swClose) window.__swClose();
@@ -2692,7 +2768,7 @@ const ACT={
   saveOrder:e=>saveOrder(e), saveColl:e=>saveColl(e), saveClient:e=>saveClient(e),
   segf:e=>{ const box=e.closest('[data-segf]'); const f=box.dataset.segf; box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e));
     if(SHEET&&SHEET.kind==='gform'&&GF){ GF.rec[f]=e.dataset.v; GF.change&&GF.change(f); return; }
-    if(SHEET&&SHEET.kind==='collForm'){ CF[f]=e.dataset.v; if(f==='method'){ CF.account=''; const a=accFor(CF.method); const an=(D.accounts.find(x=>x['Account ID']===a)||{})['Account name']||a; $('#cfAcc').firstChild.textContent='Goes to '+(an||'—')+(D.accounts.length?' · ':''); const s=$('[data-f=account]'); if(s)s.value=a; } } },
+    if(SHEET&&SHEET.kind==='collForm'){ CF[f]=e.dataset.v; if(f==='method'){ CF.account=''; if(!CF.id){ CF.status=CF.method==='Cheque'?pendSt():'Cleared'; const q=$('[data-f=status]'); if(q) q.value=CF.status; } setTimeout(refreshCollCalc); const a=accFor(CF.method); const an=(D.accounts.find(x=>x['Account ID']===a)||{})['Account name']||a; $('#cfAcc').firstChild.textContent='Goes to '+(an||'—')+(D.accounts.length?' · ':''); const s=$('[data-f=account]'); if(s)s.value=a; } } },
   pickAcc:()=>{ const d=$('#cfAccPick').closest('details'); d.open=true; $('#cfAccPick').style.display='block'; $('[data-f=account]').focus(); },
   quickAmt:e=>{ CF.amount=e.dataset.v; moneySet($('[data-f=amount]'),e.dataset.v); refreshCollCalc(); },
   ledger:async e=>{ const id=e.dataset.id, v=e.dataset.v; e.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e));
@@ -2706,7 +2782,7 @@ const ACT={
   accentColor:e=>lookAct('Accent colour',()=>{ UIP.accent=e.dataset.v; saveUI(); applyLook(); render(true); }),
   fontSize:e=>lookAct('Text size',()=>{ UIP.fs=e.dataset.v; saveUI(); applyLook(); render(true); }),
   hideAmt:()=>{ UIP.hide=!UIP.hide; saveUI(); applyLook(); render(true); },
-  homeChip:e=>{ const v=e.dataset.v||''; const [a,b]=v.split(/:(.*)/s); if(a==='go') go(b); else if(a==='goFilter'){ FILTER.orders=b; saveUI(); go('orders'); } else if(a==='goFilterC'){ FILTER.clients=b; saveUI(); go('clients'); } else if(a==='openClient') openClient(b); else if(a==='goToday'){ const el=document.querySelector('.homev .hcard .dw'); if(el) el.closest('.hcard').scrollIntoView({behavior:'smooth',block:'start'}); } },
+  homeChip:e=>{ const v=e.dataset.v||''; const [a,b]=v.split(/:(.*)/s); if(a==='go') go(b); else if(a==='goFilter'){ FILTER.orders=b; Q.orders=''; saveUI(); go('orders'); } else if(a==='goFilterC'){ FILTER.clients=b; Q.clients=''; saveUI(); go('clients'); } else if(a==='openClient') openClient(b); else if(a==='goToday'){ const el=document.querySelector('.homev .hcard .dw'); if(el) el.closest('.hcard').scrollIntoView({behavior:'smooth',block:'start'}); } },
   hcToggle:e=>lookAct('Home cards',()=>{ const a=homeCards(), k=e.dataset.k, i=a.indexOf(k); if(i>=0){ if(a.length<=1) return toast('Keep at least one card'); a.splice(i,1); } else a.push(k); UIP.home=a; saveUI(); render(true); }),
   hcMove:e=>lookAct('Home card order',()=>{ const a=homeCards(), k=e.dataset.k, i=a.indexOf(k), j=i+Number(e.dataset.d); if(j<0||j>=a.length) return; [a[i],a[j]]=[a[j],a[i]]; UIP.home=a; saveUI(); render(true); }),
   hcReset:()=>lookAct('Home cards',()=>{ delete UIP.home; saveUI(); render(true); }),
@@ -2763,7 +2839,7 @@ document.addEventListener('click',ev=>{
   if(t.tagName==='A'&&t.getAttribute('href'))return;
   ev.preventDefault(); const f=ACT[t.dataset.act]; if(f)f(t);
 });
-$('#scrim').addEventListener('click',closeSheet);
+$('#scrim').addEventListener('click',askClose);
 function onField(ev){
   const el_=ev.target; if(el_.id==='pickQ') return;
   const t=el_.dataset&&el_.dataset.money?{value:moneyRaw(el_.value),dataset:el_.dataset,id:el_.id,tagName:el_.tagName}:el_;
@@ -2777,6 +2853,7 @@ function onField(ev){
   if(t.dataset.nf!=null){ NF[t.dataset.nf]=t.dataset.nf==='hour'?Number(t.value):t.value; const b=$('.nsave'); if(b) b.classList.add('on'); if(t.dataset.nf==='hour'&&ev.type==='change') notifySave($('#nfSave')); return; }
   if(t.dataset.sf!=null&&SF){ SF.data[t.dataset.sf]=t.value; const b=$('#sfSave'); if(b) b.disabled=!sfDirty(); return; }
   if(!SHEET)return;
+  if(el_.closest('#sheet')){ SHEET.dirty=1; if(el_.type==='date') setTimeout(tagDates); }
   if(SHEET.kind==='orderForm'&&OF){
     if(t.dataset.f){ OF[t.dataset.f]=t.value; if(OF._auto) delete OF._auto[t.dataset.f]; if(t.dataset.f==='status'&&ev.type==='change'){ if(t.value==='Delivered'&&!OF.delivered)OF.delivered=D.today; drawOrderForm(); return; }
       if(t.dataset.f==='staff'&&ev.type==='change'){ if(t.value&&t.value!=='None'){ const iv=L('Visit mode').find(v=>/indep/i.test(v)); if(iv){ OF.visitMode=iv; OF._auto=OF._auto||{}; OF._auto.visitMode=1; } } else OF.visitMode=''; drawOrderForm(); return; }
@@ -2787,6 +2864,7 @@ function onField(ev){
     refreshOrderCalc();
   }
   if(SHEET.kind==='collForm'&&CF&&t.dataset.f){ CF[t.dataset.f]=t.value;
+    if(t.dataset.f==='status'&&ev.type==='change') CF.clearedOn=t.value==='Cleared'&&CF.id?(CF._clr||D.today):'';
     if(t.dataset.f==='collectedBy'&&ev.type==='change'){ const s=activeStaff().find(x=>x.name===t.value); if(s){ CF.visitStaff=s.name; CF.visitPay=num(s.visitPay)||num(S('Visit pay per collection'))||100; } else { CF.visitStaff=''; CF.visitPay=''; } drawCollForm(); return; }
     if(t.dataset.f==='visitStaff'&&ev.type==='change'){ if(!t.value) CF.visitPay=''; else if(!num(CF.visitPay)){ const s=D.staff.find(x=>x.name===t.value); CF.visitPay=num(s&&s.visitPay)||num(S('Visit pay per collection'))||100; } drawCollForm(); return; }
     if(t.dataset.f==='visitStaff'&&t.value&&!num(CF.visitPay)){ const s=D.staff.find(x=>x.name===t.value); CF.visitPay=num(s&&s.visitPay)||num(S('Visit pay per collection'))||100; const vp=$('[data-f=visitPay]'); if(vp)vp.value=CF.visitPay; }
@@ -2909,6 +2987,7 @@ document.addEventListener('pointerdown',e=>{ if(e.target.closest&&e.target.close
     const m=mode, e=el; mode=null; { const s=$('#scrim'); s.style.transition=''; s.style.opacity=''; } const v=d/Math.max(1,Date.now()-st);
     const go_=m==='edge'?(d>Math.min(120,innerWidth*.3)||(v>.45&&d>30)):(d>120||(v>.5&&d>30));
     e.style.transition='transform .22s var(--ease),opacity .22s';
+    if(go_&&e.id!=='main'&&mustAsk()){ e.style.transform=''; e.style.opacity=''; setTimeout(()=>{ e.style.transition=''; },240); askClose(); return; }
     if(!go_){ e.style.transform=''; e.style.opacity=''; setTimeout(()=>{ e.style.transition=''; },240); return; }
     if(e.id==='main'){ e.style.transform=`translateX(${innerWidth}px)`; e.style.opacity='0'; setTimeout(()=>{ reset(e); goBack(); },170); }
     else if(m==='down'){ e.style.transform=''; closeSheet(); setTimeout(()=>{ e.style.transition=''; },340); }
@@ -2987,7 +3066,7 @@ function findAll(q){ const go_=(v,p)=>()=>{ pickClose(); closeSheet(); go(v,p); 
   sec('Products',D.products.filter(p=>has(String(p['Product name']||'').toLowerCase(),q)).slice(0,4).map(p=>({ic:ic(ICON.box),t:p['Product name'],r:String(p['Sell range']||''),go:go_('products')})));
   sec('Settings',SET_INDEX.filter(x=>has((x[0]+' '+x[2]).toLowerCase(),q)).slice(0,4).map(x=>({ic:ic(ICON.gear),t:x[0],go:()=>{ pickClose(); closeSheet(); ACT.setPage({dataset:{v:x[1]}}); }})));
   return out; }
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(PK) pickClose(); else if(SHEET) closeSheet(); return; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#ialert')) iaClose(); else if(PK) pickClose(); else if(SHEET) askClose(); return; }
   if(PK&&e.key==='Enter'&&e.target.id==='pickQ'){ e.preventDefault(); if(PKR[0]) PKR[0].go(); return; }
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); if(!PK) ACT.find(); }
   else if(e.key==='/'&&!PK&&!SHEET&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); ACT.find(); } });
@@ -2996,9 +3075,9 @@ Object.assign(ACT,{ pick:e=>pickFor(e), pickClose:()=>pickClose(), pickClr:()=>{
   /* order shortcuts: the client's usual rice, or the whole last order again */
   qProd:e=>{ const i=+e.dataset.i; if(!OF) return; OF.lines[i].product=e.dataset.v; fillLineDefaults(i); drawOrderForm(); const n=$(`[data-lf=bags][data-i="${i}"]`); if(n) n.focus({preventScroll:innerWidth>=900}); },
   again:()=>{ const o=OF&&lastOrder(OF.client); if(!o) return; OF.lines=linesOf(o['Order ID']).map(l=>Object.assign(newLine(),{product:l['Product'],bags:l['Bags']})); OF.lines.forEach((l,i)=>{ fillLineDefaults(i); l._auto=l._auto||{}; l._auto.bags=1; }); drawOrderForm(); toast('Filled in from the last order. Check the bags.'); },
-  closeSheet:e=>{ if(e&&e.closest&&e.closest('#shFoot')&&SHEET) draftClear(SHEET.kind); closeSheet(); },
+  closeSheet:e=>{ const f=formNow(); if(e&&e.closest&&e.closest('#shFoot')&&!(SHEET&&SHEET.saving)){ if(f&&!f.id) draftDel(SHEET.kind,f._tok); if(SHEET) SHEET.gone=1; closeSheet(); } else askClose(); },
   draftUse:()=>{ const d=DRAFT_OFFER; DRAFT_OFFER=null; if(!d) return; if(d.kind==='orderForm'){ OF=d.data; drawOrderForm(); } else { CF=d.data; drawCollForm(); } },
-  draftDrop:()=>{ const d=DRAFT_OFFER; DRAFT_OFFER=null; if(d) draftClear(d.kind); const b=$('.dban'); if(b) b.remove(); } });
+  draftDrop:()=>{ const d=DRAFT_OFFER; DRAFT_OFFER=null; if(d) draftDel(d.kind,d.data._tok); const b=$('.dban'); if(b) b.remove(); } });
 function lastOrder(name){ return name?D.orders.filter(o=>o['Client']===name&&o['Status']!=='Cancelled'&&linesOf(o['Order ID']).length).sort(byOrdDesc)[0]:null; }
 function orderQuick(){ if(!OF||OF.id||!OF.client||OF.lines.some(l=>l.product)) return ''; const o=lastOrder(OF.client); if(!o) return ''; const ls=linesOf(o['Order ID']);
   return `<button type="button" class="again" data-act="again">${ICON.ret}<span class="grow"><b>Same as last time</b><small>${ls.map(l=>num(l['Bags'])+' × '+esc(pShort(l['Product']))).join(', ')}</small></span><em>${fd(o['Order date'])}</em></button>`; }
@@ -3008,11 +3087,13 @@ function usualRice(l,i){ if(l.product||!OF.client) return ''; const n={}; D.orde
 /* ---------- drafts: close a half-filled order or payment by accident and it waits for you (this device only) ---------- */
 let DRAFT_OFFER=null;
 const draftHas=(k,x)=>!!x&&!x.id&&(k==='orderForm'?x.lines.some(l=>l.product||num(l.bags)):num(x.amount)>0);
-function draftSave(k){ const x=k==='orderForm'?OF:CF; if(!draftHas(k,x)) return; clearTimeout(draftSave.t); const s=JSON.stringify({at:Date.now(),data:x}); draftSave.p=[k,s]; draftSave.t=setTimeout(draftFlush,300); }
-function draftFlush(){ clearTimeout(draftSave.t); if(draftSave.p) LS.set('draft_'+draftSave.p[0],draftSave.p[1]); draftSave.p=null; }
-function draftClear(k){ clearTimeout(draftSave.t); draftSave.p=null; LS.set('draft_'+k,''); }
-function draftOffer(k){ DRAFT_OFFER=null; try{ const d=JSON.parse(LS.get('draft_'+k,'')||'null'); if(d&&Date.now()-d.at<864e5&&draftHas(k,d.data)) DRAFT_OFFER={kind:k,data:d.data,at:d.at}; }catch(e){} }
-function draftBan(k){ const d=DRAFT_OFFER; if(!d||d.kind!==k) return ''; const x=d.data; return `<div class="dban"><span class="grow"><b>Unfinished ${k==='orderForm'?'order':'payment'}</b><small>${esc(x.client||'No client yet')}${k==='orderForm'?' · '+pl(x.lines.reduce((a,l)=>a+num(l.bags),0),'bag'):' · '+rs(x.amount)} · ${esc(agoDate(d.at))}</small></span><button type="button" data-act="draftUse">Continue</button><button type="button" class="dx" data-act="draftDrop" aria-label="Discard">×</button></div>`; }
+function draftAll(k){ try{ let a=JSON.parse(LS.get('draft_'+k,'')||'[]'), old=false; if(!Array.isArray(a)) a=a&&a.data?[a]:[]; a=a.filter(x=>x&&x.data&&Date.now()-x.at<864e5&&draftHas(k,x.data)); a.forEach(x=>{ if(!x.data._tok){ x.data._tok=rid(); old=true; } }); if(old) LS.set('draft_'+k,JSON.stringify(a)); return a; }catch(e){ return []; } }
+function draftPut(k,x){ const a=draftAll(k).filter(y=>y.data._tok!==x._tok); a.unshift({at:Date.now(),data:x}); LS.set('draft_'+k,JSON.stringify(a.slice(0,3))); }
+function draftDel(k,t){ if(draftSave.p&&draftSave.p[1]._tok===t){ clearTimeout(draftSave.t); draftSave.p=null; } LS.set('draft_'+k,JSON.stringify(draftAll(k).filter(y=>y.data._tok!==t))); }
+function draftSave(k){ const x=k==='orderForm'?OF:CF; if(!draftHas(k,x)) return; clearTimeout(draftSave.t); draftSave.p=[k,x]; draftSave.t=setTimeout(draftFlush,300); }
+function draftFlush(){ clearTimeout(draftSave.t); const p=draftSave.p; draftSave.p=null; if(p) draftPut(p[0],p[1]); }
+function draftOffer(k){ const d=draftAll(k).find(x=>!FLY.has(x.data._tok)); DRAFT_OFFER=d?{kind:k,data:d.data,at:d.at}:null; }
+function draftBan(k){ const d=DRAFT_OFFER; if(!d||d.kind!==k) return ''; const x=d.data; return `<div class="dban"><span class="grow"><b>${x._sent?(k==='orderForm'?'Order not confirmed as saved':'Payment not confirmed as saved'):'Unfinished '+(k==='orderForm'?'order':'payment')}</b><small>${esc(x.client||'No client yet')}${k==='orderForm'?' · '+pl(x.lines.reduce((a,l)=>a+num(l.bags),0),'bag'):' · '+rs(x.amount)} · ${esc(agoDate(d.at))}</small></span><button type="button" data-act="draftUse">Continue</button><button type="button" class="dx" data-act="draftDrop" aria-label="Discard">×</button></div>`; }
 
 /* ---------- keep the open form above the iPhone keyboard ---------- */
 (function(){ const v=window.visualViewport; if(!v) return; let r=0; const f=()=>{ r=0; const kb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop)); const on=kb>120&&v.scale<1.05&&innerWidth<900; const h=document.documentElement; h.style.setProperty('--kb',on?kb+'px':'0px'); h.classList.toggle('kbd',on);
@@ -3125,9 +3206,9 @@ function applyLook(){ const r=document.documentElement; r.dataset.sum=sumPref();
 function applyTheme(){ const t=themePref(); const dark=t==='dark'||(t==='auto'&&mq.matches); document.documentElement.dataset.theme=dark?'dark':'light'; applyLook(); }
 mq.addEventListener&&mq.addEventListener('change',applyTheme);
 applyTheme();
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&D&&!SHEET&&Date.now()-(D._at||0)>180000) refresh(true); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') dayTick(); if(document.visibilityState==='visible'&&D&&!SHEET&&Date.now()-(D._at||0)>180000) refresh(true); });
 if(UIP.start&&START_OPTS.some(x=>x[0]===UIP.start)) VIEW=UIP.start;
-if(window.__BOOT&&window.__BOOT.clients){ D=window.__BOOT; D.today=todayPK(); D._at=0; render(); refresh(true); }
+if(window.__BOOT&&window.__BOOT.clients){ D=window.__BOOT; D.today=todayPK(); D._at=0; D._was=Number(window.__BOOT_AT)||0; render(); refresh(true); }
 else call('appBoot').then(d=>{ D=d; D.today=todayPK(); D._at=Date.now(); render(); }).catch(e=>{ hideSplash(); $('#main').innerHTML=`<div class="card" style="margin-top:40px"><h2 style="font:400 28px var(--serif);margin:0 0 8px">Couldn't load</h2><div class="muted">${esc(e&&e.message||e)}</div><button class="btn p" style="margin-top:14px" data-act="refresh">Try again</button></div>`; });
 /* ---------- photos, avatars, covers, map (round 16) ---------- */
 function mediaKey(kind,name){ return (kind==='s'?'s:':'c:')+String(name||'').trim(); }
@@ -3279,7 +3360,7 @@ function mapMe(){}
     call:function(fn,args){
       return post({op:'call',t:tok(),fn:fn,args:args}).then(function(j){
         if(j&&j.ok){
-          if(fn==='appBoot') ls('aab_gdata',JSON.stringify(j.result));
+          if(fn==='appBoot') { ls('aab_gdata',JSON.stringify(j.result)); ls('aab_gat',String(Date.now())); }
           if(fn==='appSetPref') prefPatch(args[0],args[1]);
           return j.result; }
         if(j&&(j.code==='GATE_TOKEN'||j.code==='GATE_OFF')) G.lock(j.error);
@@ -3287,7 +3368,7 @@ function mapMe(){}
       },function(){ throw netErr(); });
     },
     id:(ls(K)||'').slice(0,8),
-    lock:function(msg){ ls(K,null); ls('aab_gdata',null); ls('aab_gprefs',null); try{ if(msg) sessionStorage.setItem('aab_gmsg',msg); }catch(e){} location.reload(); }
+    lock:function(msg){ ls(K,null); ls('aab_gdata',null); ls('aab_gat',null); ls('aab_gprefs',null); try{ if(msg) sessionStorage.setItem('aab_gmsg',msg); }catch(e){} location.reload(); }
   };
   function prefPatch(k,v){ var p=jp(ls('aab_gprefs')); if(!p) return; try{
     if(k==='theme') p.theme=v; else if(k==='tabs') p.tabs=String(v).split(','); else if(k==='qa') p.qa=String(v).split(',');
@@ -3295,7 +3376,7 @@ function mapMe(){}
   function savePrefs(p){ var c={}; for(var k in p) if(k!=='boot') c[k]=p[k]; ls('aab_gprefs',JSON.stringify(c)); }
   var started=false;
   function start(p){ if(started) return; started=true;
-    window.__UI=p.ui||null; window.__TABS=p.tabs||null; window.__QA=p.qa||null; window.__NOTIFY=p.notify||null; window.__THEME=p.theme||''; window.__WA=p.wa||{}; window.__BOOT=p.boot||null;
+    window.__UI=p.ui||null; window.__TABS=p.tabs||null; window.__QA=p.qa||null; window.__NOTIFY=p.notify||null; window.__THEME=p.theme||''; window.__WA=p.wa||{}; window.__BOOT=p.boot||null; window.__BOOT_AT=Number(ls('aab_gat'))||0;
     var ss=document.querySelectorAll('script.aab');
     for(var i=0;i<ss.length;i++){ var n=document.createElement('script'); n.textContent=ss[i].textContent; document.body.appendChild(n); } }
   function fail(msg,retry){ var s=document.getElementById('splash'); if(s) s.classList.add('out');
