@@ -808,12 +808,13 @@ label.f.auto .money .in{background:none}
 .arc .grow{min-width:0}.arc b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arc small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arc small i{font-style:normal;color:var(--accent);font-weight:600}
 .arc .mono{font-size:13px;font-weight:600;flex:none}.arh{width:44px;height:50px;border:0;background:none;color:var(--muted);display:grid;place-items:center;touch-action:none;cursor:grab;flex:none;-webkit-user-select:none;user-select:none}.arh svg{width:18px;height:18px}
 .artop{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.lmapin{position:absolute;inset:0;opacity:0;transition:opacity .5s}.lmapin.rdy{opacity:1}#lmap .maplibregl-map{font:inherit}.lmapin.osmr canvas{filter:none}[data-theme=dark] .lmapin.osmr canvas{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.5)}
+#lmap .lmapin{position:absolute;inset:0;opacity:0;transition:opacity .5s}#lmap .lmapin.rdy{opacity:1}#lmap .maplibregl-map{font:inherit}.lmapin.osmr canvas{filter:none}[data-theme=dark] .lmapin.osmr canvas{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.5)}
 #lmap .maplibregl-ctrl-bottom-left{bottom:calc(env(safe-area-inset-bottom) + 186px);left:4px;z-index:3}#lmap .maplibregl-ctrl-attrib{font-size:10px;background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--muted);border-radius:12px}#lmap .maplibregl-ctrl-attrib a{color:inherit}[data-theme=dark] #lmap .maplibregl-ctrl-attrib-button{filter:invert(1)}
 @media(min-width:900px){#lmap .maplibregl-ctrl-bottom-left{bottom:8px}}
 .mapfab.on{background:var(--accent);color:#fff}.mapfab b{font:700 13px Inter,system-ui,sans-serif}.mdot{width:16px;height:16px;border-radius:50%;background:#2F7DF6;border:3px solid #fff;box-shadow:0 0 0 7px rgba(47,125,246,.22),0 2px 8px rgba(0,0,0,.3)}
 /* round 20: supplier payments, staff documents, moving avatars */
 .mslim .mv2{margin-left:auto;font-weight:600;font-size:15px}.stacts{display:flex;gap:8px;margin-top:12px}.stacts .btn{flex:1}.payo{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.payo .grow{cursor:pointer;min-width:0}.payo small{display:block;color:var(--muted);font-size:12px}
+#side .nav span{white-space:nowrap}#side .nav[data-v=suppays] span{letter-spacing:-.25px}
 .lkst{cursor:pointer}.lkst small::after{content:' ›';opacity:.7}
 .ava .a-shake{animation:aShake 1.6s ease-in-out infinite}.ava .a-lift{animation:aLift 3.6s ease-in-out infinite}.ava .a-belt{animation:aBelt 3.4s linear infinite}
 @keyframes aShake{0%,100%{transform:translateX(-1.6px) rotate(-1.5deg)}50%{transform:translateX(1.6px) rotate(1.5deg)}}@keyframes aLift{0%,15%,100%{transform:none}50%,70%{transform:translateY(-9px)}}@keyframes aBelt{to{transform:translateX(-16px)}}

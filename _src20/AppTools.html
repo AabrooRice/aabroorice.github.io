@@ -944,15 +944,16 @@ const loadScript=src=>loadScript[src]||(loadScript[src]=new Promise((ok,no)=>{ c
 const OSM_RAS={version:8,sources:{o:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap contributors'}},layers:[{id:'o',type:'raster',source:'o'}]};
 async function mapStyle(dark){
   if(!mapStyle.j){ const r=await fetch('https://tiles.openfreemap.org/styles/liberty'); if(!r.ok) throw new Error('style'); mapStyle.j=await r.json(); }
-  const C=dark?{bg:'#1C1D20',res:'#202125',ind:'#222327',green:'#222B25',water:'#17303B',road:'#34363C',roadC:'#1A1B1E',main:'#4A473F',mainC:'#1A1B1E',mot:'#7A5E35',motC:'#2A2318',rail:'#3A3B40',bld:'#26272C',b3:'#383A41',tx:'#C9C4B8',tx2:'#8F8B82',wt:'#6FA3B5',halo:'#1A1B1E',line:'#45464C'}
-   :{bg:'#F5F2EA',res:'#F0ECE2',ind:'#ECE7DB',green:'#D9E5CC',water:'#B4D3DD',road:'#FFFFFF',roadC:'#E1DACA',main:'#FFF3D6',mainC:'#E3CFA0',mot:'#F5CE8E',motC:'#DDA75A',rail:'#CFC8B9',bld:'#E9E2D3',b3:'#E4DBC9',tx:'#4B463C',tx2:'#857E70',wt:'#4F8496',halo:'#FBF9F4',line:'#C9C0AE'};
+  const C=dark?{bg:'#1C1D20',res:'#202125',ind:'#222327',green:'#222B25',water:'#17303B',road:'#34363C',sec:'#3D3D3F',secC:'#1A1B1E',roadC:'#1A1B1E',main:'#4A473F',mainC:'#1A1B1E',mot:'#7A5E35',motC:'#2A2318',rail:'#3A3B40',bld:'#26272C',b3:'#383A41',tx:'#C9C4B8',tx2:'#8F8B82',wt:'#6FA3B5',halo:'#1A1B1E',line:'#45464C'}
+   :{bg:'#F5F2EA',res:'#F0ECE2',ind:'#ECE7DB',green:'#D9E5CC',water:'#B4D3DD',road:'#FFFFFF',sec:'#FFFDF6',secC:'#E3D9C4',roadC:'#E1DACA',main:'#FFF3D6',mainC:'#E3CFA0',mot:'#F5CE8E',motC:'#DDA75A',rail:'#CFC8B9',bld:'#E9E2D3',b3:'#E4DBC9',tx:'#4B463C',tx2:'#857E70',wt:'#4F8496',halo:'#FBF9F4',line:'#C9C0AE'};
   const s=JSON.parse(JSON.stringify(mapStyle.j)); s.layers=s.layers.filter(l=>!/^natural_earth|_pattern|wetland|shield|one_way|hatching|^poi_r20/.test(l.id));
   s.layers.forEach(l=>{ const p=l.paint=l.paint||{}, d=l.id, y=l.type;
     if(y==='background') p['background-color']=C.bg;
     else if(y==='fill'){ delete p['fill-pattern']; delete p['fill-outline-color']; p['fill-color']=d==='water'?C.water:/^building/.test(d)?C.bld:/residential/.test(d)?C.res:/park|wood|grass|pitch|track|cemetery/.test(d)?C.green:C.ind; if(/park|wood|grass/.test(d)) p['fill-opacity']=.85; }
     else if(y==='fill-extrusion'){ p['fill-extrusion-color']=C.b3; p['fill-extrusion-opacity']=.82; }
-    else if(y==='line'){ p['line-color']=/^waterway/.test(d)?C.water:/^park/.test(d)?C.green:/boundary/.test(d)?C.line:/rail/.test(d)?C.rail:/motorway/.test(d)?(/casing/.test(d)?C.motC:C.mot):/trunk|primary|secondary/.test(d)?(/casing/.test(d)?C.mainC:C.main):/casing/.test(d)?C.roadC:C.road; }
-    else if(y==='symbol'){ const w=/water/.test(d); p['text-color']=w?C.wt:/^label_(city|town)|major/.test(d)?C.tx:C.tx2; p['text-halo-color']=C.halo; p['text-halo-width']=1.4; if(/^poi/.test(d)) p['icon-opacity']=dark?.55:.75; } });
+    else if(y==='line'){ p['line-color']=/^waterway/.test(d)?C.water:/^park/.test(d)?C.green:/boundary/.test(d)?C.line:/rail/.test(d)?C.rail:/motorway/.test(d)?(/casing/.test(d)?C.motC:C.mot):/secondary/.test(d)?(/casing/.test(d)?C.secC:C.sec):/trunk|primary/.test(d)?(/casing/.test(d)?C.mainC:C.main):/casing/.test(d)?C.roadC:C.road; }
+    else if(y==='symbol'){ const w=/water/.test(d); p['text-color']=w?C.wt:/^label_(city|town)|major/.test(d)?C.tx:C.tx2; p['text-halo-color']=C.halo; p['text-halo-width']=1.4; if(/^poi/.test(d)) p['icon-opacity']=dark?.55:.75; 
+      /* one clear name per place: the free tiles can't shape Urdu letters properly */ if(l.layout&&/name/.test(JSON.stringify(l.layout['text-field']||''))) l.layout['text-field']=['coalesce',['get','name_en'],['get','name:latin'],['get','name']]; } });
   return s; }
 let MAP3D=false;
 /* one map is kept alive, so filters, pins and coming back are instant */
