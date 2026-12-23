@@ -691,7 +691,7 @@ label.f.auto>.in{background:color-mix(in srgb,var(--sand) 26%,var(--surface));bo
 .mapcard{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:500;background:var(--surface);border-radius:22px;box-shadow:0 10px 34px rgba(0,0,0,.18);padding:14px;animation:mcIn .38s cubic-bezier(.2,.9,.25,1.15) both}
 @media(min-width:900px){.mapcard{left:auto;right:20px;width:380px;bottom:24px}}
 @keyframes mcIn{from{opacity:0;transform:translateY(22px) scale(.97)}}
-.mapcard.mini{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px}.mapcard b{display:block;font-size:15px}.mapcard small{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
+.mapcard.mcmini{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px}.mapcard b{display:block;font-size:15px}.mapcard small{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
 .mctop{display:flex;align-items:center;gap:11px;padding-right:22px}.mcbal{text-align:right}.mcbal span{display:block;font-size:11px;color:var(--muted)}.mcbal b{font-size:16px}.mcbal b.bad{color:var(--bad,#B3261E)}
 .mcbtn{display:flex;gap:8px;margin-top:12px}.mcbtn .btn{flex:1;text-align:center;justify-content:center}.mcbtn .ib{flex:none}
 .mcx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;padding:4px}
@@ -3436,7 +3436,7 @@ VIEWS.map=()=>{ const cs=mapClients(), on=cs.filter(geoOf), off=D.clients.filter
     ${on.length>1?`<button class="mapfab" data-act="mapRoute" aria-label="Plan a route">${ICON.route}</button>`:''}
    </div>
    ${MAPPLACE?`<div class="mapcross"><i></i></div><div class="mapcard place"><b>Place ${esc(MAPPLACE)}</b><small>Move the map so the pin sits on the shop, then save.</small><div class="mcbtn"><button class="btn s" data-act="mapPlaceCancel">Cancel</button><button class="btn s" data-act="mapMe">Use my location</button><button class="btn p" data-act="mapPlaceSave">Save here</button></div></div>`
-   :MAPSEL?mapCard():off.length?`<div class="mapcard mini"><div class="grow"><b>${off.length} not on the map yet</b><small>Place them once, and they stay put</small></div><button class="btn s" data-act="mapList">Place</button></div>`:''}
+   :MAPSEL?mapCard():off.length?`<div class="mapcard mcmini"><div class="grow"><b>${off.length} not on the map yet</b><small>Place them once, and they stay put</small></div><button class="btn s" data-act="mapList">Place</button></div>`:''}
   </div>`; };
 function mapCard(){ const c=D.clients.find(x=>x['Shop name']===MAPSEL); if(!c) return ''; const ph=c['Phone'], g=geoOf(c); const p=payDay(c['Shop name']);
   return `<div class="mapcard"><button class="mcx" data-act="mapClose" aria-label="Close">×</button><div class="mctop">${AV('c',c['Shop name'],'')}<div class="grow" style="min-width:0"><b>${esc(c['Shop name'])}</b><small>${[c['Area'],p&&p.d>=0?'pays '+DOWS[p.d]:''].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</small></div><div class="mcbal"><span>${num(c['Overdue'])>0?'Overdue':'Owes'}</span><b class="mono ${num(c['Overdue'])>0?'bad':''}">${rsk(num(c['Overdue'])>0?c['Overdue']:c['Balance'])}</b></div></div>
