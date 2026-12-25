@@ -838,6 +838,24 @@ label.f.auto .money .in{background:none}
 .lkst{cursor:pointer}.lkst small::after{content:' ›';opacity:.7}
 .ava .a-shake{animation:aShake 1.6s ease-in-out infinite}.ava .a-lift{animation:aLift 3.6s ease-in-out infinite}.ava .a-belt{animation:aBelt 3.4s linear infinite}
 @keyframes aShake{0%,100%{transform:translateX(-1.6px) rotate(-1.5deg)}50%{transform:translateX(1.6px) rotate(1.5deg)}}@keyframes aLift{0%,15%,100%{transform:none}50%,70%{transform:translateY(-9px)}}@keyframes aBelt{to{transform:translateX(-16px)}}
+/* ---------- round 21: bags, notes, draft orders, assistant, users ---------- */
+.bagv{align-content:center;line-height:1.05;border-radius:12px!important;overflow:hidden;cursor:pointer}.bagv .ava{width:100%;height:100%;display:block}.av.bagv{width:46px;height:46px}.av.bagv.big{width:84px;height:84px;border-radius:20px!important}.pkr .av.bagv{width:40px;height:40px}.baghero{align-items:center}
+.b-br{transform-origin:20px 35px;animation:bbr 4.5s ease-in-out infinite}.b-sh{animation:bsh 6s ease-in-out infinite}.b-tw{animation:btw 3.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes bbr{0%,100%{transform:scale(1)}50%{transform:scale(1.018,.985)}}@keyframes bsh{0%,62%{transform:translateX(0)}86%,100%{transform:translateX(46px)}}@keyframes btw{0%,100%{opacity:1}50%{opacity:.78}}
+@media(prefers-reduced-motion:reduce){.b-br,.b-sh,.b-tw{animation:none}}
+.ntl{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}.ntr{position:relative;padding:12px 16px;cursor:pointer;border-top:1px solid var(--line)}.ntr:first-child{border-top:0}.ntr>b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ntr small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.ntr small span{color:var(--ink);margin-right:8px}.ntr>i{position:absolute;right:14px;top:13px;font:600 10.5px var(--sans);color:var(--accent);background:var(--surface);padding-left:6px}.ntr:not(.bin):active{background:var(--surface2)}.ntr.bin{cursor:default}.ntr p{margin:6px 0 0;font-size:13.5px;white-space:pre-wrap}.ntrb{display:flex;gap:8px;margin-top:10px}
+.ntempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:44px 20px;color:var(--muted);cursor:pointer}.ntempty svg{width:34px;height:34px;color:var(--accent);margin-bottom:8px}.ntempty b{font:400 23px var(--serif);color:var(--ink)}.ntempty small{font-size:13px}
+.ntbin{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);cursor:pointer;font-size:14px;margin-top:6px}.ntbin svg{width:18px;height:18px;color:var(--muted)}.ntbin span:first-of-type{flex:1}.ntbin em{font-style:normal;color:var(--muted)}
+.nttx{display:block;width:100%;min-height:38vh;border:0;background:none;resize:none;outline:0;font:400 16px/1.55 var(--sans);color:var(--ink);padding:2px 2px 12px}.ntmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 2px;border-top:1px solid var(--line)}.nttools{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.nttools .chipb{text-decoration:none;padding:8px 13px;font-size:12.5px}.chipb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chipb.bad{color:var(--over)}.chipb svg{width:15px;height:15px}
+.dfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-bottom:14px}.dfc{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;cursor:pointer;transition:transform .2s var(--ease)}.dfc:active{transform:scale(.985)}.dfc.dn{opacity:.68}.dfh{display:flex;align-items:baseline;gap:10px}.dfh b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dfh small{color:var(--muted);font-size:12px}.dfl{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12.5px;color:var(--muted);margin:5px 0 10px}.dff{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:10px}.dff>span{font-weight:600;font-size:16px}.dff em{font-style:normal;font-size:12.5px}.dfp{color:var(--paid);font-weight:600}.dfp.neg{color:var(--over)}
+.dfpr{display:flex;gap:10px;align-items:flex-end}.dfpr>.f{flex:1;min-width:0}.dfpr .bagv{flex:none;margin-bottom:12px;cursor:default}.four{display:grid;grid-template-columns:.8fr 1fr 1fr .9fr;gap:8px}.four .in{padding-left:9px;padding-right:6px}
+.aslog{display:flex;flex-direction:column;gap:9px;min-height:120px;padding-bottom:12px}.asint{margin:auto 0;padding:16px 4px}.asint b{display:block;font:400 25px var(--serif);margin-bottom:3px}.asint small{font-size:13.5px;color:var(--muted)}.asm{max-width:88%;align-self:flex-start;background:var(--surface2);border-radius:18px 18px 18px 6px;padding:11px 14px;font-size:14.5px;line-height:1.45}.asm.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:18px 18px 6px 18px}.asb{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.asb .chipb{padding:8px 13px}.asl{margin-top:7px}.asl>div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line);cursor:pointer;font-size:13.5px}
+.asex{display:flex;gap:7px;overflow-x:auto;margin:0 -18px;padding:4px 18px 8px;scrollbar-width:none}.asex::-webkit-scrollbar{display:none}.asex .chipb{flex:none;font-weight:500;font-size:12.5px;padding:8px 12px}
+.asbar{display:flex;gap:8px;width:100%;align-items:center}.asbar .in{flex:1;margin:0;border-radius:99px;padding-left:17px}.asbar button{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:var(--surface2);color:var(--ink)}.asbar .asgo{background:var(--accent);color:var(--accentInk)}.asbar button svg{width:20px;height:20px}.asmic.on{background:var(--accent);color:var(--accentInk);animation:asm 1.2s ease-in-out infinite}@keyframes asm{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.asrow{display:flex;align-items:center;gap:11px;width:100%;border:0;text-align:left;border-radius:16px;padding:11px 14px;margin:0 0 10px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--ink);cursor:pointer;font:500 14px var(--sans)}.asrow svg{width:20px;height:20px;color:var(--accent);flex:none}.asrow small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.gmf{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--surface2)}.gmshops{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 96px);display:flex;gap:8px;overflow-x:auto;padding:6px 14px;scrollbar-width:none}.gmshops::-webkit-scrollbar{display:none}.gmshops button{flex:none;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:5px 14px 5px 5px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font:600 13px var(--sans);cursor:pointer}.gmshops button.on{background:var(--ink);color:var(--bg)}.gmshops .av{width:30px;height:30px;font-size:11px}@media(min-width:900px){.gmshops{bottom:18px}}
+.wrapd .t small{white-space:normal}
+.mgrid>.solo,html[data-role=u] .mtile.t-ex{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -911,7 +929,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const fd=s=>{if(!s||typeof s!=='string'||s.length<10)return '';const[y,m,d]=s.split('-');return Number(d)+' '+MON[m-1]+(y!==D.today.slice(0,4)?' '+y:'')};
 const days=(a,b)=>Math.round((new Date(a)-new Date(b))/864e5);
 const initials=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const ICON={
+const ICON={trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
  orders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>',
  coll:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>',
@@ -927,6 +945,16 @@ const ICON={
  search:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>'
 };
+ICON.note='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v10l-5 6H5z"/><path d="M14 20v-6h5M8.5 8.5h7M8.5 12h4"/></svg>';
+ICON.draft='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v5M6 3v18h5M15 3v4h4M9 11h5"/><path d="M14 20.5l.6-2.6 4.8-4.8 2 2-4.8 4.8z"/></svg>';
+ICON.mic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+ICON.up='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+ICON.spark='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.8 5 3 7.2 8 8-5 .8-7.2 3-8 8-.8-5-3-7.2-8-8 5-.8 7.2-3 8-8zM19 3v3M20.5 4.5h-3"/></svg>';
+/* who is using this device: the admin sees everything, a user sees what the admin allows */
+function ROLEU(){ return window.__ROLE==='u'; }
+function can(k){ return !ROLEU()||!!((window.__PERM||{})[k]); }
+function canView(k){ return !VNEED[k]||can(VNEED[k]); }
+const VNEED={suppliers:'money',supplier:'money',suppays:'money',cash:'money',staff:'money',products:'money',stock:'money',returns:'money',week:'profit',expenses:'expenses'};
 ICON.order=ICON.orders; ICON.client=ICON.clients;
 const LOGO=(s=34,dark)=>`<svg width="${s}" height="${s*96/84}" viewBox="0 0 84 96"><ellipse cx="28" cy="50" rx="10" ry="44" transform="rotate(18 28 50)" fill="#A8452C"/><ellipse cx="56" cy="50" rx="10" ry="44" transform="rotate(-18 56 50)" fill="${dark?'#F2F1EE':'currentColor'}"/><ellipse cx="42" cy="62" rx="5" ry="16" transform="rotate(90 42 62)" fill="#D9C7A3"/></svg>`;
 
@@ -989,7 +1017,7 @@ function weekVars(w){ return {from:fd(w.a),to:fd(w.b),sold:rs(w.sales),orders:w.
 /* ---------- WhatsApp message templates (Settings › WhatsApp messages; shared by everyone) ---------- */
 const BIZ=()=>S('Business name')||'Aabroo Rice Traders';
 const WA_DEF={
-  thanks:{name:'Payment received',use:'Thank-you after a client pays, and the receipt',t:'Assalam o Alaikum {name},\n\n✅ We have received your payment of *{amount}* on *{day} {date}* ({method}). JazakAllah, thank you!\n\n{balance_line}\n\n*{business}* 🌾',
+  thanks:{name:'Collection received',use:'Thank-you after a client pays, and the receipt',t:'Assalam o Alaikum {name},\n\n✅ We have received your payment of *{amount}* on *{day} {date}* ({method}). JazakAllah, thank you!\n\n{balance_line}\n\n*{business}* 🌾',
     vars:{name:'owner or shop',shop:'shop name',amount:'amount paid',day:'weekday',date:'date',method:'Cash, Bank…',balance:'balance left',balance_line:'balance, or “fully clear 🎉”',business:'your business'}},
   remind:{name:'Payment reminder',use:'Remind button, Reminders and the statement',t:'Assalam o Alaikum {name},\n\nA gentle reminder from *{business}*. Your current balance is *{balance}*{overdue_note}.\n{next_line}\n\nYou can pay in cash or by bank transfer:\n{bank}\n\nThank you for your business. 🌾',
     vars:{name:'owner or shop',shop:'shop name',balance:'balance',overdue:'amount overdue',overdue_note:'“(Rs … past the agreed period)” when late',next_line:'“Next payment is due …”',bank:'your bank details',business:'your business'}},
@@ -1015,8 +1043,8 @@ function fillTpl(k,v,tpl){ const t=tpl!=null?tpl:WA_CUR(k); v=Object.assign({bus
   return t.replace(/\{(\w+)\}/g,(m,n)=>v[n]!=null?String(v[n]):m).replace(/\(\s*\)/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
 function thanksText(x){ return fillTpl('thanks',thanksVars(x)); }
 /* ---------- swipe actions you can choose (Settings › Lists & swipes) ---------- */
-const SWIPE_CAT={clients:{pay:['Payment'],remind:['Remind'],call:['Call'],order:['New order'],stmt:['Statement']},
-  orders:{pay:['Payment'],invoice:['Invoice'],slip:['Slip'],call:['Call'],wa:['WhatsApp']},
+const SWIPE_CAT={clients:{pay:['Collection'],remind:['Remind'],call:['Call'],order:['New order'],stmt:['Statement']},
+  orders:{pay:['Collection'],invoice:['Invoice'],slip:['Slip'],call:['Call'],wa:['WhatsApp']},
   colls:{receipt:['Receipt'],thanks:['WhatsApp'],call:['Call'],edit:['Edit']},
   sups:{receipt:['Receipt'],wa:['WhatsApp'],call:['Call'],edit:['Edit']}};
 const SWIPE_DEF={clients:{L:['pay','remind','call'],R:[]},orders:{L:['pay','invoice','slip'],R:['call','wa']},colls:{L:['receipt'],R:['thanks','call']},sups:{L:['receipt','edit'],R:['wa','call']}};
@@ -1164,20 +1192,23 @@ Object.assign(AVA,{
  dhaba:{n:'Hotel / dhaba',g:'shop',bg:['#F9D9C2','#C9683B'],s:'<path d="M7 17h26v16H7z" fill="#FBF6EC"/><path d="M5 12h30v5.500H5z" fill="#7A3322"/><path d="M12 14.800h16" stroke="#F2C14E" stroke-width="2" stroke-linecap="round"/><path d="M13 24.500h14l-1.200 5a3 3 0 0 1-3 2.500h-5.600a3 3 0 0 1-3-2.500z" fill="#3B2F2A"/><path d="M13 24c1-3 4-4 7-4s6 1 7 4z" fill="#fff"/><g class="a-steam" stroke="#fff" stroke-width="1.700" stroke-linecap="round" fill="none"><path d="M15 10c-2-2 2-3 0-5"/><path d="M20 10c-2-2 2-3 0-5"/><path d="M25 10c-2-2 2-3 0-5"/></g><path d="M5 33.500h30" stroke="#8A3F1E" stroke-width="1.600" stroke-linecap="round"/>'}
 });
 AVA.shop.g='shop'; AVA.shop.n='Dukaan'; AVA.shop.st=0;
-const TAB_OPTS={home:['Home','home'],orders:['Orders','order'],payments:['Collections','coll'],suppays:['Supplier payments','pout'],clients:['Clients','client'],suppliers:['Suppliers','truck'],reminders:['Reminders','wa'],expenses:['Expenses','receipt'],cash:['Cash & bank','swap'],staff:['Staff','staff'],stock:['Products','box'],returns:['Returns','ret'],map:['Map','map']};
-const TAB_DEFAULT=['home','orders','payments'];
+const TAB_OPTS={home:['Home','home'],orders:['Orders','order'],payments:['Collections','coll'],suppays:['Supplier payments','pout'],clients:['Clients','client'],suppliers:['Suppliers','truck'],reminders:['Reminders','wa'],expenses:['Expenses','receipt'],cash:['Cash & bank','swap'],staff:['Staff','staff'],stock:['Products','box'],returns:['Returns','ret'],map:['Map','map'],drafts:['Draft orders','draft'],notes:['Notes','note']};
+const TAB_DEFAULT=['home','clients','suppliers'];
+/* Home's four buttons (Settings › Home & start) */
+const PILL_DEFAULT=['orders','payments','staff','map'];
+function myPills(){ const p=UIP.pills; return Array.isArray(p)&&p.length===4&&p.every(x=>TAB_OPTS[x]&&x!=='home')&&new Set(p).size===4?p:PILL_DEFAULT; }
 const TAB_OWNS={clients:['client'],suppliers:['supplier'],orders:[],payments:[],home:['week'],reminders:[],stock:['products'],products:['stock']};
-function myTabs(){ const t=(window.__TABS||String(LS.get('tabs','')).split(',')); return Array.isArray(t)&&t.length===3&&t.every(x=>TAB_OPTS[x])?t:TAB_DEFAULT; }
+function myTabs(){ const t=(window.__TABS||String(LS.get('tabs2','')).split(',')); return Array.isArray(t)&&t.length===3&&t.every(x=>TAB_OPTS[x]&&canView(x))?t:TAB_DEFAULT.every(canView)?TAB_DEFAULT:['home','clients','orders']; }
 function tabOwner(v){ const t=myTabs(); if(t.includes(v)) return v; for(const k of t) if((TAB_OWNS[k]||[]).includes(v)) return k; return 'more'; }
 let SHELL_KEY='';
 function shell(){
-  const own=tabOwner(VIEW), t=myTabs(), glass=!!UIP.glass; const key=t.join(',')+'|'+glass+'|'+(D&&D.me||'');
+  const own=tabOwner(VIEW), t=myTabs(), glass=!!UIP.glass; const key=t.join(',')+'|'+(window.__ROLE||'')+'|'+glass+'|'+(D&&D.me||'');
   if(key!==SHELL_KEY){ SHELL_KEY=key;
     const nav=(v,l,ic)=>`<div class="nav" data-act="go" data-root="1" data-v="${v}">${ICON[ic]}<span>${l}</span></div>`;
     $('#side').innerHTML=`<div class="brand">${LOGO(30)}<div><b>Aabroo</b><small>RICE TRADERS</small></div></div>`+
-      nav('home','Home','home')+nav('orders','Orders','order')+nav('payments','Collections','coll')+nav('reminders','Reminders','wa')+
+      nav('home','Home','home')+nav('orders','Orders','order')+nav('payments','Collections','coll')+nav('reminders','Reminders','wa')+nav('drafts','Draft orders','draft')+nav('notes','Notes','note')+nav('map','Map','map')+
       `<div class="navh">People</div>`+nav('clients','Clients','client')+nav('suppliers','Suppliers','truck')+nav('staff','Staff','staff')+
-      `<div class="navh">Money</div>`+nav('more','Overview','bank')+nav('suppays','Supplier payments','pout')+nav('expenses','Expenses','receipt')+nav('cash','Cash & bank','swap')+`<div class="navh">Stock</div>`+nav('products','Products','box')+nav('returns','Returns & buybacks','ret')+
+      `<div class="navh">Money</div>`+nav('more',ROLEU()?'More':'Overview','bank')+nav('suppays','Supplier payments','pout')+nav('expenses','Expenses','receipt')+nav('cash','Cash & bank','swap')+`<div class="navh">Stock</div>`+nav('products','Products','box')+nav('returns','Returns & buybacks','ret')+
       `<div class="nav" data-act="go" data-root="1" data-v="settings" style="margin-top:6px">${ICON.gear}<span>Settings</span></div>`+
       `<button class="btn p new" data-act="plus">${ICON.plus} New</button><div class="foot">${esc(D&&D.me||'')}</div>`;
     const tab=(v,l,ic)=>`<div class="tab" data-act="go" data-root="1" data-v="${v}">${ICON[ic]}<span>${l}</span></div>`;
@@ -1233,7 +1264,7 @@ function go(v,p,mode){
   const y=mode==='root'&&!same?(YMEM[v+'|'+(PARAM||'')]||0):0;
   SC().scrollTo({top:y,behavior:same&&mode==='root'?'smooth':'instant'}); if(!same) GY=SC().scrollTop;
 }
-const PARENT={reminders:'more',week:'home',client:'clients',supplier:'suppliers',clients:'more',suppliers:'more',expenses:'more',cash:'more',staff:'more',stock:'more',products:'more',returns:'more',settings:'more',payments:'more',suppays:'more'};
+const PARENT={reminders:'more',week:'home',client:'clients',supplier:'suppliers',clients:'more',suppliers:'more',expenses:'more',cash:'more',staff:'more',stock:'more',products:'more',returns:'more',settings:'more',payments:'more',suppays:'more',orders:'home',notes:'more',drafts:'more',map:'more'};
 const isRootNow=()=>!HIST.length&&(VIEW==='more'||VIEW==='home'||myTabs().includes(VIEW)||(matchMedia('(min-width: 900px)').matches&&!['client','supplier','week'].includes(VIEW)&&!(VIEW==='settings'&&PARAM)));
 function backTarget(fb){ if(HIST.length) return HIST[HIST.length-1]; if(isRootNow()) return null; if(VIEW==='settings'&&PARAM) return {v:'settings',p:null}; const v=fb||PARENT[VIEW]; return v?{v,p:null}:null; }
 function canBack(){ return !!backTarget(); }
@@ -1241,7 +1272,7 @@ function goBack(fb){
   const t=backTarget(fb); if(!t) return false; if(HIST.length) HIST.pop();
   gFull(); VIEW=t.v; PARAM=t.p||null; NAVDIR='bk'; render(); NAVDIR=''; SC().scrollTo({top:t.y||0,behavior:'instant'}); GY=SC().scrollTop; return true;
 }
-const VLABEL={home:'Home',orders:'Orders',payments:'Collections',suppays:'Supplier payments',clients:'Clients',more:'Manage',suppliers:'Suppliers',expenses:'Expenses',cash:'Cash & bank',staff:'Staff',stock:'Products',products:'Products',returns:'Returns & buybacks',settings:'Settings',reminders:'Reminders',week:'This week'};
+const VLABEL={home:'Home',orders:'Orders',payments:'Collections',suppays:'Supplier payments',clients:'Clients',more:'Manage',suppliers:'Suppliers',expenses:'Expenses',cash:'Cash & bank',staff:'Staff',stock:'Products',products:'Products',returns:'Returns & buybacks',settings:'Settings',reminders:'Reminders',week:'This week',map:'Map',notes:'Notes',drafts:'Draft orders'};
 function backLabel(fb,label){ const t=HIST[HIST.length-1]; if(!t) return label;
   if(t.v==='client'){ const c=clientById(t.p); return c?c['Shop name']:'Client'; }
   if(t.v==='supplier'){ const s=supById(t.p); return s?s['Supplier name']:'Supplier'; }
@@ -1255,7 +1286,7 @@ function filterSwap(btn){ const k=btn.dataset.k, v=btn.dataset.v; if(FILTER[k]==
 function softIn(){ const v=$('#main>div'); if(!v) return; v.classList.remove('softin'); void v.offsetWidth; v.classList.add('softin'); }
 /* a page plays its entrance once; after that it is simply there */
 const SEEN={};
-function render(quiet,root){ if(window.__swClose) window.__swClose(); shell(); const m=$('#main'), sk=VIEW+'|'+(PARAM||''), old=SEEN[sk]; if(D) SEEN[sk]=1; if(old&&!NAVDIR&&(root||!quiet)) quiet=true; m.innerHTML=`<div class="${quiet?'':'view '+NAVDIR+(old?' seen':'')}">${(VIEWS[VIEW]||VIEWS.home)()}</div>`; document.documentElement.classList.toggle('srch',!!SRCH&&!!$('#main .search.on')); document.documentElement.classList.toggle('onmap',VIEW==='map'); if(!quiet&&!old) motion(); if(VIEW==='home') homeAfter(); afterRender(); hideSplash(); }
+function render(quiet,root){ if(window.__swClose) window.__swClose(); shell(); const m=$('#main'), sk=VIEW+'|'+(PARAM||''), old=SEEN[sk]; if(D) SEEN[sk]=1; if(old&&!NAVDIR&&(root||!quiet)) quiet=true; m.innerHTML=`<div class="${quiet?'':'view '+NAVDIR+(old?' seen':'')}">${(canView(VIEW)&&VIEWS[VIEW]||VIEWS.home)()}</div>`; document.documentElement.classList.toggle('srch',!!SRCH&&!!$('#main .search.on')); document.documentElement.classList.toggle('onmap',VIEW==='map'); if(!quiet&&!old) motion(); if(VIEW==='home') homeAfter(); afterRender(); hideSplash(); }
 function topBar(title,sub,right){ return `<div class="top"><div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div>${right||''}</div>`; }
 const refreshBtn=`<button class="btn s" data-act="refresh" title="Refresh" style="padding:10px 12px">↻</button>`;
 
@@ -1282,6 +1313,7 @@ function homeStory(x){ const bits=[];
   if(x.got>0) bits.push(`you've collected <b>${rsk(x.got)}</b> this month`);
   if(!bits.length) return x.owe>0?`Clients owe you <b>${rsk(x.owe)}</b>. Nothing is overdue, which is lovely.`:'Everything is paid up. Enjoy the quiet.';
   const s=bits.join(', '); return s.charAt(0).toUpperCase()+s.slice(1)+'.'; }
+const PSHORT={suppays:'Paid out',drafts:'Drafts',cash:'Cash',reminders:'Remind'};
 VIEWS.home=()=>{
   const owe=D.clients.reduce((a,c)=>a+num(c['Balance']),0), over=D.clients.reduce((a,c)=>a+num(c['Overdue']),0);
   const mk=D.today.slice(0,7), mon=MON[Number(mk.slice(5))-1];
@@ -1343,14 +1375,14 @@ VIEWS.home=()=>{
     const byP={}; D.lines.filter(l=>del.some(o=>o['Order ID']===l['Order ID'])).forEach(l=>{ byP[l['Product']]=(byP[l['Product']]||0)+num(l['Bags']); }); const tp=Object.keys(byP).sort((a,b)=>byP[b]-byP[a])[0];
     if(tp) out.push([ICON.box,'#7A5212','Best seller',`${esc(pShort(tp))} · ${byP[tp].toLocaleString('en-PK')} bags`,'go:products']);
     const wd=[0,0,0,0,0,0,0]; D.collections.filter(c=>c['Status']!=='Bounced').forEach(c=>{ const d=dowOf(c['Date']); if(d>=0) wd[d]++; }); const bd=wd.indexOf(Math.max(...wd));
-    if(Math.max(...wd)>1) out.push([ICON.cal,'#2E6243','Busiest pay day',`Most payments come on ${DOWL[bd]}s (${wd[bd]})`,'go:payments']);
+    if(Math.max(...wd)>1) out.push([ICON.cal,'#2E6243','Busiest pay day',`Most collections come on ${DOWL[bd]}s (${wd[bd]})`,'go:payments']);
     if(del.length) out.push([ICON.order,'#3F6B8C','Average order',`${rsk(sales/del.length)} · ${Math.round(bags/del.length)} bags`,'go:orders']);
     return out.length?`<div class="hcard"><div class="sec"><h2>Insights</h2></div>${out.map(x=>`<div class="ins" data-act="homeChip" data-v="${esc(x[4])}" style="--tc:${x[1]}"><div class="ii">${x[0]}</div><div class="grow"><div class="t1">${x[2]}</div><div class="t2">${x[3]}</div></div><span class="chev muted">›</span></div>`).join('')}</div>`:''; };
   C.attn=()=>overLimit.length?`<div class="hcard"><div class="sec"><h2>Needs attention</h2></div><div class="list">${overLimit.map(c=>`<div class="row" data-act="openClient" data-id="${esc(c['Client ID'])}"><div class="av" style="color:var(--over)">!</div><div class="grow"><div class="t1">${esc(c['Shop name'])} is over the credit limit</div><div class="t2">Owes ${rs(c['Balance'])} of ${rsk(limitOf(c))}</div></div></div>`).join('')}</div></div>`:'';
   const order=homeCards(); const top=order.filter(k=>k==='pulse'||k==='today'), rest=order.filter(k=>k!=='pulse'&&k!=='today');
   return `<div class="homev"><div class="hhead"><div class="grow"><h1>${greet}</h1><div class="sub">${ds}<span class="ago">${agoText()?' · '+agoText():''}</span></div></div>
     <button class="hfind" data-act="find" aria-label="Search everything" title="Search everything">${ICON.search}</button>
-    <div class="hpills"><button data-act="go" data-v="clients">${ICON.client}Clients</button><button data-act="go" data-v="suppliers">${ICON.truck}Suppliers</button><button data-act="go" data-v="staff">${ICON.staff}Staff</button><button data-act="go" data-v="map">${ICON.map}Map</button><span class="rfb">${refreshBtn}</span></div></div>
+    <div class="hpills">${myPills().filter(canView).map(k=>`<button data-act="go" data-v="${k}">${ICON[TAB_OPTS[k][1]]}<span>${PSHORT[k]||TAB_OPTS[k][0]}</span></button>`).join('')}<span class="rfb">${refreshBtn}</span></div></div>
     ${top.map(k=>C[k]()).join('')}<div class="hcols">${rest.map(k=>C[k]()).join('')}</div>
     <div class="hnote"><svg viewBox="0 0 84 96"><ellipse cx="42" cy="48" rx="13" ry="44" fill="currentColor"/></svg><div>${homeStory({today,dow,over,got,owe})}</div></div></div>`;
 };
@@ -1366,7 +1398,7 @@ VIEWS.orders=()=>{
   const test={All:()=>true,Open:o=>['Due','Overdue','Not delivered'].includes(o['Payment status']),Overdue:o=>o['Payment status']==='Overdue',Paid:o=>o['Payment status']==='Paid',Unverified:o=>o['Status']==='Delivered'&&(!o['Ledger check']||o['Ledger check']==='Unverified'),'Not delivered':o=>o['Payment status']==='Not delivered'};
   const list=D.orders.filter(test[F]||test.All).filter(o=>!q||(o['Client']+' '+o['Order ID']+' '+linesOf(o['Order ID']).map(l=>l['Product']).join(' ')).toLowerCase().includes(q)).sort((a,b)=>byDateDesc('Order date')(a,b)||byOrdDesc(a,b));
   const tot=list.reduce((a,o)=>a+num(o['Balance']),0);
-  return topBar('Orders',`${pl(list.length,'order')} shown${tot&&F!=='All'?' · '+rsc(tot)+' to collect':''}`,`<button class="btn p" data-act="newOrder">${ICON.plus}<span>New order</span></button>`)+
+  return back('home','Home')+topBar('Orders',`${pl(list.length,'order')} shown${tot&&F!=='All'?' · '+rsc(tot)+' to collect':''}`,`<div class="tbtns">${arBtn('ord')}<button class="btn p" data-act="newOrder">${ICON.plus}<span>New order</span></button></div>`)+
   `${searchBox('qOrders','orders','Search client, order or rice')}
    <div class="seg" style="margin-bottom:14px">${Object.keys(test).map(k=>`<button class="${F===k?'on':''}" data-act="filter" data-k="orders" data-v="${k}">${k}${k==='All'||k==='Paid'?'':(n=>n?`<small>${n}</small>`:'')(D.orders.filter(test[k]).length)}</button>`).join('')}</div>
    ${ordStats()}
@@ -1408,11 +1440,11 @@ VIEWS.payments=()=>{
   const q=(Q.payments||'').toLowerCase();
   const list=D.collections.filter(c=>!q||(c['Client']+' '+c['Collection ID']+' '+c['Method']+' '+(c['Collected by']||'')).toLowerCase().includes(q)).sort((a,b)=>String(b['Date']).localeCompare(String(a['Date']))||String(b['Collection ID']).localeCompare(String(a['Collection ID'])));
   const mk=D.today.slice(0,7); const month=list.filter(c=>monthKey(c['Date'])===mk).reduce((a,c)=>a+num(c['Cleared amount']),0);
-  return back('more','Manage')+topBar('Collections',`${pl(list.length,'payment')}${q?' found':''}`,`<div class="tbtns">${arBtn('coll')}<button class="btn p" data-act="newColl">${ICON.plus}<span>Record</span></button></div>`)+
+  return back('more','Manage')+topBar('Collections',`${pl(list.length,'collection')}${q?' found':''}`,`<div class="tbtns">${arBtn('coll')}<button class="btn p" data-act="newColl">${ICON.plus}<span>Record</span></button></div>`)+
   `${searchBox('qPayments','payments','Search client, method or collector')}
    ${collStats()}
    <div class="mkey"><span><i></i>Cash</span><span><i class="b"></i>Bank</span><span><i class="c"></i>Cheque</span></div>
-   <div>${list.length?collGroups(list):'<div class="list"><div class="empty">No payments yet.</div></div>'}</div>`;
+   <div>${list.length?collGroups(list):'<div class="list"><div class="empty">No collections yet.</div></div>'}</div>`;
 };
 const DOWS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const dowOf=d=>{ if(!d||String(d).length<10) return -1; const [y,m,dd]=String(d).split('-').map(Number); return new Date(y,m-1,dd).getDay(); };
@@ -1430,12 +1462,12 @@ function collStats(){
   const mo=D.collections.filter(c=>ok(c)&&monthKey(c['Date'])===mk), we=D.collections.filter(c=>ok(c)&&String(c['Date'])>=wk&&String(c['Date'])<=D.today);
   const pend=D.collections.filter(c=>c['Status']&&c['Status']!=='Cleared'&&c['Status']!=='Bounced');
   const s=(l,v,sub,cls)=>`<div class="ost ${cls||''}"><span>${l}</span><b class="mono">${v}</b><small>${sub}</small></div>`;
-  return `<div class="ostats">${s('This month',rsc(mo.reduce((a,c)=>a+num(c['Amount']),0)),pl(mo.length,'payment'))}${s('Last 7 days',rsc(we.reduce((a,c)=>a+num(c['Amount']),0)),pl(we.length,'payment'))}${s('Not cleared',rsc(pend.reduce((a,c)=>a+num(c['Amount']),0)),pl(pend.length,'payment'),pend.length?'warnc':'')}</div>`;
+  return `<div class="ostats">${s('This month',rsc(mo.reduce((a,c)=>a+num(c['Amount']),0)),pl(mo.length,'collection'))}${s('Last 7 days',rsc(we.reduce((a,c)=>a+num(c['Amount']),0)),pl(we.length,'collection'))}${s('Not cleared',rsc(pend.reduce((a,c)=>a+num(c['Amount']),0)),pl(pend.length,'collection'),pend.length?'warnc':'')}</div>`;
 }
 function collGroups(list){
   const g=[]; list.forEach(c=>{ const k=monthKey(c['Date']); let x=g[g.length-1]; if(!x||x.k!==k){ x={k,cs:[]}; g.push(x); } x.cs.push(c); });
   return g.map(x=>{ const [y,m]=x.k.split('-'); const t=x.cs.filter(c=>c['Status']!=='Bounced').reduce((a,c)=>a+num(c['Amount']),0);
-    return `<div class="ogh"><b>${m?MON[m-1]:'No date'}${y&&y!==D.today.slice(0,4)?' '+y:''}</b><span class="mono">${rsc(t)} · ${pl(x.cs.length,'payment')}</span></div>
+    return `<div class="ogh"><b>${m?MON[m-1]:'No date'}${y&&y!==D.today.slice(0,4)?' '+y:''}</b><span class="mono">${rsc(t)} · ${pl(x.cs.length,'collection')}</span></div>
      <div class="list olist"><div class="crow ohead"><span>No.</span><span>Client</span><span class="wd">Day</span><span class="wd">Method</span><span class="wd">Collected by</span><span class="wd">Applied to</span><span class="r">Amount</span></div>${x.cs.map(collRow).join('')}</div>`; }).join('');
 }
 function collRow(c){
@@ -1465,7 +1497,7 @@ VIEWS.clients=()=>{
   `${searchBox('qClients','clients','Search shop, owner or area')}
    <div class="ctool"><div class="seg">${Object.keys(test).map(k=>`<button class="${F===k?'on':''}" data-act="filter" data-k="clients" data-v="${k}">${k}${k==='All'?'':`<small>${D.clients.filter(test[k]).length}</small>`}</button>`).join('')}</div>
    <label class="sortp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg><select id="sortClients" aria-label="Sort clients">${Object.keys(sorts).map(k=>`<option ${k===SK?'selected':''}>${k}</option>`).join('')}</select></label></div>
-   <div class="list olist stag">${list.length?`<div class="krow ohead"><span></span><span>Client</span><span class="wd">Area</span><span class="wd">Terms</span><span class="wd">Last payment</span><span class="wd">Pays</span><span class="r">${SK==='Most profitable'?'Profit':SK==='Most billed'?'Billed':'Balance'}</span></div>`+list.map(clientRow).join(''):'<div class="empty">No clients here.</div>'}</div>`;
+   <div class="list olist stag">${list.length?`<div class="krow ohead"><span></span><span>Client</span><span class="wd">Area</span><span class="wd">Terms</span><span class="wd">Last collection</span><span class="wd">Pays</span><span class="r">${SK==='Most profitable'?'Profit':SK==='Most billed'?'Billed':'Balance'}</span></div>`+list.map(clientRow).join(''):'<div class="empty">No clients here.</div>'}</div>`;
 };
 function clientRow(c){
   const SK=SORT.clients; const u=num(c['Balance'])/limitOf(c); const p=payDay(c['Shop name']); const pd=p&&p.d>=0&&!p.last?`<b class="dw dw${p.d}">${DOWS[p.d]}</b>`:'';
@@ -1483,13 +1515,13 @@ function clientTabBody(c,tab){
   const name=c['Shop name']; const os=ordersOf(name).slice().sort(byOrdDesc);
   const cs=collsOf(name).slice().sort((a,b)=>String(b['Date']).localeCompare(String(a['Date']))||String(b['Collection ID']).localeCompare(String(a['Collection ID'])));
   if(tab==='Orders') return os.length?`<div class="list olist"><div class="orow ohead"><span>#</span><span>Order</span><span class="wd">Ordered</span><span class="wd">Clear by</span><span class="wd r">Total</span><span class="r">Balance</span></div>${os.map(o=>orderRow(o,true)).join('')}</div>`:'<div class="list"><div class="empty">No orders yet.</div></div>';
-  if(tab==='Payments') return cs.length?`<div class="list olist"><div class="crow ohead"><span>No.</span><span>Payment</span><span class="wd">Day</span><span class="wd">Method</span><span class="wd">Collected by</span><span class="wd">Applied to</span><span class="r">Amount</span></div>${cs.map(collRow).join('')}</div>`:'<div class="list"><div class="empty">No collections yet.</div></div>';
+  if(tab==='Payments') return cs.length?`<div class="list olist"><div class="crow ohead"><span>No.</span><span>Collection</span><span class="wd">Day</span><span class="wd">Method</span><span class="wd">Collected by</span><span class="wd">Applied to</span><span class="r">Amount</span></div>${cs.map(collRow).join('')}</div>`:'<div class="list"><div class="empty">No collections yet.</div></div>';
   return stmtHtml(c,os,cs);
 }
 function stmtHtml(c,os,cs){
   const name=c['Shop name']; const ev=[];
   os.filter(o=>o['Status']==='Delivered').forEach(o=>ev.push({k:'inv',d:o['Delivered on']||o['Order date'],id:o['Order ID'],t:pl(num(o['Bags']),'bag'),dr:num(o['Invoice total']),cr:0}));
-  cs.filter(x=>num(x['Cleared amount'])>0).forEach(x=>ev.push({k:'pay',d:x['Cleared on']||x['Date'],id:x['Collection ID'],t:x['Method']||'Payment',m:x['Method']||'',dr:0,cr:num(x['Cleared amount'])}));
+  cs.filter(x=>num(x['Cleared amount'])>0).forEach(x=>ev.push({k:'pay',d:x['Cleared on']||x['Date'],id:x['Collection ID'],t:x['Method']||'Collection',m:x['Method']||'',dr:0,cr:num(x['Cleared amount'])}));
   D.returns.filter(r=>r['Client']===name&&num(r['Client credit'])>0).forEach(r=>ev.push({k:'ret',d:r['Date'],id:'',t:(r['Type']||'Return')+' credit',dr:0,cr:num(r['Client credit'])}));
   ev.sort((a,b)=>String(a.d).localeCompare(String(b.d))||(b.dr-a.dr)); let run=0; ev.forEach(e=>{ run+=e.dr-e.cr; e.bal=run; });
   if(!ev.length) return '<div class="list"><div class="empty">Nothing on the statement yet.</div></div>';
@@ -1497,7 +1529,7 @@ function stmtHtml(c,os,cs){
   const row=e=>{ const d=dowOf(e.d); const day=d>=0?`<b class="dw dw${d}">${DOWS[d]}</b> ${fd(e.d)}`:fd(e.d);
     const mc=/cash/i.test(e.m||'')?'m-cash':/che(q|ck)/i.test(e.m||'')?'m-chq':'m-bank';
     const tile=e.k==='inv'?`<div class="onum"><small>#</small>${esc(oNum(e.id))}</div>`:e.k==='pay'?`<div class="cnum ok ${mc}"><small>C</small>${esc(cNum(e.id))}</div>`:`<div class="onum rett">${ICON.ret}</div>`;
-    const title=e.k==='inv'?'Invoice':e.k==='pay'?'Payment':esc(e.t);
+    const title=e.k==='inv'?'Invoice':e.k==='pay'?'Collection':esc(e.t);
     const act=e.k==='inv'?`data-act="openOrder" data-id="${esc(e.id)}"`:e.k==='pay'?`data-act="openColl" data-id="${esc(e.id)}"`:'';
     return `<div class="srow ${act?'':'nolink'}" ${act}>${tile}
      <div class="omain"><div class="t1">${title}${e.k==='ret'?'':`<span class="sd"> · ${esc(e.t)}</span>`}</div><div class="t2 ph">${day}</div></div>
@@ -1528,7 +1560,7 @@ VIEWS.client=()=>{
    </div>
   </div><div>
    <div class="cacts">
-    <button data-act="newColl" data-client="${esc(name)}"><i class="pri">${ICON.coll}</i><span>Payment</span></button>
+    <button data-act="newColl" data-client="${esc(name)}"><i class="pri">${ICON.coll}</i><span>Collection</span></button>
     <button data-act="newOrder" data-client="${esc(name)}"><i>${ICON.box}</i><span>Order</span></button>
     <button data-act="doc" data-k="statement" data-id="${esc(c['Client ID'])}"><i>${ICON.doc}</i><span>Statement</span></button>
     ${ph?`<a target="_blank" rel="noopener" href="${esc(waLink(ph,reminderText(c)))}"><i class="wa">${ICON.wa}</i><span>Remind</span></a><a href="tel:${esc(telNum(ph))}"><i>${ICON.phone}</i><span>Call</span></a>`:`<button data-act="editClient" data-id="${esc(c['Client ID'])}"><i>${ICON.phone}</i><span>Add phone</span></button>`}
@@ -1536,7 +1568,7 @@ VIEWS.client=()=>{
    <div class="cfacts">
     <div><span>Next collection</span><b class="${nb&&days(c['Next collection'],D.today)<0?'late':''}">${nb?fd(c['Next collection'])+' <em>'+esc(whenLabel(c['Next collection']))+'</em>':'—'}</b></div>
     <div><span>Usually pays</span><b>${p&&p.d>=0?`<i class="dw dw${p.d}">${DOWS[p.d]}</i>${p.last?' <em>last time</em>':''}`:'—'}</b></div>
-    <div><span>Last payment</span><b>${esc(lp||'—')}</b></div>
+    <div><span>Last collection</span><b>${esc(lp||'—')}</b></div>
     <div><span>On the map</span><b>${gg?`<a class="lnk" data-act="mapShow" data-n="${esc(name)}">${ICON.pin.replace('<svg','<svg width="13" height="13" style="vertical-align:-2px"')} View</a>`:`<a class="lnk" data-act="mapPlace" data-n="${esc(name)}">Place it</a>`}</b></div>
     <div><span>Client since</span><b>${c['Since']?fd(c['Since']):'—'}</b></div>
     <div><span>Average order</span><b class="mono">${(a=>a.length?rs(a.reduce((x,o)=>x+num(o['Invoice total']),0)/a.length):'—')(ordersOf(name).filter(o=>o['Status']!=='Cancelled'))}</b></div>
@@ -1573,10 +1605,12 @@ const segF=(name,arr,val)=>`<div class="seg" data-segf="${name}">${arr.map(v=>`<
 
 function plusMenu(){
   SHEET={kind:'plus'};
-  openSheet('New',`
-   <div class="action" data-act="newColl"><div class="ic">${ICON.coll}</div><div class="grow"><b>Record a payment</b><div class="t2">Applied to the oldest unpaid order first</div></div></div>
+  openSheet('New',`<button class="asrow" data-act="assist">${ICON.spark}<span class="grow">Ask the assistant<small>Say or type “20 golden for ${esc(String((D.clients[0]||{})['Shop name']||'a client'))}”</small></span></button>
+   <div class="action" data-act="newColl"><div class="ic">${ICON.coll}</div><div class="grow"><b>Record a collection</b><div class="t2">Applied to the oldest unpaid order first</div></div></div>
    <div class="action" data-act="newOrder"><div class="ic">${ICON.order}</div><div class="grow"><b>New order</b><div class="t2">Prices and the mill purchase fill in for you</div></div></div>
    <div class="grid g2" style="margin-top:4px">
+    <div class="action" data-act="dfNew"><div class="ic">${ICON.draft}</div><b>Draft order</b></div>
+    <div class="action" data-act="ntNew"><div class="ic">${ICON.note}</div><b>Quick note</b></div>
     <div class="action" data-act="newSupPay"><div class="ic">${ICON.truck}</div><b>Pay supplier</b></div>
     <div class="action" data-act="newExpense"><div class="ic">${ICON.receipt}</div><b>Expense</b></div>
     <div class="action" data-act="newStaffPay"><div class="ic">${ICON.staff}</div><b>Pay staff</b></div>
@@ -1597,7 +1631,7 @@ function openOrder(id){
   openSheet(esc(o['Client']),`
    <div class="pill" style="margin-bottom:14px">${stChip(o['Payment status'],o['Days late'])}<span class="chip c-mute">${esc(o['Order ID'])}</span>${delivered?'':`<span class="chip c-mute">${esc(o['Status'])}</span>`}</div>
    ${o['Status']!=='Cancelled'?`<div class="cacts oa">
-    ${delivered&&num(o['Balance'])>0?`<button data-act="newColl" data-client="${esc(o['Client'])}"><i class="pri">${ICON.coll}</i><span>Payment</span></button>`:''}
+    ${delivered&&num(o['Balance'])>0?`<button data-act="newColl" data-client="${esc(o['Client'])}"><i class="pri">${ICON.coll}</i><span>Collection</span></button>`:''}
     <button data-act="doc" data-k="invoice" data-id="${esc(id)}"><i>${ICON.doc}</i><span>Invoice</span></button>
     <button data-act="doc" data-k="slip" data-id="${esc(id)}"><i>${ICON.truck}</i><span>Slip</span></button>
     ${c&&c['Phone']?`<a target="_blank" rel="noopener" href="${esc(waLink(c['Phone'],orderText(o)))}"><i class="wa">${ICON.wa}</i><span>WhatsApp</span></a>`:''}
@@ -1735,7 +1769,7 @@ async function saveOrder(btn){
   Object.assign(payload,{token:OF._tok}); Object.keys(payload).forEach(k=>{ if(k[0]==='_') delete payload[k]; });
   const f=OF, wasNew=!f.id, tt=orderTotals();
   await sendForm(btn,'orderForm',f,payload,'appSaveOrder',`Order for ${payload.client}`,(r,mine,twice)=>{
-    if(!twice){ try{ applyOrder(payload,r,tt); }catch(x){ console.error(x); } if(wasNew) hNewRecord('order',r.id,`New order ${r.id} for ${payload.client}`,payload,tt); }
+    if(!twice){ try{ applyOrder(payload,r,tt); }catch(x){ console.error(x); } if(wasNew&&f._draft) dfDone(f._draft,r.id); if(wasNew) hNewRecord('order',r.id,`New order ${r.id} for ${payload.client}`,payload,tt); }
     if(mine){ OF=null; closeSheet(); render(); setTimeout(()=>{ if(!SHEET&&orderBy(r.id)) openOrder(r.id); },350); } else render(true);
     toast(twice?`An earlier try may have saved ${r.id} first. Check its figures.`:wasNew?`Order ${r.id} for ${payload.client} saved`:'Order updated'); });
 }
@@ -1774,7 +1808,7 @@ function drawCollForm(){
     ${fld('Notes',`<textarea class="in" data-f="notes" rows="2">${esc(CF.notes)}</textarea>`)}
     <div id="cfAccPick" style="display:none">${fld('Account',sel('account',accs,acct))}</div>
    </details>`;
-  openSheet(CF.id?'Edit payment':'Record payment','<div class="ofc">'+body+'</div>',`<button class="btn s" data-act="closeSheet">Cancel</button><button class="btn p w" data-act="saveColl">${CF.id?'Save changes':'Save payment'}</button>`);
+  openSheet(CF.id?'Edit collection':'Record collection','<div class="ofc">'+body+'</div>',`<button class="btn s" data-act="closeSheet">Cancel</button><button class="btn p w" data-act="saveColl">${CF.id?'Save changes':'Save collection'}</button>`);
   refreshCollCalc();
 }
 /* same guide as the order form: client, then amount, then a look at what was filled in */
@@ -1786,7 +1820,7 @@ function cfGuide(){ const box=$('#sheet .ofc'); if(!box||!CF) return; box.queryS
 function refreshCollCalc(){
   if(!CF)return; cfGuide(); const c=clientBy(CF.client); { const sv=$('#sheet [data-act=saveColl]'); if(sv) sv.classList.toggle('ready',!!c&&num(CF.amount)>0); } draftSave('collForm');
   const bal=$('#cfBal'), q=$('#cfQuick'), ff=$('#cfFifo'); if(!bal)return;
-  const clr=CF.status==='Cleared', st_=$('#cfSt'); if(st_) st_.textContent=/^(received|pending)$/i.test(CF.status)?`${CF.method==='Cheque'?'Cheque':'Money'} in hand, not cleared yet. When it clears, edit this payment and set it to Cleared.`:'';
+  const clr=CF.status==='Cleared', st_=$('#cfSt'); if(st_) st_.textContent=/^(received|pending)$/i.test(CF.status)?`${CF.method==='Cheque'?'Cheque':'Money'} in hand, not cleared yet. When it clears, edit this collection and set it to Cleared.`:'';
   if(!c){ bal.innerHTML=''; q.innerHTML=''; ff.innerHTML=''; const ov=$('#cfOver'); if(ov) ov.innerHTML=''; return; }
   const pd=payDayText(payDay(c['Shop name'])); bal.innerHTML=`<div class="hint" style="margin-top:-4px">Owes ${rs(c['Balance'])}${num(c['Overdue'])>0?` · ${rs(c['Overdue'])} overdue`:''}${c['Next collection']?` · next due ${fd(c['Next collection'])}`:''}${pd?`<br>${esc(pd)}`:''}</div>`;
   const od=ordersOf(c['Shop name']).filter(o=>num(o['Balance'])>0).sort((a,b)=>String(a['Delivered on']).localeCompare(String(b['Delivered on'])));
@@ -1795,9 +1829,9 @@ function refreshCollCalc(){
   const amt=num(CF.amount); const ov=$('#cfOver');
   if(ov){ const over=CF.id||!clr?0:amt-num(c['Balance']); ov.innerHTML=over>0?`<div class="warn ovw">This is ${rs(over)} more than ${esc(c['Shop name'])} owes. The extra will be kept as advance credit.</div>`:''; }
   if(CF.id){ ff.innerHTML=''; return; }
-  if(amt>0&&!clr){ ff.innerHTML=`<div class="okbox wait"><b>Balance stays ${rs(c['Balance'])}</b><div style="margin-top:4px">It goes down by ${rs(amt)} once this payment is marked Cleared.</div></div>`; return; }
+  if(amt>0&&!clr){ ff.innerHTML=`<div class="okbox wait"><b>Balance stays ${rs(c['Balance'])}</b><div style="margin-top:4px">It goes down by ${rs(amt)} once this collection is marked Cleared.</div></div>`; return; }
   if(amt>0){ const r=fifo(c['Shop name'],amt);
-    ff.innerHTML=`<div class="okbox"><b>How this payment is applied</b>${r.out.map(x=>`<div class="kv" style="border-color:rgba(0,0,0,.06)"><span style="color:inherit">${esc(x.id)}${x.clears?' · cleared':''}</span><span class="mono">${rs(x.take)}</span></div>`).join('')}${r.advance>0?`<div class="kv" style="border-color:rgba(0,0,0,.06)"><span style="color:inherit">Advance (no unpaid orders left)</span><span class="mono">${rs(r.advance)}</span></div>`:''}
+    ff.innerHTML=`<div class="okbox"><b>How this collection is applied</b>${r.out.map(x=>`<div class="kv" style="border-color:rgba(0,0,0,.06)"><span style="color:inherit">${esc(x.id)}${x.clears?' · cleared':''}</span><span class="mono">${rs(x.take)}</span></div>`).join('')}${r.advance>0?`<div class="kv" style="border-color:rgba(0,0,0,.06)"><span style="color:inherit">Advance (no unpaid orders left)</span><span class="mono">${rs(r.advance)}</span></div>`:''}
       <div style="margin-top:6px">Balance after: <b>${rs(Math.max(0,num(c['Balance'])-amt))}</b></div></div>`;
   } else ff.innerHTML='';
 }
@@ -1809,7 +1843,7 @@ async function saveColl(btn){
   if(!payload.account){ ACT.pickAcc(); return toast('Choose which account this money goes to'); }
   const f=CF;
   await sendForm(btn,'collForm',f,payload,'appSaveCollection',`${rs(payload.amount)} from ${payload.client}`,(r,mine,twice)=>{
-    if(!twice){ try{ applyCollection(payload,r); }catch(x){ console.error(x); } if(!payload.id&&r&&r.id) hNewRecord('coll',r.id,`Payment of ${rs(payload.amount)} from ${payload.client}`,payload); }
+    if(!twice){ try{ applyCollection(payload,r); }catch(x){ console.error(x); } if(!payload.id&&r&&r.id) hNewRecord('coll',r.id,`Collection of ${rs(payload.amount)} from ${payload.client}`,payload); }
     if(mine){ CF=null; closeSheet(); render(); } else render(true);
     toast(twice?`An earlier try may have saved ${r.id} first. Check its amount.`:`${rs(payload.amount)} from ${payload.client} saved`); });
 }
@@ -1880,7 +1914,7 @@ ICON.swap='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 ICON.ret='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
 
 /* ---------- More (hub) ---------- */
-const QA_ALL={order:['New order','order','newOrder'],coll:['Record collection','coll','newColl'],supPay:['Pay supplier','truck','newSupPay'],expense:['Add expense','receipt','newExpense'],staffPay:['Pay staff','staff','newStaffPay'],transfer:['Move money','swap','newTransfer'],purchase:['Buy stock','box','newPurchase'],adj:['Return / buyback','ret','newAdj'],client:['New client','client','newClient'],product:['New product','plus','newProduct']};
+const QA_ALL={order:['New order','order','newOrder'],coll:['Record collection','coll','newColl'],supPay:['Pay supplier','truck','newSupPay'],expense:['Add expense','receipt','newExpense'],staffPay:['Pay staff','staff','newStaffPay'],transfer:['Move money','swap','newTransfer'],purchase:['Buy stock','box','newPurchase'],adj:['Return / buyback','ret','newAdj'],client:['New client','client','newClient'],product:['New product','plus','newProduct'],draft:['Draft order','draft','dfNew'],note:['Quick note','note','ntNew'],ask:['Assistant','spark','assist']};
 const QA_DEFAULT=['supPay','expense','staffPay','transfer','purchase','adj'];
 function myQA(){ const t=window.__QA||String(LS.get('qa','')).split(',').filter(Boolean); const a=(Array.isArray(t)?t:[]).filter(k=>QA_ALL[k]); return a.length?a:QA_DEFAULT; }
 VIEWS.more=()=>{
@@ -1896,7 +1930,7 @@ VIEWS.more=()=>{
   const spark=`<div class="spark m">${byDay.map((v,i)=>`<i style="height:${i+1>tday?8:Math.max(6,v/mx*100)}%" class="${i+1>tday?'f':v?'':'z'} ${i+1===tday?'t':''}" title="${i+1} ${MON[+D.today.slice(5,7)-1]}: ${rs(v)}"></i>`).join('')}</div><div class="sparkx"><span>1</span><span>${Math.ceil(dim/2)}</span><span>${dim}</span></div>`;
   const tile=(v,tone,ic,title,val,sub,extra)=>`<div class="mtile ${tone}" data-act="go" data-v="${v}"><div class="mtt"><span class="mi">${ic}</span><b>${title}</b><span class="chev">›</span></div><div class="mv mono">${val}</div><div class="ms">${sub}</div>${extra||''}</div>`;
   return topBar('Manage','Your business at a glance',`<button class="btn s ib" data-act="go" data-v="settings" aria-label="Settings" title="Settings">${ICON.gear}</button>`)+`
-  <div class="card mnet" data-act="go" data-v="cash"><svg class="grain" viewBox="0 0 84 96"><ellipse cx="28" cy="50" rx="10" ry="44" transform="rotate(18 28 50)" fill="currentColor"/><ellipse cx="56" cy="50" rx="10" ry="44" transform="rotate(-18 56 50)" fill="currentColor"/></svg>
+  <div class="card mnet" data-need="money" data-act="go" data-v="cash"><svg class="grain" viewBox="0 0 84 96"><ellipse cx="28" cy="50" rx="10" ry="44" transform="rotate(18 28 50)" fill="currentColor"/><ellipse cx="56" cy="50" rx="10" ry="44" transform="rotate(-18 56 50)" fill="currentColor"/></svg>
    <div class="lbl">Net position</div><div class="big mono">${rs(net)}</div><div class="nsub">Cash and bank, plus what clients owe, minus what you owe suppliers</div>
    <div class="nbar"><i class="c" style="width:${pc(cash)}"></i><i class="o" style="width:${pc(owed)}"></i><i class="p" style="width:${pc(pay)}"></i></div>
    <div class="nleg"><div><span><i class="c"></i>Cash &amp; bank</span><b class="mono">${rsk(cash)}</b></div><div><span><i class="o"></i>Clients owe</span><b class="mono">${rsk(owed)}</b></div><div><span><i class="p"></i>You owe</span><b class="mono">${rsk(pay)}</b></div></div>
@@ -1907,6 +1941,8 @@ VIEWS.more=()=>{
    ${tile('suppliers','t-su',ICON.truck,'Suppliers',rsk(pay),nSup?`you owe ${nSup} supplier${nSup>1?'s':''}`:'all paid')}
    ${tile('staff','t-st',ICON.staff,'Staff',rsk(staffDue()),`pay due · ${activeStaff().length} staff`)}
    ${tile('reminders','t-re'+(nRem?' hot':''),ICON.wa,'Reminders',String(nRem),nRem?`client${nRem>1?'s':''} to chase`:'nobody to chase')}
+   <div class="mslim" data-act="go" data-v="drafts"><span class="mi">${ICON.draft}</span><span class="grow"><b>Draft orders</b><small>${(n=>n?pl(n,'draft')+' waiting':(can('profit')?'Check a price and profit first':'Work out a price first'))(PAD.d.filter(d=>!d.x.done).length)}</small></span><span class="chev">›</span></div>
+   <div class="mslim" data-act="go" data-v="notes"><span class="mi">${ICON.note}</span><span class="grow"><b>Notes</b><small>${(a=>a.length?esc(ntTitle(a.sort((x,y)=>y.at-x.at)[0].t)):'Quick notes, saved as you type')(PAD.n.filter(x=>!x.del))}</small></span><span class="chev">›</span></div>
    <div class="mslim" data-act="go" data-v="map"><span class="mi">${ICON.map}</span><span class="grow"><b>Map</b><small>${(n=>n?n+' of '+D.clients.length+' shops pinned':'Pin your shops to plan visits')(D.clients.filter(c=>MEDIA.geo[mediaKey('c',c['Shop name'])]).length)}</small></span><span class="chev">›</span></div>
   </div>
   <div class="sec"><h2>Money &amp; stock</h2></div>
@@ -1922,8 +1958,10 @@ VIEWS.more=()=>{
   <div class="qa">${myQA().map(k=>`<button data-act="${QA_ALL[k][2]}">${ICON[QA_ALL[k][1]]}<span>${QA_ALL[k][0]}</span></button>`).join('')}</div>
   <div class="sec"><h2>More</h2></div>
   <div class="mlinks">
+   <div data-act="assist">${ICON.spark}<span>Assistant</span></div>
+   <div data-act="undoLast">${ICON.ret}<span>Undo last change</span></div>
    <div data-act="go" data-v="week">${ICON.cal}<span>This week</span></div>
-   <a target="_blank" rel="noopener" href="${esc(D.url)}">${ICON.sheet}<span>Spreadsheet ↗</span></a>
+   <a data-need="admin" target="_blank" rel="noopener" href="${esc(D.url)}">${ICON.sheet}<span>Spreadsheet ↗</span></a>
    <div data-act="go" data-v="settings">${ICON.gear}<span>Settings</span></div>
   </div>`;
 };
@@ -2092,9 +2130,9 @@ VIEWS.staff=()=>{
 VIEWS.products=()=>{
   const ps=D.products.filter(p=>p['Product ID']);
   return back('more','Manage')+topBar('Products',`${ps.length} products · ${sumK(ps,'In stock')} bag${num(sumK(ps,'In stock'))===1?'':'s'} in stock · ${rs(sumK(ps,'Stock value'))}`,`<button class="btn s" data-act="newProduct">${ICON.plus}<span>New</span></button>`)+
-  `<div class="list stag">${ps.map(p=>`<div class="row" data-act="editProduct" data-id="${esc(p['Product ID'])}"><div class="av">${num(p['Bag kg'])||''}<small style="font-size:9px">kg</small></div><div class="grow"><div class="t1">${esc(p['Product name'])}</div><div class="t2">Buy ${esc(p['Cost range']||'—')} · Sell ${esc(p['Sell range']||'—')}${String(p['Active']).toLowerCase()==='no'?' · inactive':''}</div></div><div class="amt">${num(p['In stock'])} bag${num(p['In stock'])===1?'':'s'}<small>${num(p['Bags sold'])} sold</small></div></div>`).join('')||'<div class="empty">No products yet.</div>'}</div>
+  `<div class="list stag">${ps.map(p=>`<div class="row" data-act="editProduct" data-id="${esc(p['Product ID'])}"><div data-act="avatar" data-kind="p" data-n="${esc(p['Product name'])}" title="Change the picture">${PB(p['Product name'])}</div><div class="grow"><div class="t1">${esc(p['Product name'])}</div><div class="t2">${num(p['Bag kg'])?num(p['Bag kg'])+' kg · ':''}Buy ${esc(p['Cost range']||'—')} · Sell ${esc(p['Sell range']||'—')}${String(p['Active']).toLowerCase()==='no'?' · inactive':''}</div></div><div class="amt">${num(p['In stock'])} bag${num(p['In stock'])===1?'':'s'}<small>${num(p['Bags sold'])} sold</small></div></div>`).join('')||'<div class="empty">No products yet.</div>'}</div>
    <div class="grid g2" style="margin-top:12px"><div class="action" data-act="newPurchase"><div class="ic">${ICON.box}</div><b>Buy stock</b></div><div class="action" data-act="newProduct"><div class="ic">${ICON.plus}</div><b>New product</b></div></div>
-   <div class="hint" style="margin:14px 4px">Tap a product to change its name, bag size or buying and selling price ranges.</div>`;
+   <div class="hint" style="margin:14px 4px">Tap a product to change its name, bag size or price ranges. Tap its bag to change or remove the picture.</div>`;
 };
 VIEWS.stock=()=>VIEWS.products();
 VIEWS.returns=()=>{
@@ -2186,7 +2224,9 @@ function shakeEnable(fromTap){ if(SHAKE_ON||!UIP.shake||typeof DeviceMotionEvent
       if(Math.abs(v)>13){ const sg=v>0?1:-1; if(sg!==sign){ sign=sg; peaks.push(n); peaks=peaks.filter(t=>n-t<800); if(peaks.length>=4){ peaks=[]; sign=0; cool=n+1500; if(navigator.vibrate) navigator.vibrate(25); askUndo(); } } } }); };
   if(typeof DeviceMotionEvent.requestPermission==='function'){ if(!fromTap) return; DeviceMotionEvent.requestPermission().then(r=>{ if(r==='granted') go_(); else toast('Motion access was not allowed, so shake to undo can\'t work'); }).catch(()=>{}); }
   else go_(); }
-document.addEventListener('touchend',()=>{ if(UIP.shake&&!SHAKE_ON) shakeEnable(true); },{passive:true});
+/* iPhone forgets this permission whenever the app is closed, so the app never asks by itself: only the switch in Settings does */
+const SHAKE_ASKS=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function';
+if(!SHAKE_ASKS) setTimeout(()=>shakeEnable(),0);
 document.addEventListener('keydown',e=>{ if(!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=='z') return; const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return; e.preventDefault(); hRun(e.shiftKey?'redo':'undo'); });
 function pendDelete(label,fn,serverCall){ if(PEND) commitDelete(); const snap=JSON.stringify(D); fn(); closeSheet(); render(true);
   PEND={snap,serverCall,t:setTimeout(commitDelete,5000)}; const u=$('#undo'); u.querySelector('span').textContent=label; u.classList.remove('on'); void u.offsetWidth; u.classList.add('on'); }
@@ -2202,7 +2242,7 @@ function doDelOrder(id,fromHist){ const o=orderBy(id); if(!fromHist) hDrop(e=>e.
 }
 function delColl(btn){ if(!sure(btn)) return; doDelColl(btn.dataset.id); }
 function doDelColl(id,fromHist){ const k=D.collections.find(x=>x['Collection ID']===id); if(!fromHist) hDrop(e=>e.kind==='coll'&&e.id===id);
-  pendDelete('Payment '+cNum(id)+' deleted',()=>{ const c=k&&clientBy(k['Client']); if(c){ c['Balance']=num(c['Balance'])+num(k['Amount']); c['Received']=Math.max(0,num(c['Received'])-num(k['Amount'])); }
+  pendDelete('Collection '+cNum(id)+' deleted',()=>{ const c=k&&clientBy(k['Client']); if(c){ c['Balance']=num(c['Balance'])+num(k['Amount']); c['Received']=Math.max(0,num(c['Received'])-num(k['Amount'])); }
     if(k) adjAcc(k['Account'],-num(k['Amount'])); D.collections=D.collections.filter(x=>x['Collection ID']!==id); },()=>call('appDeleteCollection',id));
 }
 async function gDelete(btn){
@@ -2426,7 +2466,7 @@ const SF_LABEL={'Credit period (weeks)':'Credit period (weeks)','Default credit 
 let SF=null; let NOTIFY=window.__NOTIFY||null, NOTIFY_LOADING=0, NF={};
 function sfDirty(){ return !!SF&&Object.keys(SF.data).some(k=>String(SF.data[k])!==String(SF.orig[k])); }
 function saveQA(a){ window.__QA=a; LS.set('qa',a.join(',')); render(true); clearTimeout(saveQA.t); saveQA.t=setTimeout(()=>call('appSetPref','qa',a.join(',')).catch(()=>toast('Saved on this device only')),600); }
-function saveTabs(a){ window.__TABS=a; LS.set('tabs',a.join(',')); render(true); call('appSetPref','tabs',a.join(',')).then(()=>toast('Bottom bar updated')).catch(()=>toast('Saved on this device only')); }
+function saveTabs(a){ window.__TABS=a; LS.set('tabs2',a.join(',')); render(true); call('appSetPref','tabs',a.join(',')).then(()=>toast('Bottom bar updated')).catch(()=>toast('Saved on this device only')); }
 async function notifySave(btn,quiet){ const p=Object.assign({},NF); if(!Object.keys(p).length) return;
   if(btn){ btn.disabled=true; btn.innerHTML='<span class="spin"></span> Saving'; }
   try{ const r=await call('appSetNotify',p); NOTIFY=r; NF={}; if(r.hasKey&&p.waKey) Q.waSetup=false; if(!quiet) toast((r.email||r.wa)?'Saved · runs daily at '+(((r.hour+11)%12)+1)+':00 '+(r.hour<12?'AM':'PM'):'Saved · morning summary is off'); render(true); }
@@ -2479,7 +2519,7 @@ const SETV={
     return setHead('Card colours')+`<div class="cprev"><div class="ftot sumc"><div class="l">Invoice total</div><div class="v mono">Rs 360,000</div><div class="s">50 bags · goods Rs 360K</div><div class="pp"><span>Profit</span><b class="mono">Rs 10,000 · 2.8%</b></div></div>
       <div class="card hero rcvc"><div class="lbl">Received</div><div class="big mono">Rs 40,100</div></div></div>
     <div class="ioshd">Invoice total</div>${sw(SUMC,sumPref(),'sumColor')}<div class="iosft">On the new order form and when you open an order. Calm, muted tones.</div>
-    <div class="ioshd">Received card</div>${sw(RCVC,rcvPref(),'rcvColor')}<div class="iosft">At the top of a payment you open from Collections. Deeper tones, so it never looks like an invoice.</div></div>`; },
+    <div class="ioshd">Received card</div>${sw(RCVC,rcvPref(),'rcvColor')}<div class="iosft">At the top of a collection you open. Deeper tones, so it never looks like an invoice.</div></div>`; },
   bar(){ const t=myTabs(); const opts=Object.keys(TAB_OPTS);
     const slot=i=>`<label class="r inp"><span style="white-space:nowrap">${['First','Second','Third'][i]} tab</span><select data-tabslot="${i}" class="isel">${opts.map(k=>`<option value="${k}" ${t[i]===k?'selected':''}>${TAB_OPTS[k][0]}</option>`).join('')}</select><span class="chev">›</span></label>`;
     return setHead('Bottom bar')+`<div class="ioshd">Style</div>
@@ -2487,12 +2527,15 @@ const SETV={
     <div class="ioshd">Your tabs</div>
     <div class="tabprev">${[t[0],t[1],'+',t[2],'more'].map(k=>k==='+'?`<span class="pp">${ICON.plus}</span>`:`<span>${ICON[k==='more'?'manage':TAB_OPTS[k][1]]}<small>${k==='more'?'Manage':TAB_OPTS[k][0]}</small></span>`).join('')}</div>
     <div class="ios plain">${[0,1,2].map(slot).join('')}</div>
-    <div class="iosft">The + button and Manage always stay, so everything is still one tap away. <a href="#" data-act="tabsReset">Reset to Home, Orders, Collections</a></div></div>`; },
+    <div class="iosft">The + button and Manage always stay, so everything is still one tap away. <a href="#" data-act="tabsReset">Reset to Home, Clients, Suppliers</a></div></div>`; },
   home(){ const on=homeCards(), rest=Object.keys(HOME_CARDS).filter(k=>!on.includes(k)); const st=UIP.start||'home';
     return setHead('Home & start')+`<div class="ioshd">Open the app on</div>
     <div class="ios plain"><label class="r inp"><span>Start page</span><select class="isel" data-pref="start">${START_OPTS.map(x=>`<option value="${x[0]}" ${st===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><span class="chev">›</span></label></div>
     <div class="ioshd">Privacy</div>
     <div class="ios plain"><div class="r static"><div class="t"><b>Hide amounts on Home</b><small>Blurs the numbers until you tap the eye</small></div><button class="sw ${UIP.hide?'on':''}" data-act="prefToggle" data-k="hide" role="switch" aria-checked="${!!UIP.hide}"><i></i></button></div></div>
+    <div class="ioshd">Buttons at the top of Home</div>
+    <div class="ios plain">${[0,1,2,3].map(i=>`<label class="r inp"><span style="white-space:nowrap">${['First','Second','Third','Fourth'][i]}</span><select data-pillslot="${i}" class="isel">${Object.keys(TAB_OPTS).filter(k=>k!=='home'&&canView(k)).map(k=>`<option value="${k}" ${myPills()[i]===k?'selected':''}>${TAB_OPTS[k][0]}</option>`).join('')}</select><span class="chev">›</span></label>`).join('')}</div>
+    <div class="iosft">Picking one that is already there swaps the two. <a href="#" data-act="pillsReset">Reset to Orders, Collections, Staff, Map</a></div>
     <div class="ioshd">Home cards</div>
     <div class="ios plain">${on.map((k,i)=>`<div class="r static qa-r"><div class="t"><b>${HOME_CARDS[k][0]}</b><small>${HOME_CARDS[k][1]}</small></div><button class="mini" data-act="hcMove" data-k="${k}" data-d="-1" ${i===0?'disabled':''} aria-label="Move up">↑</button><button class="mini" data-act="hcMove" data-k="${k}" data-d="1" ${i===on.length-1?'disabled':''} aria-label="Move down">↓</button><button class="mini rm" data-act="hcToggle" data-k="${k}" aria-label="Hide">−</button></div>`).join('')+rest.map(k=>`<div class="r qa-r off" data-act="hcToggle" data-k="${k}"><div class="t"><b style="color:var(--muted)">${HOME_CARDS[k][0]}</b><small>${HOME_CARDS[k][1]}</small></div><span class="mini add">+</span></div>`).join('')}</div>
     <div class="iosft">Cards with nothing to show stay hidden on their own. <a href="#" data-act="hcReset">Reset</a></div>
@@ -2515,7 +2558,7 @@ const SETV={
     <div class="iosft">Wrap words in *asterisks* to make them bold on WhatsApp, or _underscores_ for italics. Words in {curly brackets} are filled in for you.</div></div>`; },
   gestures(){ return setHead('Gestures & sounds')+`<div class="ioshd">Undo</div><div class="ios plain"><div class="r static"><div class="t"><b>Shake to undo</b><small>Give your phone a firm shake to undo or redo your last change</small></div><button class="sw ${UIP.shake?'on':''}" data-act="prefToggle" data-k="shake" role="switch" aria-checked="${!!UIP.shake}"><i></i></button></div>
     <div class="r" data-act="undoLast"><div class="t"><b class="lnk">Undo or redo now</b><small>${UH.u.length?'Last change: '+esc(UH.u[UH.u.length-1].label):'Nothing to undo yet'}</small></div></div></div>
-    <div class="iosft">Works for new orders and payments, expenses, supplier payments, cash moves, settings, appearance and message changes. A small bump won't trigger it: it needs two quick back-and-forth shakes, like on the iPhone. On iPhone, allow motion access the first time. On a laptop, press Ctrl+Z to undo and Ctrl+Shift+Z to redo.</div>
+    <div class="iosft">Works for new orders and collections, expenses, supplier payments, cash moves, settings, appearance and message changes. A small bump won't trigger it: it needs two quick back-and-forth shakes, like on the iPhone. On iPhone, Apple forgets the motion permission each time the app is fully closed. The app no longer asks by itself, so if a shake does nothing, turn this switch off and on once. On a laptop, press Ctrl+Z to undo and Ctrl+Shift+Z to redo.</div>
     <div class="ioshd">Sounds</div><div class="ios plain"><div class="r static"><div class="t"><b>Refresh sound</b><small>A soft tick when you pull down far enough, and a pop when it's done</small></div><button class="sw ${UIP.snd!==false?'on':''}" data-act="prefToggle" data-k="snd" role="switch" aria-checked="${UIP.snd!==false}"><i></i></button></div></div>
     <div class="ioshd">Also</div><div class="ios plain"><div class="r static"><div class="t"><b>Swipe from the left edge</b><small>Goes back, like the ‹ button</small></div></div><div class="r static"><div class="t"><b>Swipe a row</b><small>Quick actions. Choose them in Lists & swipes</small></div></div><div class="r static"><div class="t"><b>Pull down</b><small>Refreshes from the sheet</small></div></div></div></div>`; },
   notify(){ const n=NOTIFY; if(!n){ if(!NOTIFY_LOADING){ NOTIFY_LOADING=1; call('appGetNotify').then(r=>{ NOTIFY=r; NOTIFY_LOADING=0; if(VIEW==='settings'&&PARAM==='notify') render(true); }).catch(e=>{ NOTIFY_LOADING=0; NOTIFY={error:String(e&&e.message||e)}; if(VIEW==='settings'&&PARAM==='notify') render(true); }); }
@@ -2555,7 +2598,9 @@ const SETV={
     <div class="ios plain"><div class="r static"><div class="t">Signed in as</div><div class="val">${esc(D.me||'—')}</div></div><div class="r static"><div class="t">Last updated</div><div class="val">${D._at?new Date(D._at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'Updating…'}</div></div></div></div>`; },
 };
 VIEWS.settings=()=>{
+  const USET=['appearance','colours','bar','home','swipes','gestures','gate']; if(ROLEU()&&PARAM&&!USET.includes(PARAM)) PARAM=null;
   if(PARAM&&SETV[PARAM]&&PARAM!=='kv') return SETV[PARAM]();
+  if(ROLEU()) return back('more','Manage')+`<div class="setwrap">`+topBar('Settings','')+`<div class="ioshd">Look & feel</div><div class="ios">${['appearance','colours','bar','home','swipes','gestures'].map(k=>setRow(k,'')).join('')}</div><div class="ioshd">This device</div><div class="ios">${setRow('gate','')}</div></div>`;
   if(typeof GATE_FRESH!=='undefined'&&!GATE_FRESH) setTimeout(gateLoad,0);
   const th=(THEMES.find(t=>t[0]===themePref())||THEMES[0])[1];
   const nLists=Object.keys(D.lists).filter(n=>n!=='Product ideas').length;
@@ -2627,7 +2672,7 @@ function remindGroups(){
   const t=D.today, soon=addDays(t,3); const due=D.clients.filter(c=>num(c['Balance'])>0);
   const over=due.filter(c=>num(c['Overdue'])>0), rest=due.filter(c=>!(num(c['Overdue'])>0));
   return [['Past the credit period',over,'Their oldest orders are older than '+(num(S('Credit period (weeks)'))||8)+' weeks.'],
-    ['Payment due now',rest.filter(c=>c['Next collection']&&c['Next collection']<=t),'Their next payment date has come.'],
+    ['Collection due now',rest.filter(c=>c['Next collection']&&c['Next collection']<=t),'Their next collection date has come.'],
     ['Due in the next 3 days',rest.filter(c=>c['Next collection']>t&&c['Next collection']<=soon),'']].filter(g=>g[1].length);
 }
 const remindRow=c=>`<div class="row" style="cursor:default"><div data-act="openClient" data-id="${esc(c['Client ID'])}" style="cursor:pointer;display:contents">${AV('c',c['Shop name'])}</div>
@@ -2650,7 +2695,7 @@ VIEWS.week=()=>{
   return back('home','Home')+topBar('This week',`${fd(a)} – ${fd(b)}`,`<a class="btn s" target="_blank" rel="noopener" href="${esc('https://wa.me/?text='+encodeURIComponent(weekText(w)))}">${ICON.wa}<span>Share</span></a>`)+`
   <div class="grid g2">${t('Sold',w.sales,delta(w.sales,p.sales))}${t('Collected',w.got,delta(w.got,p.got))}${t('Profit',w.profit,`${w.orders} order${w.orders===1?'':'s'} · ${w.bags} bags`)}${t('Spent',w.spent+w.paidMill,`Mill ${rsk(w.paidMill)} · expenses ${rsk(w.spent)}`)}</div>
   <div class="sec"><h2>Next 7 days</h2></div>
-  <div class="list">${up.map(c=>`<div class="row" data-act="openClient" data-id="${esc(c['Client ID'])}">${AV('c',c['Shop name'])}<div class="grow"><div class="t1">${esc(c['Shop name'])}</div><div class="t2">Payment due ${fd(c['Next collection'])}</div></div><div class="amt">${rs(c['Balance'])}</div></div>`).join('')}
+  <div class="list">${up.map(c=>`<div class="row" data-act="openClient" data-id="${esc(c['Client ID'])}">${AV('c',c['Shop name'])}<div class="grow"><div class="t1">${esc(c['Shop name'])}</div><div class="t2">Collection due ${fd(c['Next collection'])}</div></div><div class="amt">${rs(c['Balance'])}</div></div>`).join('')}
    ${clr.map(o=>`<div class="row" data-act="openOrder" data-id="${esc(o['Order ID'])}"><div class="av">${ICON.cal}</div><div class="grow"><div class="t1">${esc(o['Client'])}</div><div class="t2">Order #${esc(oNum(o['Order ID']))} to clear by ${fd(o['Clear by'])}</div></div><div class="amt">${rs(o['Balance'])}</div></div>`).join('')}
    ${!up.length&&!clr.length?'<div class="empty">Nothing due in the next 7 days.</div>':''}</div>
   <div class="hint" style="margin:16px 4px">Tap Share to send this summary to yourself or Kashf on WhatsApp.</div>`;
@@ -3001,6 +3046,7 @@ const ACT={
   _theme:e=>{ const v=e.dataset.v; window.__THEME=v; LS.set('theme',v); applyTheme(); render(true); call('appSetPref','theme',v).catch(()=>toast('Theme saved on this device only')); },
   doc:e=>openDoc(e.dataset.k,e.dataset.id), docMake:e=>docMake(e), docShare:()=>docShare(), docOpen:()=>docOpen(),
   setPage:e=>{ SF=null; NF={}; if(e.dataset.v==='notify'&&!NOTIFY_LOADING){ NOTIFY_LOADING=1; call('appGetNotify').then(r=>{ NOTIFY=r; NOTIFY_LOADING=0; if(VIEW==='settings'&&PARAM==='notify'&&!Object.keys(NF).length) render(true); }).catch(()=>{ NOTIFY_LOADING=0; }); } go('settings',e.dataset.v); },
+  pillsReset:()=>lookAct('Home buttons',()=>{ delete UIP.pills; }),
   tabsReset:()=>lookAct('Bottom bar',()=>saveTabs(TAB_DEFAULT.slice())),
   qaToggle:e=>lookAct('Quick actions',()=>ACT._qaToggle(e)),
   _qaToggle:e=>{ const a=myQA().slice(), k=e.dataset.k, i=a.indexOf(k); if(i>=0){ if(a.length<=1) return toast('Keep at least one action'); a.splice(i,1); } else { if(a.length>=9) return toast('Up to 9 actions'); a.push(k); } saveQA(a); },
@@ -3045,7 +3091,8 @@ function onField(ev){
   const t=el_.dataset&&el_.dataset.money?{value:moneyRaw(el_.value),dataset:el_.dataset,id:el_.id,tagName:el_.tagName}:el_;
   if(t.id==='qOrders'||t.id==='qClients'||t.id==='qPayments'||t.id==='qSuppays'){ if(ev.type!=='input') return; const k=t.id.slice(1).toLowerCase(); Q[k]=t.value; const pos=t.selectionStart; render(true); const n=$('#'+t.id); n.focus(); try{n.setSelectionRange(pos,pos)}catch(e){} saveUI(); return; }
   if(t.id==='sortClients'){ if(ev.type==='change'){ SORT.clients=t.value; saveUI(); render(true); } return; }
-  if(t.dataset.tabslot!=null){ if(ev.type!=='change') return; const a=myTabs().slice(); a[Number(t.dataset.tabslot)]=t.value; if(new Set(a).size===3) lookAct('Bottom bar',()=>saveTabs(a)); return; }
+  if(t.dataset.pillslot!=null){ if(ev.type!=='change') return; const a=myPills().slice(), i=Number(t.dataset.pillslot), j=a.indexOf(t.value); if(j>=0) a[j]=a[i]; a[i]=t.value; lookAct('Home buttons',()=>{ UIP.pills=a; }); return; }
+  if(t.dataset.tabslot!=null){ if(ev.type!=='change') return; const a=myTabs().slice(), i0=Number(t.dataset.tabslot), j0=a.indexOf(t.value); if(j0>=0) a[j0]=a[i0]; a[i0]=t.value; if(new Set(a).size===3) lookAct('Bottom bar',()=>saveTabs(a)); return; }
   if(t.dataset.pref!=null){ if(ev.type!=='change') return; lookAct('Start page',()=>{ UIP[t.dataset.pref]=t.value; saveUI(); }); toast('Saved'); return; }
   if(t.dataset.def!=null){ if(ev.type!=='change') return; lookAct('Default view',()=>{ const d=Object.assign({},UIP.defs||{}); if(t.value) d[t.dataset.def]=t.value; else delete d[t.dataset.def]; UIP.defs=d;
       if(t.value){ if(t.dataset.def==='csort') SORT.clients=t.value; else FILTER[t.dataset.def]=t.value; } saveUI(); }); toast('Saved'); return; }
@@ -3082,13 +3129,13 @@ const SET_INDEX=[
  ['Bank details','bank','meezan iban account number title how to pay'],['Credit period','credit','weeks clear by deadline 8'],['Default credit limit','credit','limit warning 2,000,000'],['Visit pay per collection','credit','visit pay 100'],
  ['Payment terms','terms','weekly biweekly monthly instalment next collection'],['Staff & rates','staff','commission per bag visit pay staff people'],['Products','products','rice product price range bag kg'],['Suppliers','suppliers','mill am rice'],
  ['Theme','appearance','dark light automatic mode night'],['Accent colour','appearance','colour color accent terracotta teal buttons'],['Text size','appearance','font size large small compact'],
- ['Invoice total colour','colours','invoice total card colour color'],['Received card colour','colours','received payment card colour color'],
+ ['Invoice total colour','colours','invoice total card colour color'],['Received card colour','colours','received collection payment card colour color'],
  ['Liquid glass','bar','glass bottom bar tab bar floating'],['Bottom bar tabs','bar','tabs bottom bar order first second third'],
- ['Start page','home','open app start page'],['Hide amounts','home','privacy hide amounts eye'],['Home cards','home','home cards order'],['Quick actions','home','manage quick actions shortcuts'],
+ ['Start page','home','open app start page'],['Hide amounts','home','privacy hide amounts eye'],['Home cards','home','home cards order'],['Home buttons','home','four buttons top of home orders collections staff map'],['Quick actions','home','manage quick actions shortcuts'],
  ['Default filters','swipes','default filter sort lists'],['Swipe actions','swipes','swipe row actions left right'],
  ['Shake to undo','gestures','shake undo redo'],['Refresh sound','gestures','sound audio pull refresh tick'],
  ['WhatsApp messages','msgs','whatsapp message template thanks reminder text'],['Morning summary','notify','email whatsapp daily summary callmebot morning'],
- ['Home-screen app & PIN','gate','pin home screen app iphone devices lock github'],['Who can open the app','access','google accounts emails access'],
+ ['Users and what they can do','gate','admin user role access permission staff pin'],['Home-screen app & PIN','gate','pin home screen app iphone devices lock github'],['Who can open the app','access','google accounts emails access'],
  ['Dropdown lists','lists','dropdown options lists methods expense categories areas'],['Backup & data','data','backup export download excel xlsx spreadsheet']];
 function setSearchHtml(q){ q=String(q||'').trim().toLowerCase(); if(!q) return '';
   const hits=SET_INDEX.filter(x=>(x[0]+' '+x[2]+' '+((SET_PAGES[x[1]]||{}).title||'')).toLowerCase().includes(q));
@@ -3122,10 +3169,10 @@ document.addEventListener('pointerdown',e=>{ if(e.target.closest&&e.target.close
   const B=(cls,act,ic,lbl,extra)=>`<button class="${cls}" data-act="${act}" ${extra||''}>${ic}${lbl}</button>`;
   function acts(row){ const id=row.dataset.id, k=row.dataset.act; const lk=k==='openClient'?'clients':k==='openOrder'?'orders':k==='openSupPay'?'sups':'colls'; const p=swipePref(lk); const mk={};
     if(k==='openClient'){ const c=clientById(id); if(!c) return {L:'',R:''}; const ph=c['Phone'];
-      mk.pay=()=>B('a1','newColl',I.pay,'Payment',`data-client="${esc(c['Shop name'])}"`); mk.remind=()=>ph?`<a class="a2" target="_blank" rel="noopener" href="${esc(waLink(ph,reminderText(c)))}">${I.wa}Remind</a>`:''; mk.call=()=>ph?tel(ph):'';
+      mk.pay=()=>B('a1','newColl',I.pay,'Collection',`data-client="${esc(c['Shop name'])}"`); mk.remind=()=>ph?`<a class="a2" target="_blank" rel="noopener" href="${esc(waLink(ph,reminderText(c)))}">${I.wa}Remind</a>`:''; mk.call=()=>ph?tel(ph):'';
       mk.order=()=>B('a4','newOrder',I.doc,'Order',`data-client="${esc(c['Shop name'])}"`); mk.stmt=()=>B('a3','doc',I.doc,'Statement',`data-k="statement" data-id="${esc(id)}"`); }
     if(k==='openOrder'){ const o=orderBy(id); const c=o&&clientBy(o['Client']); if(!o) return {L:'',R:''}; const ph=c&&c['Phone'];
-      mk.pay=()=>o['Status']==='Delivered'&&num(o['Balance'])>0?B('a1','newColl',I.pay,'Payment',`data-client="${esc(o['Client'])}"`):''; mk.invoice=()=>o['Status']!=='Cancelled'?B('a4','doc',I.doc,'Invoice',`data-k="invoice" data-id="${esc(id)}"`):'';
+      mk.pay=()=>o['Status']==='Delivered'&&num(o['Balance'])>0?B('a1','newColl',I.pay,'Collection',`data-client="${esc(o['Client'])}"`):''; mk.invoice=()=>o['Status']!=='Cancelled'?B('a4','doc',I.doc,'Invoice',`data-k="invoice" data-id="${esc(id)}"`):'';
       mk.slip=()=>o['Status']!=='Cancelled'?B('a3','doc',I.slip,'Slip',`data-k="slip" data-id="${esc(id)}"`):''; mk.call=()=>ph?tel(ph):''; mk.wa=()=>ph?wa(ph,orderText(o)):''; }
     if(k==='openColl'){ const x=D.collections.find(y=>y['Collection ID']===id); const c=x&&clientBy(x['Client']); if(!x) return {L:'',R:''}; const ph=c&&c['Phone'];
       mk.receipt=()=>B('a4','doc',I.doc,'Receipt',`data-k="receipt" data-id="${esc(id)}"`); mk.thanks=()=>ph?wa(ph,thanksText(x)):''; mk.call=()=>ph?tel(ph):''; mk.edit=()=>B('a3','editColl',I.pay,'Edit',`data-id="${esc(id)}"`); }
@@ -3250,7 +3297,7 @@ function clientItems(q,sel,go_,byId){ const seen=new Set(), rec=[]; [...D.collec
   if(q) return all.filter(c=>has([c['Shop name'],c['Owner'],c['Area'],c['Phone']].join(' ').toLowerCase(),q)).map(it);
   if(byId) return all.map(it); const r=rec.map(clientBy).filter(Boolean); return all.length>6&&r.length?[{h:'Recent'},...r.map(it),{h:'All clients'},...all.map(it)]:all.map(it); }
 function productItems(q,sel,go_,client){ return D.products.filter(p=>p['Product name']&&(String(p['Active']).toLowerCase()!=='no'||p['Product name']===sel)&&(!q||has(String(p['Product name']).toLowerCase(),q))).map(p=>{ const lp=client?lastPrice(client,p['Product name']):null;
-  return {ic:`<span class="av">${ICON.box}</span>`,t:p['Product name'],s:[num(p['Bag kg'])?num(p['Bag kg'])+' kg':'',num(p['In stock'])>0?pl(num(p['In stock']),'bag')+' in stock':''].filter(Boolean).join(' · '),r:lp?rs(lp.rate):String(p['Sell range']||''),r2:lp?'last price':p['Sell range']?'reference':'',on:p['Product name']===sel,go:()=>go_(p)}; }); }
+  return {ic:PB(p['Product name']),t:p['Product name'],s:[num(p['Bag kg'])?num(p['Bag kg'])+' kg':'',num(p['In stock'])>0?pl(num(p['In stock']),'bag')+' in stock':''].filter(Boolean).join(' · '),r:lp?rs(lp.rate):String(p['Sell range']||''),r2:lp?'last price':p['Sell range']?'reference':'',on:p['Product name']===sel,go:()=>go_(p)}; }); }
 /* a tap-friendly button in front of the real dropdown, so saving works exactly as before */
 const pickSel=(kind,val,ph,selHtml)=>`<button type="button" class="in pickb${val?'':' ph_'}" data-act="pick" data-kind="${kind}"><span>${esc(val||ph)}</span></button>${selHtml.replace('<select class="in"','<select tabindex="-1" hidden')}`;
 function pickFor(btn){ const sel=btn.parentNode.querySelector('select'); if(!sel) return; const kind=btn.dataset.kind, cur=btn.classList.contains('ph_')?'':btn.textContent;
@@ -3260,14 +3307,14 @@ function pickFor(btn){ const sel=btn.parentNode.querySelector('select'); if(!sel
   if(kind==='client') pickOpen({title:'Choose a client',ph:'Shop, owner, area or phone',items:q=>clientItems(q,cur,c=>set(c['Shop name']),true)});
   else if(kind==='product') pickOpen({title:'Choose rice',ph:'Search rice',items:q=>productItems(q,cur,p=>set(p['Product name']),OF&&OF.client)}); }
 function findAll(q){ const go_=(v,p)=>()=>{ pickClose(); closeSheet(); go(v,p); }, act=(a,d)=>()=>{ pickClose(); ACT[a]({dataset:d||{}}); }; const ic=x=>`<span class="av">${x}</span>`;
-  if(!q) return [{h:'Do something'},{ic:ic(ICON.coll),t:'Record a payment',go:act('newColl')},{ic:ic(ICON.order),t:'New order',go:act('newOrder')},{ic:ic(ICON.truck),t:'Pay supplier',go:act('newSupPay')},{ic:ic(ICON.receipt),t:'Add expense',go:act('newExpense')},...clientItems('','',c=>go_('client',c['Client ID'])()).filter((x,i)=>i<5).map(x=>x.h?{h:'Recent clients'}:x)];
+  if(!q) return [{h:'Do something'},{ic:ic(ICON.coll),t:'Record a collection',go:act('newColl')},{ic:ic(ICON.order),t:'New order',go:act('newOrder')},{ic:ic(ICON.truck),t:'Pay supplier',go:act('newSupPay')},{ic:ic(ICON.receipt),t:'Add expense',go:act('newExpense')},...clientItems('','',c=>go_('client',c['Client ID'])()).filter((x,i)=>i<5).map(x=>x.h?{h:'Recent clients'}:x)];
   const out=[], sec=(h,a)=>{ if(a.length) out.push({h},...a); }, amt=/^[\d,]{3,}$/.test(q)?num(q):0;
   sec('Clients',clientItems(q,'',c=>go_('client',c['Client ID'])()).filter(x=>!x.h).slice(0,6));
   sec('Orders',D.orders.filter(o=>has((o['Order ID']+' #'+oNum(o['Order ID'])+' '+o['Client']+' '+linesOf(o['Order ID']).map(l=>l['Product']).join(' ')).toLowerCase(),q)||(amt&&num(o['Invoice total'])===amt)).sort(byOrdDesc).slice(0,6).map(o=>({ic:`<span class="onum ${({Paid:'paid',Due:'due',Overdue:'over'})[o['Payment status']]||''}"><small>#</small>${esc(oNum(o['Order ID']))}</span>`,t:o['Client'],s:pl(num(o['Bags']),'bag')+' · '+fd(o['Order date']),r:rs(o['Invoice total']),r2:o['Payment status'],go:()=>{ pickClose(); openOrder(o['Order ID']); }})));
   sec('Collections',D.collections.filter(c=>has((c['Collection ID']+' '+c['Client']+' '+(c['Method']||'')+' '+(c['Reference']||'')).toLowerCase(),q)||(amt&&num(c['Amount'])===amt)).sort(byDateDesc('Date')).slice(0,5).map(c=>({ic:`<span class="cnum ok"><small>C</small>${esc(cNum(c['Collection ID']))}</span>`,t:c['Client'],s:(c['Method']||'')+' · '+fd(c['Date']),r:rs(c['Amount']),go:()=>{ pickClose(); openColl(c['Collection ID']); }})));
   sec('Supplier payments',supPays().filter(p=>has((p['Payment ID']+' '+p['Supplier']+' '+(p['Method']||'')+' '+(p['Reference']||'')).toLowerCase(),q)||(amt&&num(p['Amount'])===amt)).slice(0,4).map(p=>({ic:`<span class="cnum ok"><small>P</small>${esc(cNum(p['Payment ID']))}</span>`,t:p['Supplier'],s:(p['Method']||'')+' · '+fd(p['Date']),r:rs(p['Amount']),go:()=>{ pickClose(); openSupPay(p['Payment ID']); }})));
   sec('Suppliers',D.suppliers.filter(s_=>has(String(s_['Supplier name']||'').toLowerCase(),q)).slice(0,4).map(s_=>({ic:AV('s',s_['Supplier name'],'sav'),t:s_['Supplier name'],r:rs(s_['Payable']),r2:'to pay',go:go_('supplier',s_['Supplier ID'])})));
-  sec('Products',D.products.filter(p=>has(String(p['Product name']||'').toLowerCase(),q)).slice(0,4).map(p=>({ic:ic(ICON.box),t:p['Product name'],r:String(p['Sell range']||''),go:go_('products')})));
+  sec('Products',D.products.filter(p=>has(String(p['Product name']||'').toLowerCase(),q)).slice(0,4).map(p=>({ic:PB(p['Product name']),t:p['Product name'],r:String(p['Sell range']||''),go:go_('products')})));
   sec('Settings',SET_INDEX.filter(x=>has((x[0]+' '+x[2]).toLowerCase(),q)).slice(0,4).map(x=>({ic:ic(ICON.gear),t:x[0],go:()=>{ pickClose(); closeSheet(); ACT.setPage({dataset:{v:x[1]}}); }})));
   return out; }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#ialert')) iaClose(); else if(PK) pickClose(); else if(SHEET) askClose(); return; }
@@ -3297,7 +3344,7 @@ function draftDel(k,t){ if(draftSave.p&&draftSave.p[1]._tok===t){ clearTimeout(d
 function draftSave(k){ const x=k==='orderForm'?OF:CF; if(!draftHas(k,x)) return; clearTimeout(draftSave.t); draftSave.p=[k,x]; draftSave.t=setTimeout(draftFlush,300); }
 function draftFlush(){ clearTimeout(draftSave.t); const p=draftSave.p; draftSave.p=null; if(p) draftPut(p[0],p[1]); }
 function draftOffer(k){ const d=draftAll(k).find(x=>!FLY.has(x.data._tok)); DRAFT_OFFER=d?{kind:k,data:d.data,at:d.at}:null; }
-function draftBan(k){ const d=DRAFT_OFFER; if(!d||d.kind!==k) return ''; const x=d.data; return `<div class="dban"><span class="grow"><b>${x._sent?(k==='orderForm'?'Order not confirmed as saved':'Payment not confirmed as saved'):'Unfinished '+(k==='orderForm'?'order':'payment')}</b><small>${esc(x.client||'No client yet')}${k==='orderForm'?' · '+pl(x.lines.reduce((a,l)=>a+num(l.bags),0),'bag'):' · '+rs(x.amount)} · ${esc(agoDate(d.at))}</small></span><button type="button" data-act="draftUse">Continue</button><button type="button" class="dx" data-act="draftDrop" aria-label="Discard">×</button></div>`; }
+function draftBan(k){ const d=DRAFT_OFFER; if(!d||d.kind!==k) return ''; const x=d.data; return `<div class="dban"><span class="grow"><b>${x._sent?(k==='orderForm'?'Order not confirmed as saved':'Collection not confirmed as saved'):'Unfinished '+(k==='orderForm'?'order':'payment')}</b><small>${esc(x.client||'No client yet')}${k==='orderForm'?' · '+pl(x.lines.reduce((a,l)=>a+num(l.bags),0),'bag'):' · '+rs(x.amount)} · ${esc(agoDate(d.at))}</small></span><button type="button" data-act="draftUse">Continue</button><button type="button" class="dx" data-act="draftDrop" aria-label="Discard">×</button></div>`; }
 
 /* ---------- tiny sounds, made on the fly (no files): a soft tick and a rounded pop ---------- */
 let SFX=null;
@@ -3351,12 +3398,13 @@ const ARK={
  coll:{t:'collections',one:'collection',tab:'Collections',L:'C',all:()=>D.collections,id:'Collection ID',d:'Date',n:x=>x['Client'],s:x=>x['Method']||'',a:x=>x['Amount'],doc:'Receipts you already sent keep their old number.'},
  exp:{t:'expenses',one:'expense',tab:'Expenses',L:'E',all:()=>D.expenses,id:'Expense ID',d:'Date',n:x=>(x['Category']||'Expense')+(x['Payee']?' · '+x['Payee']:''),s:x=>accNm(x['Account']),a:x=>x['Amount']},
  sup:{t:'supplier payments',one:'payment',tab:'Supplier Payments',L:'P',all:()=>D.supplierPayments,id:'Payment ID',d:'Date',n:x=>x['Supplier'],s:x=>x['Method']||'',a:x=>x['Amount'],doc:'Receipts you already sent keep their old number.'},
+ ord:{t:'orders',one:'order',tab:'Orders',L:'#',all:()=>D.orders,id:'Order ID',d:'Order date',n:x=>x['Client'],s:x=>pl(num(x['Bags'])||linesOf(x['Order ID']).reduce((a,l)=>a+num(l['Bags']),0),'bag'),a:x=>x['Invoice total'],doc:'Purchases, returns and expenses linked to them follow along. Invoices and slips you already sent keep their old number.'},
  trf:{t:'moves',one:'move',tab:'Cash & Bank',L:'T',all:()=>D.transfers,id:'id',d:'date',n:x=>trLabel(x),s:()=>'',a:x=>x.amount}
 };
 const arBtn=k=>ARK[k].all().length>1?`<button class="btn s ib" data-act="arrange" data-v="${k}" aria-label="Arrange" title="Arrange">${ICON.sorti}</button>`:'';
 let AR=null;
 /* another device renumbered: forget undo steps that point at old numbers, and while a form is open keep its old stamp so the sheet refuses it */
-function rvKeep(d){ const o=D&&D.rv; if(!o||!d.rv) return; Object.keys(d.rv).forEach(k=>{ if((o[k]||'')===(d.rv[k]||'')) return; hDrop(e=>e.ar===k||(k==='coll'?e.kind==='coll':!!(e.g&&e.g.tab===ARK[k].tab))); if(SHEET) d.rv[k]=o[k]||'?'; }); }
+function rvKeep(d){ const o=D&&D.rv; if(!o||!d.rv) return; Object.keys(d.rv).forEach(k=>{ if((o[k]||'')===(d.rv[k]||'')) return; hDrop(e=>e.ar===k||(k==='coll'||k==='ord'?e.kind===(k==='ord'?'order':'coll'):!!(e.g&&e.g.tab===ARK[k].tab))); if(SHEET) d.rv[k]=o[k]||'?'; }); }
 const arPre=id=>(String(id).match(/^(.*?)\d+$/)||[])[1]||'';
 function arOpen(kind,pre){ const c=ARK[kind]; const pres=[...new Set(c.all().map(x=>arPre(x[c.id])).filter(Boolean))].sort(); if(!pres.length) return toast('Nothing to arrange yet'); pre=pre||pres[pres.length-1];
   const rows=c.all().filter(x=>arPre(x[c.id])===pre).sort((a,b)=>String(b[c.id]).localeCompare(String(a[c.id]),undefined,{numeric:true}));
@@ -3384,7 +3432,7 @@ function arMove(a,b){ if(a===b||b<0||b>=AR.rows.length) return false; AR.was=1; 
 })();
 /* slots and entries are sent lowest number first, as they stand in the sheet */
 async function arSend(kind,slots,ids){ const r=await call('appSetSequence',kind,slots,ids,(D.rv||{})[kind]||''); const c=ARK[kind], m={}; slots.forEach((s,i)=>{ m[ids[i]]=s; });
-  c.all().forEach(x=>{ if(m[x[c.id]]) x[c.id]=m[x[c.id]]; }); D.rv=Object.assign({},D.rv,{[kind]:r.rv}); hDrop(e=>e.ar===kind||(kind==='coll'?e.kind==='coll':!!(e.g&&e.g.tab===c.tab))); return r; }
+  c.all().forEach(x=>{ if(m[x[c.id]]) x[c.id]=m[x[c.id]]; }); if(kind==='ord'){ [[D.lines,'Order ID'],[D.purchases,'Order ID'],[D.returns,'Original order'],[D.expenses,'Order ID']].forEach(([a,k])=>(a||[]).forEach(x=>{ if(m[x[k]]) x[k]=m[x[k]]; })); D.collections.forEach(x=>{ if(x['Applied to']) x['Applied to']=String(x['Applied to']).replace(/ORD-\d{4}-\d+/g,s=>m[s]||s); }); (PAD.d||[]).forEach(d=>{ if(d.x&&m[d.x.done]) dfDone(d.id,m[d.x.done]); }); } D.rv=Object.assign({},D.rv,{[kind]:r.rv}); hDrop(e=>e.ar===kind||(kind==='coll'||kind==='ord'?e.kind===(kind==='ord'?'order':'coll'):!!(e.g&&e.g.tab===c.tab))); return r; }
 function arHist(kind,slots,ids){ const inv=slots.map(s=>slots[ids.indexOf(s)]); const run=o=>async()=>{ syncSet('saving'); try{ await arSend(kind,slots,o); syncSet('saved'); render(true); refresh(true); }catch(x){ syncSet(''); throw x; } };
   hPush({label:'Rearranged '+ARK[kind].t,ar:kind,undo:run(inv),redo:run(ids)}); }
 Object.assign(ACT,{
@@ -3396,7 +3444,7 @@ Object.assign(ACT,{
 });
 /* edits and deletes carry the sequence stamp, so an entry renumbered on another device is never mistaken for a different one */
 { const raw=call, KT={'Expenses':'exp','Supplier Payments':'sup','Cash & Bank':'trf'}; call=(fn,...a)=>{ const rv=k=>(D&&D.rv||{})[k]||'';
-  if(fn==='appSaveCollection'&&a[0]&&a[0].id) a[0]=Object.assign({},a[0],{rv:rv('coll')}); else if(fn==='appDeleteCollection') a[1]=rv('coll');
+  if(fn==='appSaveOrder'&&a[0]&&a[0].id) a[0]=Object.assign({},a[0],{rv:rv('ord')}); else if(fn==='appDeleteOrder') a[1]=rv('ord'); else if(fn==='appSetOrderFields') a[2]=rv('ord'); else if(fn==='appSaveCollection'&&a[0]&&a[0].id) a[0]=Object.assign({},a[0],{rv:rv('coll')}); else if(fn==='appDeleteCollection') a[1]=rv('coll');
   else if(fn==='appSaveRecord'&&KT[a[0]]) a[1]=Object.assign({},a[1],{_rv:rv(KT[a[0]])}); else if(fn==='appDeleteRecord'&&KT[a[0]]) a[2]=rv(KT[a[0]]); return raw(fn,...a); }; }
 /* leaving a box you only looked at counts as checked, so the glow moves on */
 document.addEventListener('focusout',e=>{ const k=e.target.dataset&&e.target.dataset.f, f=formNow(); if(!f||f.id||!['staff','visitMode','deliveryPaidBy','collectedBy','reference'].includes(k)) return; const s=f._seen=f._seen||{}; if(s[k]) return; s[k]=1; setTimeout(()=>{ if(SHEET) SHEET.kind==='orderForm'?ofGuide():SHEET.kind==='collForm'&&cfGuide(); },30); });
@@ -3417,17 +3465,19 @@ SET_PAGES.gate={title:'Home-screen app',icon:ICON.lock,color:'#1F5C57'};
 let GATE_INFO=(()=>{ try{ return JSON.parse(LS.get('gateinfo','null')); }catch(e){ return null; } })(), GATE_FRESH=false, GATE_LOADING=0, GP={a:'',b:''};
 function gateLoad(){ if(GATE_LOADING) return; GATE_LOADING=1; call('appGateInfo').then(r=>{ GATE_INFO=r; GATE_FRESH=true; LS.set('gateinfo',JSON.stringify(r)); GATE_LOADING=0; if(VIEW==='settings') render(true); }).catch(e=>{ GATE_LOADING=0; GATE_INFO={error:String(e&&e.message||e)}; if(VIEW==='settings') render(true); }); }
 SETV.gate=function(){
+  if(ROLEU()) return setHead('Home-screen app')+`<div class="nhero on"><div class="si" style="background:#1F5C57">${ICON.lock}</div><div class="grow"><b>You are using the user version</b><small>The admin decides what is shown here</small></div></div><div class="ios plain" style="margin-top:14px"><div class="r" data-act="gateForget"><div class="t"><b class="lnk">Lock the app now</b><small>Asks for the PIN again on this device</small></div></div></div></div>`;
   const g=GATE_INFO; if(!GATE_FRESH) gateLoad(); if(!g) return setHead('Home-screen app')+`<div class="gload"><span class="spin"></span>Checking your PIN and unlocked devices…</div><div class="skel" style="height:74px;margin-top:10px"></div><div class="skel" style="height:120px;margin-top:12px"></div></div>`;
   if(g.error) return setHead('Home-screen app')+`<div class="iosft" style="margin-top:0">Could not load: ${esc(g.error)}</div><button class="btn s w" data-act="gateRetry">Try again</button></div>`;
   const here=!!window.__GATE; const on=g.hasPin&&!g.off;
   return setHead('Home-screen app')+`
   <div class="nhero ${on?'on':''}"><div class="si" style="background:#1F5C57">${ICON.lock}</div><div class="grow"><b>${g.off?'Switched off':on?'PIN is set':'No PIN yet'}</b><small>${g.off?'Too many wrong PINs. Set a new PIN to turn it back on.':on?(g.len||4)+'-digit PIN. The home-screen app asks for it once on each device':'Set a 4 or 6-digit PIN to use the home-screen app'}</small></div></div>
   <div class="ioshd">PIN</div>
-  <div class="ios plain"><div class="r" data-act="gatePin"><div class="t"><b class="lnk">${g.hasPin?'Change PIN':'Set PIN'}</b><small>4 or 6 digits. Only you and Kashf should know it.</small></div><span class="chev">›</span></div></div>
+  <div class="ios plain"><div class="r" data-act="gatePin"><div class="t"><b class="lnk">${g.hasPin?'Change PIN':'Set PIN'}</b><small>4 or 6 digits. This one opens everything.</small></div><span class="chev">›</span></div></div>
   <div class="iosft">After 5 wrong tries the PIN locks for 15 minutes. After 15 wrong tries in a row the home-screen app switches off until you set a new PIN here.</div>
+  ${gateUsers(g)}
   <div class="ioshd">Unlocked devices</div>
   <div class="ios plain">${g.devices.length?g.devices.slice().sort((a,b)=>(b.last||0)-(a.last||0)).map(d=>{ const me=here&&window.__GATE.id&&window.__GATE.id===d.id; const ic=/iPad/.test(d.dev)?ICON.tablet:/iPhone|Android/.test(d.dev)?ICON.phone2:ICON.laptop;
-      return `<div class="r static gdev"><div class="si" style="background:${me?'var(--accent)':'#55606E'}">${ic}</div><div class="t"><b>${esc(d.dev||'Device')}${me?' <span class="chip c-ok" style="font-size:10.5px;padding:1px 7px;vertical-align:1px">This device</span>':''}</b><small>${esc(d.ua||'')}${d.ua?' · ':''}unlocked ${d.at?agoDate(d.at):esc(d.atText||'')}</small><small>Last used ${d.last?agoDate(d.last):'—'}</small></div><button class="btn s gdl" data-act="gateLockOne" data-id="${esc(d.id)}">Remove</button></div>`; }).join(''):`<div class="r static"><div class="t"><small>No devices yet</small></div></div>`}
+      return `<div class="r static gdev"><div class="si" style="background:${me?'var(--accent)':'#55606E'}">${ic}</div><div class="t"><b>${esc(d.dev||'Device')}${me?' <span class="chip c-ok" style="font-size:10.5px;padding:1px 7px;vertical-align:1px">This device</span>':''}</b><small>${esc(d.ua||'')}${d.ua?' · ':''}unlocked ${d.at?agoDate(d.at):esc(d.atText||'')}</small><small>Last used ${d.last?agoDate(d.last):'—'}</small>${g.hasUser||d.role==='u'?`<div class="seg grole">${[['a','Admin'],['u','User']].map(x=>`<button class="${(d.role||'a')===x[0]?'on':''}" ${me?'disabled':''} data-act="gateRole" data-id="${esc(d.id)}" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}</div><button class="btn s gdl" data-act="gateLockOne" data-id="${esc(d.id)}">Remove</button></div>`; }).join(''):`<div class="r static"><div class="t"><small>No devices yet</small></div></div>`}
     ${g.devices.length?`<div class="r" data-act="gateLockAll"><div class="t"><b class="lnk" style="color:var(--bad,#B3261E)">Remove all devices</b><small>Each one will ask for the PIN again</small></div></div>`:''}
     ${here?`<div class="r" data-act="gateForget"><div class="t"><b class="lnk">Lock the app now</b><small>Asks for the PIN again on this device</small></div></div>`:''}</div>
   <div class="ioshd">Add it to your iPhone</div>
@@ -3460,11 +3510,8 @@ function applyTheme(){ const t=themePref(); const dark=t==='dark'||(t==='auto'&&
 mq.addEventListener&&mq.addEventListener('change',applyTheme);
 applyTheme();
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') dayTick(); if(document.visibilityState==='visible'&&D&&!SHEET&&Date.now()-(D._at||0)>180000) refresh(true); });
-if(UIP.start&&START_OPTS.some(x=>x[0]===UIP.start)) VIEW=UIP.start;
-if(window.__BOOT&&window.__BOOT.clients){ D=window.__BOOT; D.today=todayPK(); D._at=0; D._was=Number(window.__BOOT_AT)||0; render(); refresh(true); }
-else call('appBoot').then(d=>{ D=d; D.today=todayPK(); D._at=Date.now(); render(); }).catch(e=>{ hideSplash(); $('#main').innerHTML=`<div class="card" style="margin-top:40px"><h2 style="font:400 28px var(--serif);margin:0 0 8px">Couldn't load</h2><div class="muted">${esc(e&&e.message||e)}</div><button class="btn p" style="margin-top:14px" data-act="refresh">Try again</button></div>`; });
 /* ---------- photos, avatars, covers, map (round 16) ---------- */
-function mediaKey(kind,name){ return (kind==='s'?'s:':'c:')+String(name||'').trim(); }
+function mediaKey(kind,name){ return (kind==='s'?'s:':kind==='p'?'p:':'c:')+String(name||'').trim(); }
 async function mediaLoad(force){ if(!force&&Date.now()-MEDIA_AT<60000) return; MEDIA_AT=Date.now();
   try{ const m=await call('appMedia'); if(!m) return; const was=JSON.stringify(MEDIA); MEDIA={p:m.p||{},av:m.av||{},geo:m.geo||{},cv:m.cv||{}};
     const now=JSON.stringify(MEDIA); if(now!==was){ try{ LS.set('media',now); }catch(e){} if(!SHEET) render(true); else if(VIEW==='map') mapPins(); } }catch(e){} }
@@ -3485,12 +3532,12 @@ function shrinkImage(file,max,square,q){ return new Promise((res,rej)=>{ const f
   fr.readAsDataURL(file); }); }
 let AVK=null;
 const SHOPO=['khokha','smallshop','medshop','bigshop','karyana','shop','wholesale','mart','dhaba'];
-function avatarSheet(kind,name){ AVK={kind,name,k:mediaKey(kind,name)}; SHEET={kind:'avatar'};
+function avatarSheet(kind,name){ if(kind==='p') return bagSheet(name); AVK={kind,name,k:mediaKey(kind,name)}; SHEET={kind:'avatar'};
   const k=AVK.k, cur=MEDIA.p[k]?'photo':(MEDIA.av[k]||'');
   openSheet('Picture',`<div class="avhero">${AV(kind,name,'',true)}<div><b>${esc(name)}</b><small>${cur==='photo'?'Using a photo':cur?'Using the '+esc(AVA[cur]?AVA[cur].n:'')+' avatar':'Using initials'}</small></div></div>
    <div class="avbtns"><label class="btn p">${ICON.camera||''}${MEDIA.p[k]?'Change photo':'Add a photo'}<input type="file" accept="image/*" data-pick="avatar" hidden></label>${MEDIA.p[k]?`<button class="btn s" data-act="avDelPhoto">Remove photo</button>`:''}</div>
    <div class="ioshd" style="margin-top:16px">Or pick an avatar</div>
-   ${[2,0,1].map(st=>`<div class="avgh">${['Animated','Still','Kinds of shops'][st]}</div><div class="avgrid">${Object.keys(AVA).filter(id=>st===2?AVA[id].g==='shop':AVA[id].g!=='shop'&&!!AVA[id].st===!!st).sort((a,b)=>st===2?SHOPO.indexOf(a)-SHOPO.indexOf(b):0).map(id=>`<button class="${cur===id?'on':''}" data-act="avPick" data-v="${id}" aria-label="${AVA[id].n}">${avaSvg(id)}<small>${AVA[id].n}</small></button>`).join('')}${st===1?'':'</div>'}`).join('')}
+   ${[2,0,1].map(st=>`<div class="avgh">${['Animated','Still','Kinds of shops'][st]}</div><div class="avgrid">${Object.keys(AVA).filter(id=>AVA[id].g!=='bag'&&(st===2?AVA[id].g==='shop':AVA[id].g!=='shop'&&!!AVA[id].st===!!st)).sort((a,b)=>st===2?SHOPO.indexOf(a)-SHOPO.indexOf(b):0).map(id=>`<button class="${cur===id?'on':''}" data-act="avPick" data-v="${id}" aria-label="${AVA[id].n}">${avaSvg(id)}<small>${AVA[id].n}</small></button>`).join('')}${st===1?'':'</div>'}`).join('')}
     <button class="${!cur?'on':''} avini" data-act="avPick" data-v=""><span>${initials(name)}</span><small>Initials</small></button></div>`,
    `<button class="btn s w" data-act="closeSheet">Done</button>`); }
 async function coverPick(kind,name,file){ const k=mediaKey(kind,name); toast('Uploading photo…');
@@ -3528,12 +3575,12 @@ Object.assign(ACT,{
 document.addEventListener('change',e=>{ const t=e.target; if(t&&t.dataset&&t.dataset.pick==='cover'&&SHEET&&SHEET.kind==='cover') closeSheet(); },true);
 
 /* ---------- Map ---------- */
-let MAPF='all', MAPSEL=null, MAPPLACE=null, LMAP=null;
+let MAPG='', MAPF='all', MAPSEL=null, MAPPLACE=null, LMAP=null;
 const LAHORE=[31.5204,74.3587];
 function mapClients(){ const today=new Date(D.today+'T00:00:00').getDay();
   return D.clients.filter(c=>{ if(MAPF==='owes') return num(c['Balance'])>0; if(MAPF==='over') return num(c['Overdue'])>0; if(MAPF==='today'){ const p=payDay(c['Shop name']); return num(c['Balance'])>0&&p&&p.d===today; } return true; }); }
 function geoOf(c){ return MEDIA.geo[mediaKey('c',c['Shop name'])]||null; }
-VIEWS.map=()=>{ const cs=mapClients(), on=cs.filter(geoOf), off=D.clients.filter(c=>!geoOf(c));
+VIEWS.map=()=>{ if(MAPG) return mapGoogle(); const cs=mapClients(), on=cs.filter(geoOf), off=D.clients.filter(c=>!geoOf(c));
   setTimeout(mapMount,0);
   const chip=(v,l,n)=>`<button class="${MAPF===v?'on':''}" data-act="mapF" data-v="${v}">${l}${n!=null?` <small>${n}</small>`:''}</button>`;
   const today=new Date(D.today+'T00:00:00').getDay();
@@ -3543,6 +3590,7 @@ VIEWS.map=()=>{ const cs=mapClients(), on=cs.filter(geoOf), off=D.clients.filter
     <div class="mapchips">${chip('all','All',D.clients.length)}${chip('owes','Owes',D.clients.filter(c=>num(c['Balance'])>0).length)}${chip('over','Overdue',D.clients.filter(c=>num(c['Overdue'])>0).length)}${chip('today','Collect today',nT)}</div></div>
    <div class="mapside">
     <button class="mapfab ${MAP3D?'on':''}" data-act="map3d" aria-label="Tilt the map"><b>${MAP3D?'2D':'3D'}</b></button>
+    <button class="mapfab" data-act="mapG" aria-label="Compare with Google Maps"><b style="font-size:11px">Google</b></button>
     <button class="mapfab" data-act="mapMe" aria-label="My location">${ICON.locate}</button>
     ${on.length>1?`<button class="mapfab" data-act="mapRoute" aria-label="Plan a route">${ICON.route}</button>`:''}
    </div>
@@ -3555,25 +3603,28 @@ function mapCard(){ const c=D.clients.find(x=>x['Shop name']===MAPSEL); if(!c) r
 /* The map is drawn on the phone by MapLibre from free OpenFreeMap / OpenStreetMap streets (no key), in the app's own colours */
 const loadScript=src=>loadScript[src]||(loadScript[src]=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>{ delete loadScript[src]; no(new Error('Map could not load. Check your internet.')); }; document.head.appendChild(s); }));
 const OSM_RAS={version:8,sources:{o:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap contributors'}},layers:[{id:'o',type:'raster',source:'o'}]};
-async function mapStyle(dark){
+/* the map draws its own names, so it needs Inter under one family name per weight */
+async function mapFonts(){ if(mapFonts.ok) return; mapFonts.ok=1; try{ const u=[...document.querySelectorAll('link')].map(l=>l.href).find(h=>/fonts\.googleapis\.com\/css2.*Inter/.test(h)); const css=await (await fetch(u)).text(); const src=(css.match(/\/\* latin \*\/\s*@font-face\s*{[^}]*'Inter'[^}]*src:\s*(url\([^)]+\))/)||[])[1];
+  if(src) await Promise.race([Promise.all(['Inter SemiBold','Inter Medium'].map(n=>new FontFace(n,src,{weight:'100 900'}).load().then(f=>document.fonts.add(f)))),new Promise(k=>setTimeout(k,3000))]); }catch(e){} }
+async function mapStyle(dark){ await mapFonts();
   if(!mapStyle.j){ const r=await fetch('https://tiles.openfreemap.org/styles/liberty'); if(!r.ok) throw new Error('style'); mapStyle.j=await r.json(); }
   const C=dark?{bg:'#1C1D20',res:'#202125',ind:'#222327',green:'#222B25',water:'#17303B',road:'#34363C',sec:'#3D3D3F',secC:'#1A1B1E',roadC:'#1A1B1E',main:'#4A473F',mainC:'#1A1B1E',mot:'#7A5E35',motC:'#2A2318',rail:'#3A3B40',bld:'#26272C',b3:'#383A41',tx:'#C9C4B8',tx2:'#8F8B82',wt:'#6FA3B5',halo:'#1A1B1E',line:'#45464C'}
    :{bg:'#F5F2EA',res:'#F0ECE2',ind:'#ECE7DB',green:'#D9E5CC',water:'#B4D3DD',road:'#FFFFFF',sec:'#FFFDF6',secC:'#E3D9C4',roadC:'#E1DACA',main:'#FFF3D6',mainC:'#E3CFA0',mot:'#F5CE8E',motC:'#DDA75A',rail:'#CFC8B9',bld:'#E9E2D3',b3:'#E4DBC9',tx:'#4B463C',tx2:'#857E70',wt:'#4F8496',halo:'#FBF9F4',line:'#C9C0AE'};
-  const s=JSON.parse(JSON.stringify(mapStyle.j)); s.layers=s.layers.filter(l=>!/^natural_earth|_pattern|wetland|shield|one_way|hatching|^poi_r20/.test(l.id));
+  const s=JSON.parse(JSON.stringify(mapStyle.j)); delete s.glyphs; s.layers=s.layers.filter(l=>!/^natural_earth|_pattern|wetland|shield|one_way|hatching|^poi_r20/.test(l.id));
   s.layers.forEach(l=>{ const p=l.paint=l.paint||{}, d=l.id, y=l.type;
     if(y==='background') p['background-color']=C.bg;
     else if(y==='fill'){ delete p['fill-pattern']; delete p['fill-outline-color']; p['fill-color']=d==='water'?C.water:/^building/.test(d)?C.bld:/residential/.test(d)?C.res:/park|wood|grass|pitch|track|cemetery/.test(d)?C.green:C.ind; if(/park|wood|grass/.test(d)) p['fill-opacity']=.85; }
     else if(y==='fill-extrusion'){ p['fill-extrusion-color']=C.b3; p['fill-extrusion-opacity']=.82; }
     else if(y==='line'){ p['line-color']=/^waterway/.test(d)?C.water:/^park/.test(d)?C.green:/boundary/.test(d)?C.line:/rail/.test(d)?C.rail:/motorway/.test(d)?(/casing/.test(d)?C.motC:C.mot):/secondary/.test(d)?(/casing/.test(d)?C.secC:C.sec):/trunk|primary/.test(d)?(/casing/.test(d)?C.mainC:C.main):/casing/.test(d)?C.roadC:C.road; }
-    else if(y==='symbol'){ const w=/water/.test(d); p['text-color']=w?C.wt:/^label_(city|town)|major/.test(d)?C.tx:C.tx2; p['text-halo-color']=C.halo; p['text-halo-width']=1.4; if(/^poi/.test(d)) p['icon-opacity']=dark?.55:.75; 
+    else if(y==='symbol'){ const w=/water/.test(d); p['text-color']=w?C.wt:/^label_(city|town)|major/.test(d)?C.tx:C.tx2; p['text-halo-color']=C.halo; p['text-halo-width']=1.4; const big=/^label_(city|town|state|country)|major/.test(d); if(l.layout) l.layout['text-font']=[big?'Inter SemiBold':'Inter Medium']; if(/^poi/.test(d)) p['icon-opacity']=dark?.55:.75; 
       /* one clear name per place: the free tiles can't shape Urdu letters properly */ if(l.layout&&/name/.test(JSON.stringify(l.layout['text-field']||''))) l.layout['text-field']=['coalesce',['get','name_en'],['get','name:latin'],'']; } });
   return s; }
 let MAP3D=false;
 /* one map is kept alive, so filters, pins and coming back are instant */
 async function mapMount(){ const el=document.getElementById('lmap'); if(!el) return; const dark=document.documentElement.dataset.theme==='dark';
   if(!LMAP){ if(mapMount.busy) return; mapMount.busy=true;
-    try{ if(!document.getElementById('mlcss')){ const c=document.createElement('link'); c.id='mlcss'; c.rel='stylesheet'; c.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'; document.head.appendChild(c); }
-      await loadScript('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'); let st, ras=false; try{ st=await mapStyle(dark); }catch(e){ st=OSM_RAS; ras=true; }
+    try{ if(!document.getElementById('mlcss')){ const c=document.createElement('link'); c.id='mlcss'; c.rel='stylesheet'; c.href='https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css'; document.head.appendChild(c); }
+      await loadScript('https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js'); let st, ras=false; try{ st=await mapStyle(dark); }catch(e){ st=OSM_RAS; ras=true; }
       const host=document.getElementById('lmap'); if(!host) return; const box=document.createElement('div'); box.className='lmapin'+(ras?' osmr':''); host.appendChild(box);
       const pts=D.clients.map(geoOf).filter(Boolean); const c=pts.length?[pts.reduce((a,p)=>a+p[0],0)/pts.length,pts.reduce((a,p)=>a+p[1],0)/pts.length]:LAHORE;
       const m=new maplibregl.Map({container:box,style:st,center:[c[1],c[0]],zoom:11,maxPitch:65,attributionControl:false}); m._box=box; m._dark=dark; LMAP=m;
@@ -3625,6 +3676,213 @@ Object.assign(ACT,{
       ()=>toast(window.__GATE?'Allow location for Safari in iPhone Settings':'Location is blocked here. Try the home-screen app.'),{enableHighAccuracy:true,timeout:9000}); }
 });
 function mapMe(){}
+/* ---------- rice bags (round 21): simple drawings of the real bags, one family ---------- */
+const BAGP='M9.5 8.2c0-1.5.9-2.2 2.2-2.2h16.6c1.3 0 2.2.7 2.2 2.2l1.4 21.6c.2 3-1.5 4.7-4.4 4.7H12.5c-2.9 0-4.6-1.7-4.4-4.7z';
+const bagS=(id,base,edge,art)=>`<defs><clipPath id="bc${id}"><path d="${BAGP}"/></clipPath></defs><ellipse cx="20" cy="36" rx="11" ry="1.5" fill="#000" opacity=".13"/><g class="b-br"><path d="${BAGP}" fill="${base}"/><g clip-path="url(#bc${id})">${art}<rect x="8" y="5.5" width="24" height="2.7" fill="${edge}"/><path d="M10 8.9h20" stroke="#fff" stroke-opacity=".55" stroke-width=".55" stroke-dasharray="1.3 1"/><path d="M8 6l3.6 0-1.6 29h-3z" fill="#fff" opacity=".13"/><path class="b-sh" d="M-9 38 3 2h5L-4 38z" fill="#fff" opacity=".34"/></g></g>`;
+const bagBowl=(y,bowl,grain)=>`<path d="M14 ${y}c1-3 3.4-4.2 6-4.2s5 1.2 6 4.2z" fill="${grain}"/><path d="M16 ${y-1.3}l1.5-.9M19 ${y-2.3}l1.5.7M22.3 ${y-1.5}l1.4-.7" stroke="#CDB98C" stroke-width=".5" stroke-linecap="round"/><path d="M12.8 ${y}h14.4c0 3.3-2.8 5-7.2 5s-7.2-1.7-7.2-5z" fill="${bowl}"/>`;
+Object.assign(AVA,{
+ bagstar:{n:'Sella Star',g:'bag',bg:['#F7E7E0','#E9C9BC'],s:bagS('st','#B9735C','#8F4E3C',`<circle cx="20" cy="18" r="8" fill="#FBF4EE"/><circle cx="20" cy="18" r="8" fill="none" stroke="#E4B7A6" stroke-width="1" stroke-dasharray="1.4 1.1"/><path class="b-tw" d="M20 11.7l1.9 4 4.4.5-3.2 3 .8 4.4-3.9-2.2-3.9 2.2.8-4.4-3.2-3 4.4-.5z" fill="#A61F2B"/><path d="M11 30.2c3-2 15-2 18 0v6H11z" fill="#8F4E3C"/><path d="M14 30.8l2-.9M18 30.2l2-.6M22 29.9l2 .6M25 31l1.5.4" stroke="#FBF4EE" stroke-width=".9" stroke-linecap="round"/>`)},
+ baggolden:{n:'Golden',g:'bag',bg:['#FBF0D2','#EBD08E'],s:bagS('go','#DDAA3C','#B2232E',`<path d="M33 9c-6 6-6 17 0 27z" fill="#F4D35E"/><path d="M33.5 10.5c-4.5 6-4.5 15 0 24.5z" fill="#2E7D46"/><path d="M7 12.5h20.5l-2.2 3.2 2.2 3.2H7z" fill="#B2232E"/><path d="M12 15.7h3M16.8 15.7h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>${bagBowl(27,'#7C1720','#FFFBF0')}<path d="M7 33h26v4H7z" fill="#B2232E"/>`)},
+ bagkaali:{n:'Kaali Theli',g:'bag',bg:['#EFEBE2','#CFC6B4'],s:bagS('ka','#1D1D20','#0F0F11',`<path d="M12.3 5v31M27.7 5v31" stroke="#C99A3B" stroke-width="2.2"/><path d="M12.3 5v31M27.7 5v31" stroke="#1D1D20" stroke-width=".8" stroke-dasharray=".9 1.5"/><path class="b-tw" d="M15.7 17.5l-.9-5.2 2.9 2 2.3-3.3 2.3 3.3 2.9-2-.9 5.2z" fill="#E7BC57"/><path d="M15.8 20.9h8.4" stroke="#E7BC57" stroke-width="1.7" stroke-linecap="round"/><path d="M16.8 24h6.4" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M17 29.5l1.6-.9M20 28.7l1.5.9M18.7 31l1.7-.5" stroke="#F4EEDD" stroke-width="1" stroke-linecap="round"/>`)},
+ bagbadshah:{n:'Badshah',g:'bag',bg:['#FBE3D3','#EFB595'],s:bagS('ba','#C8321F','#E58A2B',`<path d="M27.6 5h6v31h-6z" fill="#FBF6EE"/><rect x="10.8" y="10.8" width="14.5" height="5" rx="1.1" fill="#F6CF3F"/><path d="M13 13.3h4.5M19 13.3h4" stroke="#2A1A12" stroke-width="1.3" stroke-linecap="round"/><circle cx="18" cy="23.3" r="5.7" fill="#F6CF3F"/><circle cx="18" cy="23.3" r="4.5" fill="#275D9C"/><g class="b-tw"><path d="M14.7 22.3l.2-1.9 1 .8.8-1.2.8 1.2 1-.8.2 1.9z" fill="#F6CF3F"/><path d="M18.9 22.8l.2-1.5.8.6.6-.9.6.9.8-.6.2 1.5z" fill="#F6CF3F"/></g><circle cx="16.7" cy="24.1" r="1.5" fill="#F3D3B4"/><circle cx="20.3" cy="24.3" r="1.3" fill="#F3D3B4"/><path d="M7 31.3c6-2 14 1.5 20.6-.5V37H7z" fill="#5E8E3A"/>`)},
+ bagbtwo:{n:'B-2 Steam',g:'bag',bg:['#E1F1F8','#A9D3E6'],s:bagS('b2','#4FA9D6','#E2653B',`<path d="M10.6 9v27M29.7 9v27" stroke="#F2B33D" stroke-width="1.9" stroke-dasharray="1.5 1.7"/><path d="M10.6 10.6v27M29.7 10.6v27" stroke="#C93A4B" stroke-width="1.5" stroke-dasharray=".9 2.3"/><path d="M13.5 12.2c2.3.2 4-.6 6.5-1.7 2.5 1.1 4.2 1.9 6.5 1.7.5 5.8-1.3 10-6.5 12.3-5.2-2.3-7-6.5-6.5-12.3z" fill="#1C2F6B" stroke="#fff" stroke-width=".7"/><path d="M16.5 14.9h7" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path class="b-tw" d="M16.3 17.8h7.4" stroke="#F6CF3F" stroke-width="1.5" stroke-linecap="round"/><path d="M18.7 20.6h2.6" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>${bagBowl(29.5,'#D79A2B','#FFFDF6')}`)},
+ bagkachi:{n:'Purani',g:'bag',bg:['#E4EEDC','#AFCB9C'],s:bagS('kp','#1F5B36','#123C22',`<g class="b-tw" fill="none" stroke="#F2C34B" stroke-linecap="round"><path d="M12.5 14.8c2.3-3 4.3 2.7 7-.6s4.6 1.7 7.5-1.3" stroke-width="1.9"/><path d="M15 11.3h.1M22.5 10.9h.1" stroke-width="1.5"/></g><path d="M9 18.5h22l-1.5 1.9 1.5 1.9H9l1.5-1.9z" fill="#E27A2C"/><path d="M7 24.5c5-2.5 9 1 13-.5s8-1 13 .5V37H7z" fill="#F0B44A"/><path d="M7 27.5c6-2 9 1.5 26-.8V37H7z" fill="#7FA544"/>${bagBowl(30.3,'#7B4A24','#FFF9EA')}<path d="M29 29v-6M29 25.3l1.5-1.5M29 25.3l-1.5-1.5M29 27.3l1.5-1.5M29 27.3l-1.5-1.5" stroke="#F2C34B" stroke-width=".9" stroke-linecap="round"/>`)}
+});
+const BAGO=['baggolden','bagstar','bagkachi','bagbadshah','bagkaali','bagbtwo'];
+/* the usual bag for a rice, by its name; the user's own choice always wins */
+function bagFor(n){ n=String(n||'').toLowerCase(); return /star/.test(n)?'bagstar':/golden/.test(n)?'baggolden':/purani|kachi/.test(n)?'bagkachi':/malka|bad?sha/.test(n)?'bagbadshah':/kaali|kali/.test(n)?'bagkaali':/b-?2/.test(n)?'bagbtwo':''; }
+function PB(name,cls){ const k=mediaKey('p',name), p=MEDIA.p[k], a=MEDIA.av[k]; if(p) return `<div class="av bagv ${cls||''} avp"><img src="${p}" alt=""></div>`; const id=a||bagFor(name);
+  if(id&&id!=='none'&&AVA[id]) return `<div class="av bagv ${cls||''} avp">${avaSvg(id)}</div>`; const pr=D.products.find(x=>x['Product name']===name), kg=pr&&num(pr['Bag kg']); return `<div class="av bagv ${cls||''}">${kg?kg+'<small style="font-size:9px">kg</small>':ICON.box}</div>`; }
+function bagSheet(name){ AVK={kind:'p',name,k:mediaKey('p',name)}; SHEET={kind:'avatar'}; const k=AVK.k, own=MEDIA.av[k], cur=MEDIA.p[k]?'photo':own||bagFor(name)||'none'; const pr=D.products.find(x=>x['Product name']===name), kg=pr&&num(pr['Bag kg']);
+  openSheet('Bag picture',`<div class="avhero baghero">${PB(name,'big')}<div><b>${esc(name)}</b><small>${cur==='photo'?'Using your photo':cur==='none'?'Showing the bag weight':'Using the '+esc(AVA[cur].n)+' drawing'}</small></div></div>
+   <div class="avbtns"><label class="btn p">${ICON.camera||''}${MEDIA.p[k]?'Change photo':'Use a photo'}<input type="file" accept="image/*" data-pick="avatar" hidden></label>${MEDIA.p[k]?'<button class="btn s" data-act="avDelPhoto">Remove photo</button>':''}</div>
+   <div class="ioshd" style="margin-top:16px">Or pick a bag</div><div class="avgrid bagg">${BAGO.map(id=>`<button class="${cur===id?'on':''}" data-act="avPick" data-v="${id}" aria-label="${AVA[id].n}">${avaSvg(id)}<small>${AVA[id].n}</small></button>`).join('')}<button class="${cur==='none'?'on':''} avini" data-act="avPick" data-v="none"><span>${kg?kg+' kg':'—'}</span><small>No picture</small></button></div>`,
+   `<button class="btn s w" data-act="closeSheet">Done</button>`); }
+
+/* ---------- notes and draft orders (round 21): one small file in Drive, never in the sheet ---------- */
+const jpr=(s,d)=>{ try{ const v=JSON.parse(s); return v||d; }catch(e){ return d; } };
+let PAD=Object.assign({n:[],d:[]},jpr(LS.get('pad',''),{})), PADQ=jpr(LS.get('padq',''),[]), PADT=0, PADB=false, PADAT=0, PADERR=false, NTQ='', NT=null, DF=null;
+const padKeep=()=>{ LS.set('pad',JSON.stringify(PAD)); LS.set('padq',JSON.stringify(PADQ)); };
+/* the same change is made here first and on the server a moment later */
+function padApply(o){ if(o.k==='n'){ let x=PAD.n.find(y=>y.id===o.id); if(!x){ x={id:o.id,made:o.at,v:[],by:ROLEU()?'u':'a'}; PAD.n.push(x); } Object.assign(x,{t:o.t,pin:o.pin,sh:o.sh,at:o.at}); }
+  else if(o.k==='nd'){ const x=PAD.n.find(y=>y.id===o.id); if(x) x.del=o.at; } else if(o.k==='nr'){ const x=PAD.n.find(y=>y.id===o.id); if(x) delete x.del; } else if(o.k==='nx') PAD.n=PAD.n.filter(y=>y.id!==o.id);
+  else if(o.k==='d'){ const x=PAD.d.find(y=>y.id===o.id); if(x) Object.assign(x,{x:o.x,at:o.at}); else PAD.d.push({id:o.id,made:o.at,at:o.at,x:o.x,by:ROLEU()?'u':'a'}); } else if(o.k==='dd') PAD.d=PAD.d.filter(y=>y.id!==o.id); }
+function padDo(o,wait){ o.at=Date.now(); const i=PADQ.findIndex(y=>y.id===o.id&&y.k===o.k&&!y._fly); if(o.k==='n'){ const cur=PAD.n.find(y=>y.id===o.id); o.base=i>=0?PADQ[i].base:cur?cur.at:0; } if(i>=0) PADQ.splice(i,1); PADQ.push(o); padApply(o); padKeep(); clearTimeout(PADT); PADT=setTimeout(padSync,wait==null?900:wait); }
+async function padSync(force){ if(PADB||(!PADQ.length&&!force)) return; if(!PADQ.length&&Date.now()-PADAT<45000) return; PADB=true; const q=PADQ.slice(); q.forEach(o=>o._fly=1); const was=JSON.stringify(PAD);
+  try{ const r=await call('appPadSync',q.map(o=>{ const c=Object.assign({},o); delete c._fly; return c; })); PADQ=PADQ.filter(o=>!q.includes(o)); if(r&&r.n){ PAD={n:r.n,d:r.d||[]}; PADQ.forEach(padApply); } PADAT=Date.now(); PADERR=false; }
+  catch(e){ q.forEach(o=>delete o._fly); PADERR=true; }
+  PADB=false; padKeep(); if((VIEW==='notes'||VIEW==='drafts')&&!SHEET&&(was!==JSON.stringify(PAD)||PADERR)) render(true); if(PADQ.length&&!PADERR) padSync(); const st=$('#ntSt'); if(st&&NT) st.textContent=ntState(); }
+window.addEventListener('online',()=>padSync(true)); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(PADQ.length||VIEW==='notes'||VIEW==='drafts') padSync(true); } else if(PADQ.length) padSync(); });
+const padWhen=t=>{ const d=new Date(t), k=x=>x.toDateString(), n=new Date(); return k(d)===k(n)?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):Date.now()-t<6*864e5?DOWL[d.getDay()]:d.getDate()+' '+MON[d.getMonth()]+(d.getFullYear()!==n.getFullYear()?' '+d.getFullYear():''); };
+const ntTitle=t=>(String(t||'').split('\n').find(x=>x.trim())||'New note').trim().slice(0,90), ntRest=t=>{ const a=String(t||'').split('\n'), i=a.findIndex(x=>x.trim()); return a.slice(i+1).join(' ').replace(/\s+/g,' ').trim().slice(0,110); };
+const ntState=()=>PADERR?'Kept on this phone. It will save when you are back online.':PADQ.some(o=>NT&&o.id===NT.id)?'Saving…':'Saved';
+const padBar=()=>PADERR&&PADQ.length?`<div class="iosft" style="margin:0 4px 10px">${pl(PADQ.length,'change')} waiting for internet. Nothing is lost.</div>`:'';
+VIEWS.notes=()=>{ setTimeout(()=>padSync(true),0); const q=NTQ.trim().toLowerCase(); const all=PAD.n.filter(x=>!x.del), bin=PAD.n.filter(x=>x.del); const L_=all.filter(x=>!q||x.t.toLowerCase().includes(q)).sort((a,b)=>b.at-a.at);
+  const grp=[['Pinned',L_.filter(x=>x.pin)]]; const rest=L_.filter(x=>!x.pin), t0=new Date(); t0.setHours(0,0,0,0); const gs={}; rest.forEach(x=>{ const g=x.at>=+t0?'Today':x.at>=+t0-6*864e5?'Previous 7 days':new Date(x.at).toLocaleDateString('en-GB',{month:'long',year:'numeric'}); (gs[g]=gs[g]||[]).push(x); }); Object.keys(gs).forEach(g=>grp.push([g,gs[g]]));
+  const row=x=>`<div class="ntr" data-act="ntOpen" data-id="${x.id}"><b>${esc(ntTitle(x.t))}</b><small><span>${padWhen(x.at)}</span>${esc(ntRest(x.t))||'No more text'}</small>${x.sh?'<i>Shared</i>':''}</div>`;
+  return back('more','Manage')+topBar('Notes',all.length?pl(all.length,'note'):'Quick notes, saved as you type',`<button class="btn p" data-act="ntNew">${ICON.plus}<span>New</span></button>`)+padBar()+
+   (all.length>3?`<div class="search ssearch"><i class="si0">${ICON.search2}</i><input id="ntQ" placeholder="Search notes" autocomplete="off" value="${esc(NTQ)}"></div>`:'')+
+   `<div id="ntList">${grp.filter(g=>g[1].length).map(g=>`<div class="ioshd">${g[0]}</div><div class="ntl">${g[1].map(row).join('')}</div>`).join('')||`<div class="ntempty" data-act="ntNew">${ICON.note}<b>${q?'Nothing matches':'Write your first note'}</b><small>${q?'Try another word':'Prices you heard, things to ask, who to visit'}</small></div>`}</div>`+
+   (bin.length?`<div class="ntbin" data-act="ntBin">${ICON.trash||''}<span>Recently deleted</span><em>${bin.length}</em><span class="chev">›</span></div>`:''); };
+function ntOpen(id){ const x=id&&PAD.n.find(y=>y.id===id); NT=x?{id:x.id,t:x.t,pin:!!x.pin,sh:!!x.sh}:{id:rid().replace(/[^a-zA-Z0-9]/g,'').slice(0,20),t:'',pin:false,sh:ROLEU(),isNew:1}; ntDraw(); const a=$('#ntText'); if(!x&&a) a.focus({preventScroll:true}); }
+function ntDraw(){ SHEET={kind:'note'}; const x=PAD.n.find(y=>y.id===NT.id), nv=x&&(x.v||[]).length;
+  openSheet('Note',`<textarea id="ntText" class="nttx" placeholder="Start writing…">${esc(NT.t)}</textarea><div class="ntmeta"><span id="ntSt">${x?ntState():''}</span>${x?`<span>${padWhen(x.at)}</span>`:''}</div>
+   <div class="nttools"><button class="chipb ${NT.pin?'on':''}" data-act="ntPin">${NT.pin?'Pinned':'Pin'}</button>${ROLEU()?'':`<button class="chipb ${NT.sh?'on':''}" data-act="ntShare">${NT.sh?'Shared with users':'Share with users'}</button>`}${nv?`<button class="chipb" data-act="ntHist">History · ${nv}</button>`:''}<a class="chipb" id="ntWa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(NT.t)}">WhatsApp</a>${x?'<button class="chipb bad" data-act="ntDel">Delete</button>':''}</div>`,
+   `<button class="btn p w" data-act="closeSheet">Done</button>`); }
+function ntSave(wait){ if(!NT) return; if(!NT.t.trim()&&!PAD.n.some(y=>y.id===NT.id)) return; padDo({k:'n',id:NT.id,t:NT.t.slice(0,20000),pin:NT.pin?1:0,sh:NT.sh?1:0},wait); }
+document.addEventListener('input',e=>{ const t=e.target; if(t.id==='ntText'&&NT){ NT.t=t.value; ntSave(1500); const s=$('#ntSt'); if(s) s.textContent='Saving…'; const w=$('#ntWa'); if(w) w.href='https://wa.me/?text='+encodeURIComponent(NT.t); }
+  if(t.id==='ntQ'){ NTQ=t.value; const d=document.createElement('div'); d.innerHTML=VIEWS.notes(); const n=d.querySelector('#ntList'), o=$('#ntList'); if(n&&o) o.innerHTML=n.innerHTML; } });
+function ntBin(){ SHEET={kind:'info'}; const b=PAD.n.filter(x=>x.del).sort((a,c)=>c.del-a.del); openSheet('Recently deleted',b.length?`<div class="hint" style="margin-top:0">Notes stay here for 30 days, then go for good.</div><div class="ntl">${b.map(x=>`<div class="ntr bin"><b>${esc(ntTitle(x.t))}</b><small><span>deleted ${padWhen(x.del)}</span></small><div class="ntrb"><button class="chipb" data-act="ntBack" data-id="${x.id}">Put back</button><button class="chipb bad" data-act="ntGone" data-id="${x.id}">Delete for good</button></div></div>`).join('')}</div>`:'<div class="empty">Nothing here.</div>',`<button class="btn s w" data-act="closeSheet">Done</button>`); }
+/* ----- draft orders ----- */
+const dfT=x=>{ const g=x.lines.reduce((a,l)=>a+num(l.bags)*num(l.rate),0), c=x.lines.reduce((a,l)=>a+num(l.bags)*num(l.cost),0), b=x.lines.reduce((a,l)=>a+num(l.bags),0), miss=x.lines.some(l=>l.product&&num(l.bags)&&!num(l.cost)); const p=g-c-num(x.disc)-num(x.del); return {g,c,b,p,inv:g-num(x.disc),pc:g?Math.round(p/g*1000)/10:0,miss}; };
+VIEWS.drafts=()=>{ setTimeout(()=>padSync(true),0); const all=PAD.d.slice().sort((a,b)=>b.at-a.at), open=all.filter(d=>!d.x.done), done=all.filter(d=>d.x.done); const pf=can('profit');
+  const card=d=>{ const t=dfT(d.x); return `<div class="dfc ${d.x.done?'dn':''}" data-act="dfOpen" data-id="${d.id}"><div class="dfh"><b>${esc(d.x.client||'No name yet')}</b><small>${padWhen(d.at)}</small></div><div class="dfl">${d.x.lines.filter(l=>l.product).map(l=>`<span>${num(l.bags)||'–'} × ${esc(pShort(l.product))}</span>`).join('')||'<span>No rice yet</span>'}</div>
+    <div class="dff"><span class="mono">${rs(t.inv)}</span>${d.x.done?`<em class="chip c-ok">Became #${esc(oNum(d.x.done))}</em>`:pf&&t.g&&!t.miss?`<em class="dfp ${t.p<0?'neg':''}">${rs(t.p)} · ${t.pc}%</em>`:pf&&t.miss?'<em class="muted">Add the cost to see profit</em>':''}</div></div>`; };
+  return back('more','Manage')+topBar('Draft orders',open.length?pl(open.length,'draft'):'Check a price and profit before it is an order',`<button class="btn p" data-act="dfNew">${ICON.plus}<span>New</span></button>`)+padBar()+
+   (open.length?`<div class="dfg">${open.map(card).join('')}</div>`:`<div class="ntempty" data-act="dfNew">${ICON.draft}<b>Price up an order</b><small>Nothing here touches your sheet until you turn it into an order</small></div>`)+(done.length?`<div class="ioshd">Became orders</div><div class="dfg">${done.map(card).join('')}</div>`:''); };
+const dfLine=()=>({product:'',bags:'',rate:'',cost:''});
+function dfOpen(id,pre){ const d=id&&PAD.d.find(y=>y.id===id); DF=d?{id,x:JSON.parse(JSON.stringify(d.x))}:{id:rid().replace(/[^a-zA-Z0-9]/g,'').slice(0,20),x:Object.assign({client:'',lines:[dfLine()],disc:'',del:'',note:''},pre||{})}; dfDraw(); if(pre) dfSave(); }
+function dfFill(l){ const p=D.products.find(x=>x['Product name']===l.product)||{}, lp=DF.x.client&&clientBy(DF.x.client)?lastPrice(DF.x.client,l.product):null, lc=lastCost(l.product); l.rate=lp?lp.rate:rangeLow(p['Sell range'])||''; l.cost=lc?lc.cost:rangeLow(p['Cost range'])||''; }
+function dfDraw(){ SHEET={kind:'dform'}; const x=DF.x, pf=can('profit'), ps=D.products.filter(p=>p['Product name']&&String(p['Active']).toLowerCase()!=='no').map(p=>p['Product name']);
+  openSheet('Draft order',`<div class="ofc dfo">${fld('Shop or person',`<input class="in" data-df="client" list="dfcl" autocomplete="off" placeholder="A client, or anyone new" value="${esc(x.client)}">`)}<datalist id="dfcl">${D.clients.map(c=>`<option value="${esc(c['Shop name'])}">`).join('')}</datalist>
+   ${x.lines.map((l,i)=>{ const p=D.products.find(y=>y['Product name']===l.product)||{}; return `<div class="line">${x.lines.length>1?`<button class="x" data-act="dfDel" data-i="${i}" aria-label="Remove">×</button>`:''}<div class="dfpr">${l.product?PB(l.product):`<div class="av bagv">${ICON.box}</div>`}${fld('Rice',`<select class="in" data-dl="product" data-i="${i}">${opt(ps,l.product,'Choose rice')}</select>`)}</div>
+    <div class="${pf?'four':'two'}">${fld('Bags',`<input class="in" data-dl="bags" data-i="${i}" type="number" inputmode="numeric" value="${esc(l.bags)}">`)}${pf?fld('Cost',`<input class="in" data-dl="cost" data-i="${i}" type="number" inputmode="numeric" value="${esc(l.cost)}">`):''}${fld('Sell',`<input class="in" data-dl="rate" data-i="${i}" type="number" inputmode="numeric" value="${esc(l.rate)}">`)}${pf?fld('Profit %',`<input class="in" data-dl="pc" data-i="${i}" type="number" inputmode="decimal" step="0.1" value="${dfPc(l)}">`):''}</div>
+    <div class="hint" data-dh="${i}">${dfHint(l,p)}</div></div>`; }).join('')}
+   <button class="btn s w" data-act="dfAdd" style="margin-bottom:14px">${ICON.plus} Add rice</button>
+   <div class="two">${fld('Discount',`<input class="in" data-df="disc" type="number" inputmode="numeric" placeholder="0" value="${esc(x.disc)}">`)}${fld('Delivery you pay',`<input class="in" data-df="del" type="number" inputmode="numeric" placeholder="0" value="${esc(x.del)}">`)}</div>
+   ${fld('Note',`<input class="in" data-df="note" value="${esc(x.note)}" placeholder="Optional">`)}
+   <div class="nttools"><a class="chipb" id="dfWa" target="_blank" rel="noopener" href="#">${ICON.wa} Send as a quote</a>${PAD.d.some(d=>d.id===DF.id)?'<button class="chipb bad" data-act="dfKill">Delete draft</button>':''}</div></div>`,
+   `<div class="ftot sumc" id="dfTot"></div><div class="fbt"><button class="btn s" data-act="closeSheet">Done</button><button class="btn p w" data-act="dfOrder" ${x.done?'disabled':''}>${x.done?'Already an order':'Make it an order'}</button></div>`); dfCalc(); }
+const dfPc=l=>num(l.rate)&&num(l.cost)?Math.round((num(l.rate)-num(l.cost))/num(l.rate)*1000)/10:'';
+function dfHint(l,p){ if(!l.product) return ''; const a=[]; const lp=clientBy(DF.x.client)?lastPrice(DF.x.client,l.product):null; if(lp) a.push('Last sold to them at '+rs(lp.rate)); if(p['Sell range']) a.push('Usual sell '+esc(p['Sell range'])); if(can('profit')&&num(l.rate)&&num(l.cost)) a.push(rs(num(l.rate)-num(l.cost))+' a bag'); return a.join(' · '); }
+function dfCalc(){ const t=dfT(DF.x), el=$('#dfTot'); if(!el) return; el.innerHTML=`<div class="l">Total to the client</div><div class="v mono">${rs(t.inv)}</div><div class="s">${pl(t.b,'bag')}${can('profit')&&t.c?' · costs you '+rsk(t.c+num(DF.x.del)):''}</div>${can('profit')?`<div class="pp"><span>Profit</span><b class="mono" style="color:${t.p<0?'#FFC4B8':'inherit'}">${t.miss?'Add the cost':rs(t.p)+(t.g?' · '+t.pc+'%':'')}</b></div>`:''}`;
+  const w=$('#dfWa'), x=DF.x; if(w) w.href='https://wa.me/?text='+encodeURIComponent(`*${S('Business name')||'Aabroo Rice Traders'}*\n${x.client?'For '+x.client+'\n':''}\n${x.lines.filter(l=>l.product&&num(l.bags)).map(l=>`${num(l.bags)} × ${l.product} @ ${rs(l.rate)} = ${rs(num(l.bags)*num(l.rate))}`).join('\n')}${num(x.disc)?'\nDiscount: '+rs(x.disc):''}\n\n*Total: ${rs(t.inv)}*`);
+  x.lines.forEach((l,i)=>{ const h=$(`[data-dh="${i}"]`); if(h) h.innerHTML=dfHint(l,D.products.find(y=>y['Product name']===l.product)||{}); }); }
+function dfSave(wait){ if(DF&&(DF.x.client||DF.x.lines.some(l=>l.product||num(l.bags)))) padDo({k:'d',id:DF.id,x:JSON.parse(JSON.stringify(DF.x))},wait==null?1500:wait); }
+document.addEventListener('input',e=>{ const t=e.target, d=t.dataset; if(!DF||!d||(!d.df&&!d.dl)) return; if(d.df) DF.x[d.df]=t.value; else { const l=DF.x.lines[+d.i]; if(d.dl==='product') return; if(d.dl==='pc'){ const m=num(t.value); if(num(l.cost)&&m<95&&t.value!==''){ l.rate=Math.round(num(l.cost)/(1-m/100)/5)*5; const r=$(`[data-dl=rate][data-i="${d.i}"]`); if(r) r.value=l.rate; } } else { l[d.dl]=t.value; const p=$(`[data-dl=pc][data-i="${d.i}"]`); if(p) p.value=dfPc(l); } } dfCalc(); dfSave(); });
+document.addEventListener('change',e=>{ const t=e.target, d=t.dataset; if(DF&&d&&d.dl==='product'){ const l=DF.x.lines[+d.i]; l.product=t.value; if(l.product) dfFill(l); dfDraw(); dfSave(); const n=!num(l.bags)&&$(`[data-dl=bags][data-i="${d.i}"]`); if(n) n.focus({preventScroll:innerWidth>=900}); } });
+/* a draft fills the normal order form; the draft is only ticked off once that order is saved */
+function dfToOrder(x,id){ const c=clientBy(x.client)||D.clients.find(y=>String(y['Shop name']).toLowerCase()===String(x.client||'').trim().toLowerCase()); if(SHEET) SHEET=null; startOrder('',c?c['Shop name']:''); DRAFT_OFFER=null; const ls=x.lines.filter(l=>l.product);
+  if(ls.length) OF.lines=ls.map(l=>Object.assign(newLine(),{product:l.product})); ls.forEach((l,i)=>{ fillLineDefaults(i); const o=OF.lines[i]; ['bags','rate','cost'].forEach(k=>{ if(num(l[k])){ o[k]=num(l[k]); if(k!=='bags') delete (o._auto||{})[k]; } }); });
+  if(num(x.disc)) OF.discount=num(x.disc); if(num(x.del)&&!num(OF.deliveryCharge)){ OF.deliveryCharge=num(x.del); } if(x.note) OF.notes=x.note; if(id) OF._draft=id; drawOrderForm(); if(x.client&&!c) toast(`${x.client} is not a client yet. Add them with + first, or choose a client.`); }
+function dfDone(id,oid){ const d=PAD.d.find(y=>y.id===id); if(d) padDo({k:'d',id,x:Object.assign({},d.x,{done:oid})},0); }
+Object.assign(ACT,{ ntNew:()=>ntOpen(''), ntOpen:e=>ntOpen(e.dataset.id), ntPin:()=>{ NT.pin=!NT.pin; ntSave(0); ntDraw(); }, ntShare:()=>{ NT.sh=!NT.sh; ntSave(0); ntDraw(); }, ntBin:()=>ntBin(),
+  ntDel:()=>{ const id=NT.id; padDo({k:'nd',id},0); NT=null; closeSheet(); render(true); toast('Moved to Recently deleted'); }, ntBack:e=>{ padDo({k:'nr',id:e.dataset.id},0); ntBin(); render(true); }, ntGone:e=>{ padDo({k:'nx',id:e.dataset.id},0); ntBin(); render(true); },
+  ntHist:()=>{ const x=PAD.n.find(y=>y.id===NT.id); if(!x) return; SHEET={kind:'info'}; openSheet('Earlier versions',`<div class="ntl">${(x.v||[]).map((v,i)=>({v,i})).reverse().map(({v,i})=>`<div class="ntr bin"><small><span>${padWhen(v.at)}, ${new Date(v.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span></small><p>${esc(v.t.slice(0,600))}</p><div class="ntrb"><button class="chipb" data-act="ntUse" data-i="${i}">Go back to this</button></div></div>`).join('')}</div>`,`<button class="btn s w" data-act="ntOpen" data-id="${x.id}">Back to the note</button>`); },
+  ntUse:e=>{ const x=PAD.n.find(y=>y.id===NT.id); NT.t=x.v[+e.dataset.i].t; ntSave(0); ntDraw(); toast('Earlier version is back'); },
+  dfNew:()=>dfOpen(''), dfOpen:e=>dfOpen(e.dataset.id), dfAdd:()=>{ DF.x.lines.push(dfLine()); dfDraw(); }, dfDel:e=>{ DF.x.lines.splice(+e.dataset.i,1); dfDraw(); dfSave(); }, dfKill:()=>{ const id=DF.id, d=PAD.d.find(y=>y.id===id); padDo({k:'dd',id},0); DF=null; closeSheet(); render(true); if(d) hPush({label:'Deleted draft order',undo:()=>{ padDo({k:'d',id,x:d.x},0); render(true); },redo:()=>{ padDo({k:'dd',id},0); render(true); }}); toast('Draft deleted'); },
+  dfOrder:()=>{ const x=DF.x, id=DF.id; if(!x.lines.some(l=>l.product)) return toast('Choose the rice first'); dfSave(0); DF=null; dfToOrder(x,id); } });
+
+/* ---------- assistant (round 21): understands plain English and roman Urdu on the phone itself, fills the form, never saves by itself ---------- */
+const NW={zero:0,one:1,ek:1,aik:1,two:2,do:2,three:3,teen:3,four:4,char:4,chaar:4,five:5,paanch:5,panch:5,six:6,chay:6,seven:7,saat:7,eight:8,aath:8,nine:9,nau:9,ten:10,das:10,eleven:11,twelve:12,barah:12,fifteen:15,pandrah:15,twenty:20,bees:20,pachees:25,thirty:30,tees:30,forty:40,chalees:40,fifty:50,pachas:50,sixty:60,saath:60,seventy:70,eighty:80,ninety:90};
+const NM={hundred:100,sau:100,so:100,thousand:1000,hazar:1000,hazaar:1000,k:1000,lakh:1e5,lac:1e5,lakhs:1e5,crore:1e7,million:1e6,m:1e6};
+function asNums(t){ const w=t.split(/\s+/); const out=[]; let cur=null, acc=0;
+  const flush=()=>{ if(cur!=null||acc){ out.push('#'+Math.round(((cur||0)+acc)*100)/100); cur=null; acc=0; } };
+  w.forEach((x,i)=>{ let m=x.match(/^(?:rs\.?)?(\d[\d,]*(?:\.\d+)?)(k|m|lakh|lac|hazar|crore)?$/); if(m){ if(cur!=null||acc&&!(num(m[1])<1000)) flush(); cur=num(m[1].replace(/,/g,'')); if(m[2]){ acc+=cur*NM[m[2]]; cur=null; } return; }
+    /* "do", "so", "char" are ordinary words too, so number words count only beside another number word or a bag word */
+    if(NM[x]&&(cur!=null)){ acc+=cur*NM[x]; cur=null; return; } const nx=w[i+1]||'', near=NM[nx]||/^(bags?|bori\w*|theli\w*)$/.test(nx)||NW[nx]!=null; if(NW[x]!=null&&(near||(cur!=null&&cur>=20&&cur%10===0&&NW[x]<10))){ if(cur!=null&&cur>=20&&NW[x]<10) cur+=NW[x]; else { if(cur!=null) flush(); cur=NW[x]; } return; }
+    flush(); out.push(x); }); flush(); return out.join(' '); }
+function lev(a,b){ if(a===b) return 0; if(Math.abs(a.length-b.length)>2) return 9; let p=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ const c=[i]; for(let j=1;j<=b.length;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[b.length]; }
+const asNorm=s=>String(s||'').toLowerCase().replace(/b[\s-]?2\b/g,'btwo').replace(/[’']s\b/g,'').replace(/[^a-z0-9#.,\s]/g,' ').replace(/[.,](?=\s|$)/g,' , ').replace(/\s+/g,' ').trim();
+const ASTOP=new Set('store stores shop shops rice traders trader general and sons brothers bags bag the al mart karyana kiryana mr new for from of in to paid pay steam theli mill mills supplier order kg'.split(' '));
+const asHit=(a,b)=>a===b?1:a.length>=4&&b.length>=4&&(lev(a,b)<=(Math.min(a.length,b.length)>=7?2:1))?.8:a.length>=5&&b.startsWith(a)?.7:0;
+/* best name in the words; weak, shared words only break ties */
+function asFind(words,list,nameOf){ const sc=list.map(x=>{ let s=0, used=[]; asNorm(nameOf(x)).split(' ').filter(t=>t.length>1).forEach(t=>{ let best=0, bi=-1; words.forEach((w,i)=>{ if(w[0]==='#') return; const h=asHit(w,t); if(h>best){ best=h; bi=i; } }); if(best){ s+=best*(ASTOP.has(t)?.25:1); used.push(bi); } }); return {x,s,used}; }).filter(r=>r.s>=.65).sort((a,b)=>b.s-a.s); if(!sc.length) return null; const top=sc.filter(r=>r.s>=sc[0].s-.05); return {x:sc[0].x,used:sc[0].used,many:top.length>1?top.map(r=>r.x):null,s:sc[0].s}; }
+const asDate=t=>/\b(day before yesterday|parson|parso)\b/.test(t)?addDays(D.today,-2):/\b(yesterday|kal)\b/.test(t)?addDays(D.today,-1):'';
+const asMeth=t=>/\b(cheque|check|chq)\b/.test(t)?'Cheque':/\b(bank|online|transfer|transferred|jazzcash|easypaisa|meezan)\b/.test(t)?'Bank':/\b(cash|naqad|nakad)\b/.test(t)?'Cash':'';
+function asParse(raw){ const t0=String(raw||'').trim(), n=asNorm(t0); if(!n) return null; const nm=n.match(/^(note|notes|remember|yaad rakhna|likho|likh lo|write down|add a note|make a note|new note|quick note)\b[\s,:]*(that )?/);
+  if(nm){ const b=t0.replace(/^\s*(add a note|make a note|new note|quick note|write down|yaad rakhna|likh lo|likho|remember|notes?)\b[\s,:]*(that )?/i,''); return {do:'note',text:b.charAt(0).toUpperCase()+b.slice(1)}; }
+  const t=asNums(n), W=t.split(' '), nums=W.filter(w=>w[0]==='#').map(w=>+w.slice(1)); const has_=r=>r.test(t);
+  const cl=asFind(W,D.clients,c=>c['Shop name']), ow=asFind(W,D.clients.filter(c=>c['Owner']),c=>c['Owner']); const C=cl&&(!ow||cl.s>=ow.s)?cl:ow;
+  const sp=asFind(W,D.suppliers,s=>s['Supplier name']), st=asFind(W,activeStaff(),s=>s.name);
+  const date=asDate(t), meth=asMeth(t);
+  const nav=t.match(/^(open|show|go to|show me|kholo|dikhao)\b(.*)/); const VN={...VLABEL,payments:'collections payments',more:'manage overview',cash:'cash bank',products:'products stock',returns:'returns buybacks',drafts:'draft drafts',week:'this week summary'};
+  const isQ=has_(/\b(how much|how many|what|whats|kitna|kitne|kitni|balance|owe|owes|baqi|baki|who|kis|kon|kaun|profit|sales|stock|total|overdue)\b/)&&!nums.length;
+  if(nav&&!nums.length){ if(C&&C.s>=.7){ return C.many?{do:'pick',list:C.many,then:'openClient',q:'Which client?'}:{do:'client',c:C.x}; } let bv='',bs=0; Object.keys(VN).forEach(v=>{ let s=0; VN[v].toLowerCase().split(/\W+/).forEach(x=>{ if(x.length>2&&W.some(w=>w===x||w===x.replace(/s$/,'')||w+'s'===x)) s++; }); if(s>bs){ bs=s; bv=v; } }); if(bv&&canView(bv)) return {do:'go',v:bv}; }
+  if(has_(/\b(call|phone|ring)\b/)&&C) return {do:'contact',c:C.x,how:'call'}; if(has_(/\b(remind|reminder|yaad dila\w*|message|whatsapp)\b/)&&C) return {do:'contact',c:C.x,how:'wa'};
+  /* rice lines: small numbers are bags, big ones are the price per bag */
+  const seg=t.split(/\s(?:,|and|aur|plus)\s/), lines=[]; seg.forEach(s=>{ const w=s.split(' ').filter(x=>!(C&&C.used&&C.used.some(i=>W[i]===x&&!/^(golden|star|steam|purani|kachi|sella|tota)$/.test(x)))); const p=asFind(w,D.products.filter(x=>x['Product name']&&String(x['Active']).toLowerCase()!=='no'),x=>x['Product name']); const ns=w.filter(x=>x[0]==='#').map(x=>+x.slice(1)); const bags=ns.find(x=>x>0&&x<1000), rate=ns.find(x=>x>=1000);
+    if(p) lines.push({product:p.x['Product name'],bags:bags||'',rate:rate||'',many:p.many&&p.many.map(x=>x['Product name'])}); else if(lines.length){ const l=lines[lines.length-1]; if(!l.bags&&bags) l.bags=bags; if(!l.rate&&rate) l.rate=rate; } });
+  if(isQ) return {do:'ask',t,c:C&&C.s>=.65?C.x:null,s:sp&&!C?sp.x:null,p:lines[0]&&lines[0].product};
+  const isDraft=has_(/\b(draft|quote|quotation|estimate|price check)\b/)||has_(/\bcheck\b.*\b(price|profit)\b/);
+  if(isDraft||(lines.length&&(lines.some(l=>l.bags)||has_(/\border\b/))&&!has_(/\b(received|collected|bought|buy)\b/))) return {do:isDraft?'draft':'order',c:C&&!C.many?C.x:null,list:C&&C.many,lines,date};
+  if(has_(/\b(new )?order\b/)) return {do:'order',c:C&&!C.many?C.x:null,list:C&&C.many,lines,date};
+  const amt=nums.filter(x=>x>0).sort((a,b)=>b-a)[0]||'';
+  if(st&&has_(/\b(paid|pay|salary|commission|tankhwa|give|gave)\b/)&&!(C&&C.s>st.s)) return {do:'staff',who:st.x.name,amt};
+  if(sp&&has_(/\b(paid|pay|sent|send|transfer\w*|bheja|bheje)\b/)&&(!C||sp.s>=C.s||has_(/\b(mill|supplier)\b/))) return {do:'sup',who:sp.x['Supplier name'],amt,meth,date};
+  const cats=L('Expense category').filter(c=>!/^(Commission|Salary)$/.test(c)); const ALT=[[/petrol|fuel|diesel/,/fuel|petrol|transport|travel/i],[/rickshaw|loader|delivery|cargo|freight|kiraya/,/deliver|transport|freight|rent/i],[/chai|tea|lunch|food|khana/,/food|tea|refresh|meal|misc|other/i],[/phone|mobile|load/,/phone|mobile|util|misc|other/i]];
+  const ec=cats.find(c=>asNorm(c).split(' ').some(x=>x.length>3&&W.some(w=>asHit(w,x)>=.8)))||(ALT.map(a=>a[0].test(t)&&cats.find(c=>a[1].test(c))).find(Boolean)||'');
+  if(has_(/\b(expense|spent|kharch\w*|kharcha)\b/)||(ec&&!C&&amt)) return {do:'exp',cat:ec,amt,date,text:t0};
+  if(has_(/\b(received|receive|collect\w*|collection|got|payment|paid|gave|wasool\w*|diye|diya|mila|mile|jama|recovery)\b/)||(C&&amt)) return {do:'coll',c:C&&!C.many?C.x:null,list:C&&C.many,amt,meth,date};
+  if(C) return C.many?{do:'pick',list:C.many,then:'openClient',q:'Which client?'}:{do:'client',c:C.x};
+  return {do:'none'}; }
+let AS={log:[],voice:false,rec:null};
+const ASEX=['Received 50k from Al Makkah in cash','20 golden for Tanzila at 7200','How much does Al Makkah owe?','Paid AM Rice Mills 2 lakh by bank','Petrol 1500','Note: ask about new rates'];
+const asEx=()=>{ const c=(D.clients[0]||{})['Shop name']||'the shop', c2=(D.clients[1]||D.clients[0]||{})['Shop name']||c, s=(D.suppliers[0]||{})['Supplier name']||'the mill'; return [`Received 50k from ${c} in cash`,`20 golden for ${c2} at 7200`,`How much does ${c} owe?`,can('money')?`Paid ${s} 2 lakh by bank`:'Who is overdue?','Note: ask about new rates']; };
+function asOpen(){ if(PK) pickClose(); SHEET={kind:'assist'}; AS.log=AS.log.slice(-6); asDraw(); }
+function asDraw(){ const mic=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  openSheet('Assistant',`<div class="aslog" id="asLog">${AS.log.length?AS.log.map(m=>`<div class="asm ${m.me?'me':''}">${m.me?esc(m.t):m.h}</div>`).join(''):`<div class="asint"><b>What should I do?</b><small>Say it or type it, in English or roman Urdu. I fill in the form and you press Save.</small></div>`}</div>
+   <div class="asex">${asEx().map(x=>`<button class="chipb" data-act="asEx">${esc(x)}</button>`).join('')}</div>`,
+   `<form class="asbar" id="asForm"><input id="asIn" class="in" autocomplete="off" enterkeyhint="go" placeholder="Type, or tap the microphone">${mic?`<button type="button" class="asmic" data-act="asMic" aria-label="Speak">${ICON.mic}</button>`:''}<button type="submit" class="asgo" aria-label="Do it">${ICON.up}</button></form>`);
+  const l=$('#shBody'); if(l) l.scrollTop=l.scrollHeight; }
+const asSay=(h,plain)=>{ AS.log.push({h}); asDraw(); if(AS.voice&&plain&&window.speechSynthesis){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(plain); u.lang='en-GB'; speechSynthesis.speak(u); }catch(e){} } };
+const asBtn=(l,act,d)=>`<button class="chipb" data-act="${act}" ${Object.entries(d||{}).map(([k,v])=>`data-${k}="${esc(v)}"`).join(' ')}>${esc(l)}</button>`;
+function asAnswer(r){ const mk=D.today.slice(0,7); const T=(h,p)=>asSay(h,p||h.replace(/<[^>]+>/g,''));
+  if(r.c){ const c=r.c; return T(`<b>${esc(c['Shop name'])}</b> owes <b>${rs(c['Balance'])}</b>${num(c['Overdue'])>0?`, and ${rs(c['Overdue'])} of it is overdue`:', none of it overdue'}.${c['Last payment']?' Last collection '+fd(c['Last payment'])+'.':''}<div class="asb">${asBtn('Open','openClient',{id:c['Client ID']})}${asBtn('Record collection','asColl',{n:c['Shop name']})}</div>`,`${c['Shop name']} owes ${num(c['Balance'])} rupees${num(c['Overdue'])>0?', '+num(c['Overdue'])+' overdue':''}`); }
+  if(r.s&&can('money')) return T(`You owe <b>${esc(r.s['Supplier name'])}</b> <b>${rs(r.s['Payable'])}</b>.`);
+  if(r.p){ const p=D.products.find(x=>x['Product name']===r.p); if(/profit/.test(r.t)&&!can('profit')) return T('Profit is only shown to the admin.'); return T(`<b>${esc(r.p)}</b>: ${pl(num(p['In stock']),'bag')} in stock${p['Sell range']?', usual sell price '+esc(p['Sell range']):''}.`); }
+  if(/profit|sales|sold|sell/.test(r.t)){ const td=/\b(today|aaj)\b/.test(r.t), wk=/\bweek\b/.test(r.t), a=td?D.today:wk?addDays(D.today,-6):mk+'-01', w=weekStats(a,D.today), l=td?'Today':wk?'In the last 7 days':'This month'; return T(`${l} you sold <b>${rs(w.sales)}</b> (${pl(w.bags,'bag')})${can('profit')?`, with <b>${rs(w.profit)}</b> profit`:''}. Collected ${rs(w.got)}.`); }
+  if(/cash|bank/.test(r.t)&&can('money')) return T(D.accounts.map(a=>`${esc(a['Account name'])}: <b>${rs(a['Balance'])}</b>`).join('<br>'));
+  const od=D.clients.filter(c=>num(c['Overdue'])>0).sort((a,b)=>num(b['Overdue'])-num(a['Overdue'])), all=D.clients.filter(c=>num(c['Balance'])>0).sort((a,b)=>num(b['Balance'])-num(a['Balance'])); const ov=/overdue|late/.test(r.t), ls=(ov?od:all).slice(0,5);
+  if(/who|owe|baqi|baki|overdue|balance|total|kis|kaun|kon/.test(r.t)) return ls.length?T(`${ov?'Overdue':'Clients owe you'} <b>${rs((ov?od:all).reduce((a,c)=>a+num(c[ov?'Overdue':'Balance']),0))}</b>${ls.length>1?' in all. Most of it:':'.'}<div class="asl">${ls.map(c=>`<div data-act="openClient" data-id="${esc(c['Client ID'])}"><span>${esc(c['Shop name'])}</span><b class="mono">${rs(c[ov?'Overdue':'Balance'])}</b></div>`).join('')}</div>`,`${ls[0]['Shop name']} has the most, ${num(ls[0][ov?'Overdue':'Balance'])} rupees`):T(ov?'Nobody is overdue.':'Nobody owes you anything.');
+  return T('I can answer questions about balances, overdue, sales, stock and cash. Try one of the examples below.'); }
+function asRun(r,raw){ const need=(k,f)=>can(k)?f():asSay('That part is only for the admin.'); const gf=o=>{ Object.keys(o).forEach(k=>{ if(o[k]!==''&&o[k]!=null) GF.rec[k]=o[k]; }); drawGF(); };
+  if(!r||r.do==='none') return asSay(`I didn’t catch what to do with that.<div class="asb">${asBtn('Save it as a note','asNote',{t:raw})}</div>`);
+  if(r.do==='note') return r.text?(ntOpen(''),NT.t=r.text,ntSave(0),ntDraw(),toast('Note saved')):ntOpen('');
+  if(r.do==='ask') return asAnswer(r); if(r.do==='go'){ closeSheet(); return go(r.v); } if(r.do==='client'){ closeSheet(); return openClient(r.c['Client ID']); }
+  if(r.do==='contact'){ const c=r.c, ph=c['Phone']; if(!ph) return asSay(`${esc(c['Shop name'])} has no phone number saved.`); return asSay(r.how==='call'?`<a class="btn p w" href="tel:${esc(telNum(ph))}">Call ${esc(c['Shop name'])}</a>`:`<a class="btn p w" target="_blank" rel="noopener" href="${esc(waLink(ph,reminderText(c)))}">Open the reminder for ${esc(c['Shop name'])}</a>`); }
+  if(r.list){ AS.pend={r,raw}; return asSay(`Which one do you mean?<div class="asb">${r.list.slice(0,6).map(c=>asBtn(c['Shop name'],'asPick',{n:c['Shop name']})).join('')}</div>`,'Which one do you mean?'); }
+  if(r.do==='coll'){ SHEET=null; startColl(r.c?r.c['Shop name']:''); DRAFT_OFFER=null; if(r.amt) CF.amount=r.amt; if(r.meth&&L('Payment method').some(m=>m===r.meth)){ CF.method=r.meth; if(r.meth==='Cheque') CF.status=pendSt(); } if(r.date) CF.date=r.date; drawCollForm(); return toast('Check it, then press Save'); }
+  if(r.do==='order'||r.do==='draft'){ const x={client:r.c?r.c['Shop name']:'',lines:r.lines.map(l=>({product:l.product,bags:l.bags,rate:l.rate,cost:''}))}; const mm=r.lines.find(l=>l.many); if(r.do==='draft'){ SHEET=null; dfOpen('',{client:x.client,lines:x.lines.length?x.lines:[dfLine()]}); DF.x.lines.forEach((l,i)=>{ if(l.product){ const k=l.rate; dfFill(l); if(k) l.rate=k; } }); dfDraw(); dfSave(); } else { dfToOrder(x,''); if(r.date){ OF.date=r.date; OF.delivered=r.date; drawOrderForm(); } } return toast(mm?`Check the rice: I picked ${mm.product}`:'Check it, then press Save'); }
+  if(r.do==='sup') return need('money',()=>{ SHEET=null; startSupPay('',r.who); gf({'Amount':r.amt,'Date':r.date}); if(r.meth&&r.meth!=='Bank'){ GF.rec['Method']=r.meth; GF.change&&GF.change('Method'); } toast('Check it, then press Save'); });
+  if(r.do==='staff') return need('money',()=>{ SHEET=null; startExpense('',{staff:r.who}); gf({'Amount':r.amt}); toast('Check it, then press Save'); });
+  if(r.do==='exp') return need('expenses',()=>{ SHEET=null; startExpense(''); gf({'Amount':r.amt,'Category':r.cat,'Date':r.date,'Notes':r.cat?'':r.text}); toast('Check it, then press Save'); }); }
+function asSend(t){ t=String(t||'').trim(); if(!t) return; AS.log.push({me:1,t}); let r=null; try{ r=asParse(t); }catch(e){ console.error(e); } asRun(r,t); }
+document.addEventListener('submit',e=>{ if(e.target.id!=='asForm') return; e.preventDefault(); const i=$('#asIn'), t=i.value; i.value=''; AS.voice=false; i.blur(); asSend(t); });
+Object.assign(ACT,{ assist:()=>asOpen(), asEx:e=>{ AS.voice=false; asSend(e.textContent); }, asNote:e=>{ ntOpen(''); NT.t=e.dataset.t; ntSave(0); ntDraw(); }, asColl:e=>{ SHEET=null; startColl(e.dataset.n); }, asPick:e=>{ const p=AS.pend; if(!p) return; AS.pend=null; const c=clientBy(e.dataset.n); if(p.r.do==='pick'){ closeSheet(); return openClient(c['Client ID']); } asRun(Object.assign({},p.r,{c,list:null}),p.raw); },
+  asMic:e=>{ const R=window.SpeechRecognition||window.webkitSpeechRecognition; if(!R) return; if(AS.rec){ try{ AS.rec.stop(); }catch(x){} return; } const r=AS.rec=new R(); r.lang='en-IN'; r.interimResults=true; r.maxAlternatives=1; let last='', done=false; e.classList.add('on'); const i=$('#asIn'); if(i) i.placeholder='Listening…';
+    const no=()=>{ const j=$('#asIn'); if(j){ j.placeholder='Tap here, then use the microphone on your keyboard'; j.focus(); } toast('Speaking straight to the app is not available here. Use the microphone on your keyboard.'); };
+    r.onresult=v=>{ last=[...v.results].map(x=>x[0].transcript).join(' '); const j=$('#asIn'); if(j) j.value=last; }; r.onerror=v=>{ done=true; if(v.error!=='aborted'&&v.error!=='no-speech') no(); };
+    r.onend=()=>{ AS.rec=null; const b=$('.asmic'); if(b) b.classList.remove('on'); const j=$('#asIn'); if(j){ j.placeholder='Type, or tap the microphone'; } if(!done&&last.trim()&&SHEET&&SHEET.kind==='assist'){ if(j) j.value=''; AS.voice=true; asSend(last); } }; try{ r.start(); }catch(x){ AS.rec=null; e.classList.remove('on'); no(); } } });
+
+/* ---------- users see less (round 21): the server refuses the same things, this only tidies the screen ---------- */
+const HIDEBY={edit:['editOrder','delOrder','editColl','delColl','gDelete','arrange','markDelivered','ledger'],money:['newSupPay','newStaffPay','newTransfer','newPurchase','newAdj','newProduct','newSupplier','editSupplier','editProduct','editPurchase','editSupPay','editTransfer','editAdj','openSupplier'],clients:['newClient','editClient','avatar','coverMenu','mapPlace','mapList','mapPlaceSave'],expenses:['newExpense','editExpense']};
+function roleCss(){ document.documentElement.dataset.role=ROLEU()?'u':'a'; let s=document.getElementById('roleCss'); if(!ROLEU()){ if(s) s.remove(); return; } if(!s){ s=document.createElement('style'); s.id='roleCss'; document.head.appendChild(s); } const a=[];
+  Object.keys(HIDEBY).forEach(k=>{ if(!can(k)) HIDEBY[k].forEach(x=>{ if(k==='clients'&&x==='avatar') a.push('.avbtn i'); else a.push(`[data-act=${x}]`); }); a.push(...(can(k)?[]:[`[data-need=${k}]`])); }); Object.keys(VNEED).forEach(v=>{ if(!canView(v)) a.push(`[data-act=go][data-v=${v}]`); });
+  if(!can('profit')) a.push('[data-need=profit]','.sumc .pp','.ofc label.f:has([data-lf=cost])'); if(!can('profit')||!can('money')) a.push('.hs3','.hdots'); if(!can('profit')) a.push('.hs2'); a.push('[data-need=admin]'); s.textContent=a.join(',')+'{display:none!important}'; }
+/* Settings › Home-screen app: a second PIN for users, and what they may do */
+const PERMS=[['edit','Change and delete','Edit, delete, rearrange, or mark orders delivered'],['profit','See cost and profit','Cost per bag, profit and margins'],['money','Suppliers and money','Mill purchases and payments, cash & bank, staff pay, products, returns'],['clients','Add and edit clients','Also their pictures and map pins'],['expenses','Add expenses','They can record what they spent']];
+function gateUsers(g){ if(ROLEU()||!g.hasPin) return ''; const p=g.perm||{};
+  return `<div class="ioshd">People</div><div class="ios plain wrapd"><div class="r" data-act="gateUPin"><div class="t"><b class="lnk">${g.hasUser?'Change the user PIN':'Set a user PIN'}</b><small>Whoever types this PIN gets the user version. Your own PIN opens everything.</small></div><span class="chev">›</span></div>${g.hasUser?`<div class="r" data-act="gateUOff"><div class="t"><b class="lnk" style="color:var(--over)">Turn off the user PIN</b><small>Removes the users’ devices too</small></div></div>`:''}</div>
+  <div class="ioshd">What users can do</div><div class="ios plain wrapd">${PERMS.map(x=>`<div class="r static"><div class="t"><b>${x[1]}</b><small>${x[2]}</small></div><button class="sw ${p[x[0]]?'on':''}" role="switch" aria-checked="${!!p[x[0]]}" data-act="gatePerm" data-k="${x[0]}" aria-label="${x[1]}"><i></i></button></div>`).join('')}</div>
+  <div class="iosft">Users can always see clients and orders, take new orders, record collections, use the map and send invoices and reminders. Settings, bank balances and backups stay with you.</div>`; }
+async function gateDo(btn,fn,args,msg){ try{ GATE_INFO=await call(fn,...args); LS.set('gateinfo',JSON.stringify(GATE_INFO)); render(true); if(msg) toast(msg); }catch(x){ toast('Could not save: '+(x&&x.message||x)); render(true); } }
+Object.assign(ACT,{ gatePerm:e=>{ const k=e.dataset.k, on=!e.classList.contains('on'); e.classList.toggle('on',on); gateDo(e,'appGateSetPerm',[k,on],''); }, gateRole:e=>gateDo(e,'appGateSetRole',[e.dataset.id,e.dataset.v],e.dataset.v==='u'?'That device is now a user':'That device is now an admin'),
+  gateUPin:()=>{ gatePinSheet(); SHEET.user=1; $('#shTitle').textContent='User PIN'; const s=$('#sheet .seg'); if(s&&s.closest('.f')) s.closest('.f').style.display='none'; const b=$('#sheet [data-act=gatePinSave]'); if(b) b.dataset.act='gateUSave'; },
+  gateUSave:async e=>{ if(GP.a.length!==GPLEN) return toast('Type '+GPLEN+' digits'); if(GP.a!==GP.b) return toast('The two PINs don\'t match'); await busy(e,async()=>{ GATE_INFO=await call('appGateSetUserPin',GP.a); LS.set('gateinfo',JSON.stringify(GATE_INFO)); GP={a:'',b:''}; closeSheet(); render(true); toast('User PIN saved'); }); },
+  gateUOff:()=>iaShow('Turn off the user PIN?','Devices opened with it will be locked out.',[['Cancel'],['Turn off',()=>gateDo(null,'appGateSetUserPin',[''],'User PIN is off'),1]]),
+  mapG:e=>{ MAPG=MAPG?'':'m'; if(MAPG&&!MAPSEL){ const c=mapClients().find(geoOf); if(c) MAPSEL=c['Shop name']; } render(true); }, mapGT:e=>{ MAPG=e.dataset.v; render(true); }, mapGS:e=>{ MAPSEL=e.dataset.n; render(true); } });
+/* Google Maps, to compare: Google's free embed shows one place at a time */
+function mapGoogle(){ const cs=D.clients.filter(geoOf), c=cs.find(x=>x['Shop name']===MAPSEL)||cs[0], g=c?geoOf(c):LAHORE; if(c) MAPSEL=c['Shop name'];
+  return `<div class="mapv mapgv"><iframe class="gmf" title="Google Maps" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${g[0]},${g[1]}&z=${c?17:12}&t=${MAPG==='k'?'h':'m'}&hl=en&output=embed"></iframe>
+   <div class="mapbar">${back('more','Manage').replace('class="back"','class="back mapback"')}<div class="mapchips"><button data-act="mapG">Our map</button><button class="${MAPG==='m'?'on':''}" data-act="mapGT" data-v="m">Google</button><button class="${MAPG==='k'?'on':''}" data-act="mapGT" data-v="k">Google satellite</button></div></div>
+   <div class="gmshops">${cs.map(x=>`<button class="${x===c?'on':''}" data-act="mapGS" data-n="${esc(x['Shop name'])}">${AV('c',x['Shop name'])}<span>${esc(x['Shop name'])}</span></button>`).join('')}</div></div>`; }
+/* ---------- start: last, so every page is defined before the first draw ---------- */
+roleCss();
+if(UIP.start&&START_OPTS.some(x=>x[0]===UIP.start)) VIEW=UIP.start;
+if(window.__BOOT&&window.__BOOT.clients){ D=window.__BOOT; D.today=todayPK(); D._at=0; D._was=Number(window.__BOOT_AT)||0; render(); refresh(true); }
+else call('appBoot').then(d=>{ D=d; D.today=todayPK(); D._at=Date.now(); render(); }).catch(e=>{ hideSplash(); $('#main').innerHTML=`<div class="card" style="margin-top:40px"><h2 style="font:400 28px var(--serif);margin:0 0 8px">Couldn't load</h2><div class="muted">${esc(e&&e.message||e)}</div><button class="btn p" style="margin-top:14px" data-act="refresh">Try again</button></div>`; });
+
 </script>
 
 <script>(function(){
@@ -3650,12 +3908,12 @@ function mapMe(){}
     lock:function(msg){ ls(K,null); ls('aab_gdata',null); ls('aab_gat',null); ls('aab_gprefs',null); try{ if(msg) sessionStorage.setItem('aab_gmsg',msg); }catch(e){} location.reload(); }
   };
   function prefPatch(k,v){ var p=jp(ls('aab_gprefs')); if(!p) return; try{
-    if(k==='theme') p.theme=v; else if(k==='tabs') p.tabs=String(v).split(','); else if(k==='qa') p.qa=String(v).split(',');
+    if(k==='theme') p.theme=v; else if(k==='tabs'){ p.tabs=String(v).split(','); p.tv=2; } else if(k==='qa') p.qa=String(v).split(',');
     else if(k==='ui') p.ui=JSON.parse(v); else if(k==='wa') p.wa=JSON.parse(v); ls('aab_gprefs',JSON.stringify(p)); }catch(e){} }
   function savePrefs(p){ var c={}; for(var k in p) if(k!=='boot') c[k]=p[k]; ls('aab_gprefs',JSON.stringify(c)); }
   var started=false;
   function start(p){ if(started) return; started=true;
-    window.__UI=p.ui||null; window.__TABS=p.tabs||null; window.__QA=p.qa||null; window.__NOTIFY=p.notify||null; window.__THEME=p.theme||''; window.__WA=p.wa||{}; window.__BOOT=p.boot||null; window.__BOOT_AT=Number(ls('aab_gat'))||0;
+    window.__UI=p.ui||null; window.__ROLE=p.role||'a'; window.__PERM=p.perm||null; window.__TABS=p.tv===2&&p.tabs||null; window.__QA=p.qa||null; window.__NOTIFY=p.notify||null; window.__THEME=p.theme||''; window.__WA=p.wa||{}; window.__BOOT=p.boot||null; window.__BOOT_AT=Number(ls('aab_gat'))||0;
     var ss=document.querySelectorAll('script.aab');
     for(var i=0;i<ss.length;i++){ var n=document.createElement('script'); n.textContent=ss[i].textContent; document.body.appendChild(n); } }
   function fail(msg,retry){ var s=document.getElementById('splash'); if(s) s.classList.add('out');
@@ -3665,7 +3923,7 @@ function mapMe(){}
     var cp=jp(ls('aab_gprefs')), cd=jp(ls('aab_gdata'));
     var fresh=post({op:'prefs',t:tok()});
     if(cp){ cp.boot=cd&&cd.clients?cd:null; start(cp);
-      fresh.then(function(j){ if(j&&j.ok) savePrefs(j.result); else if(j&&(j.code==='GATE_TOKEN'||j.code==='GATE_OFF')) G.lock(j.error); },function(){}); return; }
+      fresh.then(function(j){ if(j&&j.ok){ savePrefs(j.result); /* the admin changed what this device may see: start again with the right data */ if((cp.role||'a')!==(j.result.role||'a')||JSON.stringify(cp.perm||null)!==JSON.stringify(j.result.perm||null)){ ls('aab_gdata',null); location.reload(); } } else if(j&&(j.code==='GATE_TOKEN'||j.code==='GATE_OFF')) G.lock(j.error); },function(){}); return; }
     fresh.then(function(j){
       if(!j||!j.ok){ if(j&&(j.code==='GATE_TOKEN'||j.code==='GATE_OFF')) return G.lock(j.error); return fail((j&&j.error)||'Something went wrong',function(){ location.reload(); }); }
       savePrefs(j.result); if(cd&&cd.clients) j.result.boot=cd; start(j.result);
