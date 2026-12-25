@@ -957,7 +957,7 @@ html.srch #main .qlk{display:none}.hhead .hfind+.hfind{margin-left:-2px}
 <div class="sync" id="sync"><i></i><span>Updating</span></div><div class="undo" id="undo"><span></span><button data-act="undo">Undo</button><i></i></div>
 <style>
 #upill{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:58;transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border:0;border-radius:999px;background:#202124;color:#F5F5F2;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.28);transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
-#upill.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}#upill b{font-weight:600;background:#A8452C;color:#fff;border-radius:999px;padding:7px 14px}
+#upill.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}#upill b{font-weight:600;background:#A8452C;color:#fff;border-radius:999px;padding:7px 14px}#upill i{font:400 20px/1 Inter,system-ui,sans-serif;opacity:.65;padding:6px 10px 6px 0;margin-left:-2px}
 @media(min-width:900px){#upill{bottom:28px}}
 #gate{position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 20px);font-family:Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 #gate.on{display:flex;animation:gIn .35s ease both}
@@ -4311,7 +4311,7 @@ else call('appBoot').then(d=>{ D=d; D.today=todayPK(); D._at=Date.now(); render(
 </script>
 
 <script>(function(){
-  var URL='https://script.google.com/macros/s/AKfycbxfvMFQU4hDeqdkBz_izICKt5-E5ZgujGhdzjMAvsdrZHkYn0GuuVTURG1sf0Xa1T7U/exec', K='aab_gt', VER='58';
+  var URL='https://script.google.com/macros/s/AKfycbxfvMFQU4hDeqdkBz_izICKt5-E5ZgujGhdzjMAvsdrZHkYn0GuuVTURG1sf0Xa1T7U/exec', K='aab_gt', VER="59";
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){ return null; } }
   function jp(s){ try{ return JSON.parse(s); }catch(e){ return null; } }
   function tok(){ return ls(K)||''; }
@@ -4398,26 +4398,24 @@ else call('appBoot').then(d=>{ D=d; D.today=todayPK(); D._at=Date.now(); render(
   }
 
   /* ---- new versions: GitHub Pages lets a phone reuse its saved copy for 10 minutes, so ask for the live version number on opening and on coming back ---- */
-  var chkAt=0, touched=0, opened=Date.now(), upBusy=false;
+  var chkAt=0, upBusy=false, hid='';
   function idle(){ try{ if(typeof SHEET!=='undefined'&&SHEET) return false; if(typeof WBUSY!=='undefined'&&WBUSY) return false; if(typeof PEND!=='undefined'&&PEND) return false; if(typeof FLY!=='undefined'&&FLY&&FLY.size) return false; }catch(e){}
     var a=document.activeElement; return !(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&!(a&&a.isContentEditable)&&!(document.getElementById('gate').classList.contains('on')&&document.querySelector('#gate .gdots i.f')); }
   function reload(v){ ls('aab_upd',v+'|'+Date.now()); location.reload(); }
-  function pill(v){ var p=document.getElementById('upill'); if(!p){ p=document.createElement('button'); p.id='upill'; p.type='button'; p.innerHTML='<span>New version ready</span><b>Update</b>'; document.body.appendChild(p);
-      p.onclick=function(){ if(idle()) reload(v); else { p.classList.add('no'); setTimeout(function(){ p.classList.remove('no'); },400); } }; }
-    clearInterval(p._t); (function show(){ p.classList.toggle('on',idle()); })(); p._t=setInterval(function(){ p.classList.toggle('on',idle()); },700); }
+  function pill(v){ var p=document.getElementById('upill'); if(!p){ p=document.createElement('button'); p.id='upill'; p.type='button'; p.innerHTML='<span>New version ready</span><b>Update</b><i aria-label="Hide">\u00d7</i>'; document.body.appendChild(p);
+      p.onclick=function(e){ if(e.target.tagName==='I'){ hid=p.dataset.v; p.classList.remove('on'); return; } if(idle()) reload(p.dataset.v); else { p.classList.add('no'); setTimeout(function(){ p.classList.remove('no'); },400); } }; }
+    p.dataset.v=v; function show(){ p.classList.toggle('on',hid!==p.dataset.v&&idle()&&!document.getElementById('gate').classList.contains('on')); }
+    clearInterval(p._t); show(); p._t=setInterval(show,700); }
   function check(){ if(upBusy||Date.now()-chkAt<15000||navigator.onLine===false) return; chkAt=Date.now(); upBusy=true;
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
       var v=j&&String(j.v); if(!v||!(+v!==+VER)) return;
       return fetch(location.pathname+location.search,{cache:'reload'}).then(function(r){ return r.ok?r.text():''; }).then(function(t){
-        if(t.indexOf("VER='"+v+"'")<0) { chkAt=Date.now()-10000; return; }
-        var last=(ls('aab_upd')||'').split('|'), tried=last[0]===v&&Date.now()-last[1]<600000;
-        var onPin=document.getElementById('gate').classList.contains('on');
-        if(!tried&&idle()&&(onPin||(touched<opened&&Date.now()-opened<9000))) reload(v); else pill(v);
+        if(t.indexOf('VER="'+v+'"')<0) { chkAt=Date.now()-10000; return; }
+        pill(v); /* the user compares versions side by side: only a tap on Update may change the version */
       });
     }).catch(function(){}).then(function(){ upBusy=false; }); }
-  ['pointerdown','keydown'].forEach(function(n){ document.addEventListener(n,function(){ touched=Date.now(); },true); });
-  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ opened=Date.now(); check(); } });
-  window.addEventListener('pageshow',function(e){ if(e.persisted){ opened=Date.now(); check(); } });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible')check(); });
+  window.addEventListener('pageshow',function(e){ if(e.persisted)check(); });
   setInterval(function(){ if(document.visibilityState==='visible') check(); },300000);
   check();
   (function(){ var u=(ls('aab_upd')||'').split('|'); if(u[0]===VER){ ls('aab_upd',null); setTimeout(function(){ try{ toast('Updated. You\u2019re up to date.'); }catch(e){} },2500); } })();
