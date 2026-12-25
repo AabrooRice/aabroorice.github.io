@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<script>window.__UI=<?!= JSON.stringify(ui) ?>;window.__TABS=<?!= JSON.stringify(tabs) ?>;window.__QA=<?!= JSON.stringify(qa) ?>;window.__NOTIFY=<?!= JSON.stringify(notify) ?>;window.__THEME=<?!= JSON.stringify(theme) ?>;window.__WA=<?!= JSON.stringify(wa) ?>;(function(){try{var t=window.__THEME||localStorage.getItem('aab_theme')||'auto';var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<?!= include_('AppCss') ?>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><svg class="mk" width="52" height="59" viewBox="0 0 84 96" style="color:var(--ink)"><ellipse cx="28" cy="50" rx="10" ry="44" transform="rotate(18 28 50)" fill="#A8452C"/><ellipse cx="56" cy="50" rx="10" ry="44" transform="rotate(-18 56 50)" fill="currentColor"/><ellipse cx="42" cy="62" rx="5" ry="16" transform="rotate(90 42 62)" fill="#D9C7A3"/></svg><div class="wm">Aabroo<small>RICE TRADERS</small></div><div class="bar"><i></i></div></div>
+<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle class="trk" cx="12" cy="12" r="8"/><circle class="arc" cx="12" cy="12" r="8"/></svg></div>
+<div class="app" id="app">
+  <aside class="side" id="side"></aside>
+  <main id="main"><div class="skel" style="height:44px;width:60%;margin:20px 0"></div><div class="skel" style="height:170px"></div><div class="skel" style="height:90px;margin-top:12px"></div></main>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="hd"><h3 id="shTitle"></h3><button class="close" data-act="closeSheet">✕</button></div><div class="bd" id="shBody"></div><div class="ft" id="shFoot"></div></div>
+<div class="toast" id="toast"></div>
+<div class="sync" id="sync"><i></i><span>Updating</span></div><div class="undo" id="undo"><span></span><button data-act="undo">Undo</button><i></i></div>
+<script>window.__BOOT=<?!= boot ?>;</script>
+<?!= include_('AppCore') ?>
+<?!= include_('AppViews') ?>
+<?!= include_('AppMoney') ?>
+<?!= include_('AppTools') ?>
+</body>
+</html>
