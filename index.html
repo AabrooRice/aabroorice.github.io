@@ -4216,6 +4216,7 @@ else call('appBoot').then(d=>{ D=d; D.today=todayPK(); D._at=Date.now(); render(
         if(j&&j.ok){
           if(fn==='appBoot') { ls('aab_gdata',JSON.stringify(j.result)); ls('aab_gat',String(Date.now())); }
           if(fn==='appSetPref') prefPatch(args[0],args[1]);
+          if(/^appGate/.test(fn)&&j.result&&j.result.me) G.id=j.result.me;
           return j.result; }
         if(j&&(j.code==='GATE_TOKEN'||j.code==='GATE_OFF')) G.lock(j.error);
         throw new Error((j&&j.error)||'Something went wrong');
@@ -4253,7 +4254,7 @@ else call('appBoot').then(d=>{ D=d; D.today=todayPK(); D._at=Date.now(); render(
     var br=/CriOS|Chrome/.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Edg/.test(u)?'Edge':/Safari/.test(u)?'Safari':'browser';
     return t+(sa?' · home screen':' · '+br); }
   /* what the browser itself says about this device, shown to the admin under Settings › Home-screen app. No location, no IP address. */
-  function devInfo(){ var o={ver:'55'}; try{ var u=navigator.userAgent, m, sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone, ip=/iPhone/.test(u), pad=/iPad/.test(u)||(navigator.maxTouchPoints>1&&/Macintosh/.test(u));
+  function devInfo(){ var o={ver:'56'}; try{ var u=navigator.userAgent, m, sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone, ip=/iPhone/.test(u), pad=/iPad/.test(u)||(navigator.maxTouchPoints>1&&/Macintosh/.test(u));
       var a=Math.min(screen.width,screen.height), b=Math.max(screen.width,screen.height), P={'320x568':'iPhone SE (1st gen)','375x667':'iPhone SE or 8','414x736':'iPhone 8 Plus','375x812':'iPhone X, 11 Pro or 13 mini','414x896':'iPhone 11 or XR','390x844':'iPhone 12, 13 or 14','428x926':'iPhone 12 or 13 Pro Max','393x852':'iPhone 14 Pro, 15 or 16','430x932':'iPhone 14 or 15 Pro Max','402x874':'iPhone 16 Pro or 17','440x956':'iPhone 16 or 17 Pro Max','420x912':'iPhone Air'};
       if(ip) o.md=P[a+'x'+b]||'iPhone'; else if(pad) o.md='iPad'; else if((m=u.match(/Android [^;]+; ([^;)]+)/))&&m[1].length>1) o.md=m[1].slice(0,40);
       if(sa) o.hs='1'; o.scr=screen.width+' × '+screen.height+(devicePixelRatio>1?', '+Math.round(devicePixelRatio*10)/10+'x':'');
