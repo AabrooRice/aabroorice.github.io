@@ -945,7 +945,10 @@ function mapCard(){ const c=D.clients.find(x=>x['Shop name']===MAPSEL); if(!c) r
 /* The map is drawn on the phone by MapLibre from free OpenFreeMap / OpenStreetMap streets (no key), in the app's own colours */
 const loadScript=src=>loadScript[src]||(loadScript[src]=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>{ delete loadScript[src]; no(new Error('Map could not load. Check your internet.')); }; document.head.appendChild(s); }));
 const OSM_RAS={version:8,sources:{o:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap contributors'}},layers:[{id:'o',type:'raster',source:'o'}]};
-async function mapStyle(dark){
+/* the map draws its own names, so it needs Inter under one family name per weight */
+async function mapFonts(){ if(mapFonts.ok) return; mapFonts.ok=1; try{ const u=[...document.querySelectorAll('link')].map(l=>l.href).find(h=>/fonts\.googleapis\.com\/css2.*Inter/.test(h)); const css=await (await fetch(u)).text(); const src=(css.match(/\/\* latin \*\/\s*@font-face\s*{[^}]*'Inter'[^}]*src:\s*(url\([^)]+\))/)||[])[1];
+  if(src) await Promise.race([Promise.all(['Inter SemiBold','Inter Medium'].map(n=>new FontFace(n,src,{weight:'100 900'}).load().then(f=>document.fonts.add(f)))),new Promise(k=>setTimeout(k,3000))]); }catch(e){} }
+async function mapStyle(dark){ await mapFonts();
   if(!mapStyle.j){ const r=await fetch('https://tiles.openfreemap.org/styles/liberty'); if(!r.ok) throw new Error('style'); mapStyle.j=await r.json(); }
   const C=dark?{bg:'#1C1D20',res:'#202125',ind:'#222327',green:'#222B25',water:'#17303B',road:'#34363C',sec:'#3D3D3F',secC:'#1A1B1E',roadC:'#1A1B1E',main:'#4A473F',mainC:'#1A1B1E',mot:'#7A5E35',motC:'#2A2318',rail:'#3A3B40',bld:'#26272C',b3:'#383A41',tx:'#C9C4B8',tx2:'#8F8B82',wt:'#6FA3B5',halo:'#1A1B1E',line:'#45464C'}
    :{bg:'#F5F2EA',res:'#F0ECE2',ind:'#ECE7DB',green:'#D9E5CC',water:'#B4D3DD',road:'#FFFFFF',sec:'#FFFDF6',secC:'#E3D9C4',roadC:'#E1DACA',main:'#FFF3D6',mainC:'#E3CFA0',mot:'#F5CE8E',motC:'#DDA75A',rail:'#CFC8B9',bld:'#E9E2D3',b3:'#E4DBC9',tx:'#4B463C',tx2:'#857E70',wt:'#4F8496',halo:'#FBF9F4',line:'#C9C0AE'};
@@ -955,7 +958,7 @@ async function mapStyle(dark){
     else if(y==='fill'){ delete p['fill-pattern']; delete p['fill-outline-color']; p['fill-color']=d==='water'?C.water:/^building/.test(d)?C.bld:/residential/.test(d)?C.res:/park|wood|grass|pitch|track|cemetery/.test(d)?C.green:C.ind; if(/park|wood|grass/.test(d)) p['fill-opacity']=.85; }
     else if(y==='fill-extrusion'){ p['fill-extrusion-color']=C.b3; p['fill-extrusion-opacity']=.82; }
     else if(y==='line'){ p['line-color']=/^waterway/.test(d)?C.water:/^park/.test(d)?C.green:/boundary/.test(d)?C.line:/rail/.test(d)?C.rail:/motorway/.test(d)?(/casing/.test(d)?C.motC:C.mot):/secondary/.test(d)?(/casing/.test(d)?C.secC:C.sec):/trunk|primary/.test(d)?(/casing/.test(d)?C.mainC:C.main):/casing/.test(d)?C.roadC:C.road; }
-    else if(y==='symbol'){ const w=/water/.test(d); p['text-color']=w?C.wt:/^label_(city|town)|major/.test(d)?C.tx:C.tx2; p['text-halo-color']=C.halo; p['text-halo-width']=1.4; const big=/^label_(city|town|state|country)|major/.test(d); if(l.layout) l.layout['text-font']=[big?'Inter Semi Bold':'Inter Medium']; if(/^poi/.test(d)) p['icon-opacity']=dark?.55:.75; 
+    else if(y==='symbol'){ const w=/water/.test(d); p['text-color']=w?C.wt:/^label_(city|town)|major/.test(d)?C.tx:C.tx2; p['text-halo-color']=C.halo; p['text-halo-width']=1.4; const big=/^label_(city|town|state|country)|major/.test(d); if(l.layout) l.layout['text-font']=[big?'Inter SemiBold':'Inter Medium']; if(/^poi/.test(d)) p['icon-opacity']=dark?.55:.75; 
       /* one clear name per place: the free tiles can't shape Urdu letters properly */ if(l.layout&&/name/.test(JSON.stringify(l.layout['text-field']||''))) l.layout['text-field']=['coalesce',['get','name_en'],['get','name:latin'],'']; } });
   return s; }
 let MAP3D=false;
@@ -1213,7 +1216,7 @@ Object.assign(ACT,{ gatePerm:e=>{ const k=e.dataset.k, on=!e.classList.contains(
   mapG:e=>{ MAPG=MAPG?'':'m'; if(MAPG&&!MAPSEL){ const c=mapClients().find(geoOf); if(c) MAPSEL=c['Shop name']; } render(true); }, mapGT:e=>{ MAPG=e.dataset.v; render(true); }, mapGS:e=>{ MAPSEL=e.dataset.n; render(true); } });
 /* Google Maps, to compare: Google's free embed shows one place at a time */
 function mapGoogle(){ const cs=D.clients.filter(geoOf), c=cs.find(x=>x['Shop name']===MAPSEL)||cs[0], g=c?geoOf(c):LAHORE; if(c) MAPSEL=c['Shop name'];
-  return `<div class="mapv mapgv"><iframe class="gmf" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${g[0]},${g[1]}&z=${c?17:12}&t=${MAPG==='k'?'h':'m'}&hl=en&output=embed"></iframe>
+  return `<div class="mapv mapgv"><iframe class="gmf" title="Google Maps" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${g[0]},${g[1]}&z=${c?17:12}&t=${MAPG==='k'?'h':'m'}&hl=en&output=embed"></iframe>
    <div class="mapbar">${back('more','Manage').replace('class="back"','class="back mapback"')}<div class="mapchips"><button data-act="mapG">Our map</button><button class="${MAPG==='m'?'on':''}" data-act="mapGT" data-v="m">Google</button><button class="${MAPG==='k'?'on':''}" data-act="mapGT" data-v="k">Google satellite</button></div></div>
    <div class="gmshops">${cs.map(x=>`<button class="${x===c?'on':''}" data-act="mapGS" data-n="${esc(x['Shop name'])}">${AV('c',x['Shop name'])}<span>${esc(x['Shop name'])}</span></button>`).join('')}</div></div>`; }
 /* ---------- start: last, so every page is defined before the first draw ---------- */
