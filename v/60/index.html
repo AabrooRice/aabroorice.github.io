@@ -4494,7 +4494,7 @@ SETV.about=()=>{ const n=NEWS[0]; return setHead('About')+`<div class="abh">${LO
   <div class="ioshd">New in this version</div><div class="ios plain abn">${n[2].map(x=>`<div class="r static"><i></i><div class="t">${x}</div></div>`).join('')}</div>
   <div class="ioshd">Earlier versions</div><div class="ios plain">${NEWS.slice(1).map(v=>`<div class="r" data-act="verOpen" data-v="${v[0]}"><div class="t"><b>Version ${v[0]}</b><small>${v[2].join('. ')}</small></div><div class="val">Open</div><span class="chev">›</span></div>`).join('')}</div>
   <div class="iosft">An earlier version opens with your real, live data, so anything you save there is saved for good. A button at the top brings you back to this one.</div></div>`; };
-Object.assign(ACT,{ verOpen:e=>{ const v=e.dataset.v; if(window.__GATE) location.href='v/'+v+'/'; else window.open('https://aabroorice.github.io/v/'+v+'/','_blank'); } });
+Object.assign(ACT,{ verOpen:e=>{ const v=e.dataset.v; if(window.__GATE) location.replace('/v/'+v+'/'); else window.open('https://aabroorice.github.io/v/'+v+'/','_blank'); } });
 
 /* ---------- start: last, so every page is defined before the first draw ---------- */
 roleCss();
@@ -4617,6 +4617,6 @@ else call('appBoot').then(d=>{ D=d; D.today=todayPK(); D._at=Date.now(); render(
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-<div id="oldv" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:2147482000;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:99px;background:#202124;color:#fff;font:600 12.5px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.3);white-space:nowrap"><span>Version 6.0</span><a href="../../" onclick="location.replace('../../');return false" target="_self" style="color:#202124;background:#D9C7A3;border-radius:99px;padding:8px 12px;text-decoration:none">Back to latest</a><button aria-label="Hide" onclick="this.parentNode.remove()" style="border:0;background:none;color:#fff;opacity:.6;font:500 17px/1 system-ui;padding:4px 6px">&times;</button></div>
+<div id="oldv" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:2147482000;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:99px;background:#202124;color:#fff;font:600 12.5px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.3);white-space:nowrap"><span>Version 4.0</span><a href="../../" onclick="location.replace('../../');return false" target="_self" style="color:#202124;background:#D9C7A3;border-radius:99px;padding:8px 12px;text-decoration:none">Back to latest</a><button aria-label="Hide" onclick="this.parentNode.remove()" style="border:0;background:none;color:#fff;opacity:.6;font:500 17px/1 system-ui;padding:4px 6px">&times;</button></div>
 </body>
 </html>
