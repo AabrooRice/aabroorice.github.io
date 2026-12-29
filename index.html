@@ -1186,6 +1186,8 @@ html,body{overscroll-behavior-x:none}
 .hfx{position:absolute;z-index:-1;left:0;top:-4px;width:100%;height:252px;pointer-events:none;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}@media(min-width:900px){.hfx{width:330px;height:300px;top:0}}.dmb.gnd{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
 .dyb{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(170deg,var(--a),var(--b));padding:38px 0!important;margin:2px 0 6px}.dyb .dcv{position:absolute;inset:0;width:100%;height:100%}.dyb svg{position:relative}.dyt .dyw{font-size:13px;opacity:.85}
 @media(prefers-reduced-motion:reduce){#dmo *{transition-duration:.01s!important;transition-delay:0s!important}}
+/* laptop side menu: no scroll bar taking space from the name and buttons */
+.side{scrollbar-width:none}.side::-webkit-scrollbar{display:none}@media(max-width:1240px){.side .brand{gap:5px}.side .brand button{width:28px;height:28px}.side .brand small{font-size:9px}}
 </style>
 
 </head>
