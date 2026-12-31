@@ -1,0 +1,369 @@
+<script>
+/* ---------- Map ---------- */
+let MAPG=null, MAPF='all', MAPSEL=null, MAPPLACE=null, LMAP=null;
+const LAHORE=[31.5204,74.3587];
+function mapClients(){ const today=new Date(D.today+'T00:00:00').getDay();
+  return D.clients.filter(c=>{ if(MAPF==='owes') return num(c['Balance'])>0; if(MAPF==='over') return num(c['Overdue'])>0; if(MAPF==='today'){ const p=payDay(c['Shop name']); return num(c['Balance'])>0&&p&&p.d===today; } return true; }); }
+function geoOf(c){ return MEDIA.geo[mediaKey('c',c['Shop name'])]||null; }
+VIEWS.map=()=>{ if(MAPG==null||(!MAPG&&gKey()&&!GMBAD)) MAPG=gKey()&&!GMBAD?UIP.map||'m':UIP.map||''; if(MAPG&&!gOn()) return mapGoogle(); const cs=mapClients(), on=cs.filter(geoOf), off=D.clients.filter(c=>!geoOf(c));
+  setTimeout(gOn()?gmMount:mapMount,0); setTimeout(()=>{ mapFit(); rtWatch(); },0);
+  const chip=(v,l,n)=>`<button class="${MAPF===v?'on':''}" data-act="mapF" data-v="${v}">${l}${n!=null?` <small>${n}</small>`:''}</button>`;
+  const today=new Date(D.today+'T00:00:00').getDay();
+  const nT=D.clients.filter(c=>{ const p=payDay(c['Shop name']); return num(c['Balance'])>0&&p&&p.d===today; }).length;
+  return `<div class="mapv ${MAPPLACE?'placing':''} ${gOn()?'gjs':''}"><div id="${gOn()?'gmap':'lmap'}"></div>
+   <div class="mapbar ${MSO?'mso':''}"><div class="mtp">${MSO?'':back('more','Business')}${MAPPLACE?'':msTop()}</div>${MSO?'<div class="msr" id="msR"></div>':''}
+    <div class="mapchips">${chip('all','All',D.clients.length)}${chip('owes','Owes',D.clients.filter(c=>num(c['Balance'])>0).length)}${chip('over','Overdue',D.clients.filter(c=>num(c['Overdue'])>0).length)}${chip('today','Collect today',nT)}</div></div>
+   <div class="mapside">
+    <button class="mapfab mcomp" id="mcomp" data-act="mapNorth" aria-label="Face north"><svg viewBox="0 0 24 24"><path d="M12 2.600 15.300 12H8.700z" fill="#E0452F"/><path d="M12 21.400 15.300 12H8.700z" fill="currentColor" opacity=".38"/></svg></button>
+    <button class="mapfab ${MAP3D?'on':''}" data-act="map3d" aria-label="Tilt the map"><b>${MAP3D?'2D':'3D'}</b></button>
+    <button class="mapfab" data-act="mapLay" aria-label="Choose the map">${ICON.layers}</button>
+    <button class="mapfab" data-act="mapMe" aria-label="My location">${ICON.locate}</button>
+    ${on.length?`<button class="mapfab" data-act="rpOpen" aria-label="Plan a visit">${ICON.route}</button>`:''}
+   </div>
+   ${gOn()&&can('clients')&&!MAPPLACE&&!MAPSEL&&!RT&&!FS?`<button class="mfs" data-act="fsOpen">${ICON.client}Find shops</button>`:''}
+   ${MAPPLACE?`<div class="mapcross"><i></i></div><div class="mapcard place"><b>Place ${esc(MAPPLACE)}</b><small>Move the map so the pin sits on the shop, then save.</small>${gOn()?'<form id="gmQ" class="gmq"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="Search a shop, market or street" aria-label="Search a place"><button aria-label="Search">'+ICON.search+'</button></form><div id="gmR" class="gmr"></div>':''}<div class="mcbtn"><button class="btn s" data-act="mapPlaceCancel">Cancel</button><button class="btn s" data-act="mapMe">Use my location</button><button class="btn p" data-act="mapPlaceSave">Save here</button></div></div>`
+   :MAPSEL?mapCard():RT?rtCard():FS?fsCard():mapMini(off)}
+  </div>`; };
+/* The map is drawn on the phone by MapLibre from free OpenFreeMap / OpenStreetMap streets (no key), in the app's own colours */
+const loadScript=src=>loadScript[src]||(loadScript[src]=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>{ delete loadScript[src]; no(new Error('Map could not load. Check your internet.')); }; document.head.appendChild(s); }));
+const OSM_RAS={version:8,sources:{o:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap contributors'}},layers:[{id:'o',type:'raster',source:'o'}]};
+/* the map draws its own names, so it needs Inter under one family name per weight */
+async function mapFonts(){ if(mapFonts.ok) return; mapFonts.ok=1; try{ const u=[...document.querySelectorAll('link')].map(l=>l.href).find(h=>/fonts\.googleapis\.com\/css2.*Inter/.test(h)); const css=await (await fetch(u)).text(); const src=(css.match(/\/\* latin \*\/\s*@font-face\s*{[^}]*'Inter'[^}]*src:\s*(url\([^)]+\))/)||[])[1];
+  if(src) await Promise.race([Promise.all(['Inter SemiBold','Inter Medium'].map(n=>new FontFace(n,src,{weight:'100 900'}).load().then(f=>document.fonts.add(f)))),new Promise(k=>setTimeout(k,3000))]); }catch(e){} }
+async function mapStyle(dark){ await mapFonts();
+  if(!mapStyle.j){ const r=await fetch('https://tiles.openfreemap.org/styles/liberty'); if(!r.ok) throw new Error('style'); mapStyle.j=await r.json(); }
+  const C=dark?{bg:'#1C1D20',res:'#202125',ind:'#222327',green:'#222B25',water:'#17303B',road:'#34363C',sec:'#3D3D3F',secC:'#1A1B1E',roadC:'#1A1B1E',main:'#4A473F',mainC:'#1A1B1E',mot:'#7A5E35',motC:'#2A2318',rail:'#3A3B40',bld:'#26272C',b3:'#383A41',tx:'#C9C4B8',tx2:'#8F8B82',wt:'#6FA3B5',halo:'#1A1B1E',line:'#45464C'}
+   :{bg:'#F5F2EA',res:'#F0ECE2',ind:'#ECE7DB',green:'#D9E5CC',water:'#B4D3DD',road:'#FFFFFF',sec:'#FFFDF6',secC:'#E3D9C4',roadC:'#E1DACA',main:'#FFF3D6',mainC:'#E3CFA0',mot:'#F5CE8E',motC:'#DDA75A',rail:'#CFC8B9',bld:'#E9E2D3',b3:'#E4DBC9',tx:'#4B463C',tx2:'#857E70',wt:'#4F8496',halo:'#FBF9F4',line:'#C9C0AE'};
+  const s=JSON.parse(JSON.stringify(mapStyle.j)); delete s.glyphs; s.layers=s.layers.filter(l=>!/^natural_earth|_pattern|wetland|shield|one_way|hatching|^poi_r20/.test(l.id));
+  s.layers.forEach(l=>{ const p=l.paint=l.paint||{}, d=l.id, y=l.type;
+    if(y==='background') p['background-color']=C.bg;
+    else if(y==='fill'){ delete p['fill-pattern']; delete p['fill-outline-color']; p['fill-color']=d==='water'?C.water:/^building/.test(d)?C.bld:/residential/.test(d)?C.res:/park|wood|grass|pitch|track|cemetery/.test(d)?C.green:C.ind; if(/park|wood|grass/.test(d)) p['fill-opacity']=.85; }
+    else if(y==='fill-extrusion'){ p['fill-extrusion-color']=C.b3; p['fill-extrusion-opacity']=.82; }
+    else if(y==='line'){ p['line-color']=/^waterway/.test(d)?C.water:/^park/.test(d)?C.green:/boundary/.test(d)?C.line:/rail/.test(d)?C.rail:/motorway/.test(d)?(/casing/.test(d)?C.motC:C.mot):/secondary/.test(d)?(/casing/.test(d)?C.secC:C.sec):/trunk|primary/.test(d)?(/casing/.test(d)?C.mainC:C.main):/casing/.test(d)?C.roadC:C.road; }
+    else if(y==='symbol'){ const w=/water/.test(d); p['text-color']=w?C.wt:/^label_(city|town)|major/.test(d)?C.tx:C.tx2; p['text-halo-color']=C.halo; p['text-halo-width']=1.4; const big=/^label_(city|town|state|country)|major/.test(d); if(l.layout) l.layout['text-font']=[big?'Inter SemiBold':'Inter Medium']; if(/^poi/.test(d)) p['icon-opacity']=dark?.55:.75; 
+      /* one clear name per place: the free tiles can't shape Urdu letters properly */ if(l.layout&&/name/.test(JSON.stringify(l.layout['text-field']||''))) l.layout['text-field']=['coalesce',['get','name_en'],['get','name:latin'],'']; } });
+  return s; }
+let MAP3D=false;
+/* one map is kept alive, so filters, pins and coming back are instant */
+async function mapMount(){ const el=document.getElementById('lmap'); if(!el) return; const dark=document.documentElement.dataset.theme==='dark';
+  if(!LMAP){ if(mapMount.busy) return; mapMount.busy=true;
+    try{ if(!document.getElementById('mlcss')){ const c=document.createElement('link'); c.id='mlcss'; c.rel='stylesheet'; c.href='https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css'; document.head.appendChild(c); }
+      await loadScript('https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js'); let st, ras=false; try{ st=await mapStyle(dark); }catch(e){ st=OSM_RAS; ras=true; }
+      const host=document.getElementById('lmap'); if(!host) return; const box=document.createElement('div'); box.className='lmapin'+(ras?' osmr':''); host.appendChild(box);
+      const pts=D.clients.map(geoOf).filter(Boolean); const c=pts.length?[pts.reduce((a,p)=>a+p[0],0)/pts.length,pts.reduce((a,p)=>a+p[1],0)/pts.length]:LAHORE;
+      const m=new maplibregl.Map({container:box,style:st,center:[c[1],c[0]],zoom:11,maxPitch:65,attributionControl:false}); m._box=box; m._dark=dark; LMAP=m;
+      m.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-left'); m.touchZoomRotate.enableRotation(); let ok=ras;
+      m.once('load',()=>{ ok=true; box.classList.add('rdy'); const a=box.querySelector('.maplibregl-ctrl-attrib'); if(a){ a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }); setTimeout(()=>box.classList.add('rdy'),2500);
+      setTimeout(()=>{ if(!ok&&LMAP===m&&!m.isStyleLoaded()){ box.classList.add('osmr'); m.setStyle(OSM_RAS); } },9000);
+      m.on('rotate',compSync); m.on('zoom',pinZoom);
+      m.on('click',()=>{ if(MAPSEL&&!MAPPLACE){ MAPSEL=null; render(true); } });
+      if(!MAPSEL&&!MAPPLACE&&pts.length>1) m.fitBounds(pts.reduce((b,p)=>b.extend([p[1],p[0]]),new maplibregl.LngLatBounds()),{padding:{top:130,bottom:190,left:50,right:60},maxZoom:14,animate:false});
+    }catch(x){ LMAP=null; const h=document.getElementById('lmap'); if(h) h.innerHTML=`<div class="mapfail">${esc(/webgl/i.test(x&&x.message)?'This browser can’t draw the map.':x&&x.message||x)}</div>`; return; }finally{ mapMount.busy=false; } }
+  else{ if(LMAP._box.parentNode!==el){ el.appendChild(LMAP._box); LMAP.resize(); }
+    if(LMAP._dark!==dark&&!LMAP._box.classList.contains('osmr')){ LMAP._dark=dark; mapStyle(dark).then(s=>{ LMAP.setStyle(s); LMAP.once('idle',()=>{ areaDraw(); if(RT) rtDraw(false); }); }).catch(()=>{}); } }
+  mapPins(); areaDraw(); rtBack(); const c=MAPSEL&&!MAPPLACE&&D.clients.find(x=>x['Shop name']===MAPSEL), g=c&&geoOf(c); if(g&&mapMount.sel!==MAPSEL) mapGo(g,Math.max(LMAP.getZoom(),14)); mapMount.sel=MAPSEL; }
+function mapGo(g,z){ if(gOn()){ if(GM){ if(z!=null&&Math.abs(GM.getZoom()-z)>.2) GM.setZoom(z); GM.panTo({lat:g[0],lng:g[1]}); } return; } if(LMAP) LMAP.easeTo({center:[g[1],g[0]],zoom:z==null?LMAP.getZoom():z,duration:650}); }
+let LPINS=[];
+/* one pin, the same on both maps: the shop's picture in a ring, with what it owes */
+function mapPinEl(c){ const ov=num(c['Overdue'])>0, b=num(c['Balance']); const d=document.createElement('div'); d.className='mpinw'; d.style.zIndex=MAPSEL===c['Shop name']?3:ov?2:1; d.style.cursor='pointer';
+  const lv=lastVisit(c), ld=lv?days(D.today,lv):99, fa=UIP.mfade===0||MAPSEL===c['Shop name']||RT?'':ld>30?'mf2':ld>14?'mf1':'';
+  d.innerHTML=`<div class="mpin ${fa} ${ov?'ov':b>0?'ow':'ok'} ${MAPSEL===c['Shop name']?'sel':''}">${AV('c',c['Shop name'],'')}<span class="mtag">${b>0?rs(ov?c['Overdue']:b):esc(String(c['Shop name']).split(' ')[0])}</span>${RT&&!RT.dir&&RT.n.includes(c['Shop name'])?`<em class="mno ${RT.n.indexOf(c['Shop name'])<RT.i?'dn':''}">${RT.n.indexOf(c['Shop name'])<RT.i?'✓':RT.n.indexOf(c['Shop name'])+1}</em>`:''}</div>`;
+  d.addEventListener('click',ev=>{ ev.stopPropagation(); if(MAPPLACE) return; MAPSEL=c['Shop name']; render(true); }); return d; }
+function mapPins(){ if(gOn()) return gmPins(); if(!LMAP) return; LPINS.forEach(m=>m.remove()); LPINS=[];
+  pinSet().forEach(([e,g,a])=>LPINS.push(new maplibregl.Marker({element:e,anchor:a?'top':'bottom'}).setLngLat([g[1],g[0]]).addTo(LMAP))); pinZoom(); }
+function mapListSheet(){ const off=D.clients.filter(c=>!geoOf(c)).sort((a,b)=>num(b['Balance'])-num(a['Balance'])); SHEET={kind:'mapList'};
+  openSheet('Place on the map',`<div class="hint" style="margin-top:0">Pick a shop, then move the map to where it is. You can use your location when you're standing at the shop.</div><div class="list" style="margin-top:10px">${off.map(c=>`<div class="row" data-act="mapPlace" data-n="${esc(c['Shop name'])}">${AV('c',c['Shop name'],'')}<div class="grow"><div class="t1">${esc(c['Shop name'])}</div><div class="t2">${esc(c['Area']||'')}${c['Address']?' · '+esc(c['Address']):''}</div></div><span class="chev">›</span></div>`).join('')}</div>`,
+   `<button class="btn s w" data-act="closeSheet">Close</button>`); }
+/* ---------- routes ----------
+ * RT is the route on the map: directions to one shop (dir), or a visit through several. i is the stop you are going to.
+ * With Google connected the drive follows the roads and the traffic; without it, straight lines and a link to Google Maps. */
+const RPMAX=10;
+let RT=null, RP=null;
+const dirUrl=g=>`https://www.google.com/maps/dir/?api=1&destination=${g[0]},${g[1]}&travelmode=driving`;
+const cliN=n=>D.clients.find(c=>c['Shop name']===n), geoN=n=>{ const c=cliN(n); return c&&geoOf(c); };
+const fmin=m=>{ m=Math.max(1,Math.round(m)); return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''); }, fkm=k=>k<1?Math.max(50,Math.round(k*20)*50)+' m':k.toFixed(1)+' km';
+const gdist=(a,b)=>{ const r=Math.PI/180, x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r), y=(b[0]-a[0])*r; return Math.hypot(x,y)*6371; };
+function pinClients(){ return RT?RT.n.map(cliN).filter(Boolean):mapClients(); }
+function locNow(){ return new Promise(ok=>{ if(!navigator.geolocation) return ok(null); navigator.geolocation.getCurrentPosition(p=>ok(MYPOS=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)]),()=>ok(null),{enableHighAccuracy:true,timeout:8000,maximumAge:60000}); }); }
+/* shortest way through the shops: nearest next, then swap stretches while that makes it shorter */
+function bestOrder(names,from){ const pt=n=>geoN(n), len=a=>{ let s=0, c=from; a.forEach(n=>{ const g=pt(n); if(c) s+=gdist(c,g); c=g; }); return s; }; let best=null, bl=1e9;
+  (from?[null]:names).forEach(st=>{ const left=names.filter(n=>n!==st); let a=st?[st]:[], cur=st?pt(st):from; while(left.length){ left.sort((x,y)=>gdist(cur,pt(x))-gdist(cur,pt(y))); const n=left.shift(); a.push(n); cur=pt(n); }
+    for(let go=1;go;){ go=0; for(let i=0;i<a.length-1;i++) for(let j=i+1;j<a.length;j++){ const b=a.slice(0,i).concat(a.slice(i,j+1).reverse(),a.slice(j+1)); if(len(b)<len(a)-.001){ a=b; go=1; } } }
+    if(len(a)<bl){ bl=len(a); best=a; } }); return best; }
+function rtKeep(){ LS.set('route',RT&&!RT.dir?JSON.stringify({d:D.today,n:RT.n,i:RT.i,from:RT.from}):''); }
+async function rtGo(names,o){ if(!names.length) return; if(!gOn()&&gKey()&&!GMBAD) MAPG=UIP.map==='k'?'k':'m';
+  const me=RT=Object.assign({n:names,i:0,dir:0,busy:1},o); MAPSEL=null; MAPPLACE=null; rtClear(); if(SHEET) closeSheet(); if(VIEW!=='map') go('map'); else render(true);
+  if(!me.from) me.from=await locNow(); if(RT!==me) return; if(me.best) me.n=bestOrder(me.n,me.from);
+  const pts=me.n.map(geoN);
+  if(me.from||pts.length>1){ if(gOn()) try{ await gmLoad(); me.r=await gmRoute(me.from,pts,me.best); if(me.r.ord) me.n=me.r.ord.map(i=>me.n[i]); }catch(x){ console.warn(x); me.err=1; }
+    if(!me.r){ const p=(me.from?[me.from]:[]).concat(pts), legs=p.slice(1).map((g,i)=>({km:gdist(p[i],g)})); me.r={line:p,km:legs.reduce((a,l)=>a+l.km,0),legs}; } }
+  if(RT!==me) return; me.busy=0; rtKeep(); if(VIEW==='map') render(true); setTimeout(()=>rtDraw(true),60); }
+function rtClear(){ GMRT.forEach(p=>p.setMap(null)); GMRT=[]; if(LMAP&&LMAP.getLayer&&LMAP.getLayer('rt')){ LMAP.removeLayer('rt'); LMAP.removeSource('rt'); } }
+function rtDraw(fit){ rtClear(); if(!RT||!RT.r) return; const ac=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(), ph=innerWidth<900, pad={top:130,bottom:ph?270:200,left:46,right:74}, pts=RT.r.line;
+  if(gOn()){ if(!GM) return; if(RT.from){ MYPOS=RT.from; gmMe(); } const path=RT.r.path||pts.map(g=>({lat:g[0],lng:g[1]})), b=new google.maps.LatLngBounds(); path.forEach(p=>b.extend(p));
+    if(RT.r.path) [['#FFFFFF',9,.9,1],[ac,5,1,2]].forEach(([c,w,o,z])=>GMRT.push(new google.maps.Polyline({path,map:GM,strokeColor:c,strokeWeight:w,strokeOpacity:o,zIndex:z,clickable:false})));
+    else GMRT.push(new google.maps.Polyline({path,map:GM,strokeOpacity:0,clickable:false,icons:[{icon:{path:'M 0,-1 0,1',strokeColor:ac,strokeOpacity:1,scale:3},offset:'0',repeat:'14px'}]}));
+    if(fit) GM.fitBounds(b,pad); return; }
+  if(!LMAP||!pts) return; if(RT.from) lmMe(RT.from); const draw=()=>{ if(!RT||!RT.r||LMAP.getSource('rt')) return; LMAP.addSource('rt',{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:pts.map(g=>[g[1],g[0]])}}}); LMAP.addLayer({id:'rt',type:'line',source:'rt',layout:{'line-cap':'round'},paint:{'line-color':ac,'line-width':4,'line-dasharray':[.4,2]}}); };
+  try{ draw(); }catch(x){ LMAP.once('idle',()=>{ try{ draw(); }catch(y){} }); } if(fit) LMAP.fitBounds(pts.reduce((b,g)=>b.extend([g[1],g[0]]),new maplibregl.LngLatBounds()),{padding:pad,maxZoom:15,duration:700}); }
+function rtEnd(){ RT=null; rtWatch(); rtClear(); rtKeep(); render(true); }
+function rtCard(){ if(RT&&!RT.dir&&!RT.busy&&RT.at===RT.i&&cliN(RT.n[RT.i])) return arrCard(); const t=RT, n=t.n[t.i], c=cliN(n); if(!c){ return ''; } const g=geoN(n), last=t.i>=t.n.length-1, r=t.r, lg=r&&r.legs&&r.legs[t.from?t.i:t.i-1], real=r&&r.path;
+  const dist=lg?fkm(lg.km)+(real?' · '+fmin(lg.min):' in a straight line'):'';
+  const sub=t.busy?'Finding the way…':t.dir?dist||'Allow location to see the way here':dist||'Start here';
+  return `<div class="mapcard rtc"><button class="mcx" data-act="rtEnd" aria-label="End">×</button>
+   <div class="mctop" data-act="mapPick" data-n="${esc(n)}">${AV('c',n,'')}<div class="grow" style="min-width:0"><small class="rtk">${t.dir?'Directions to':`Stop ${t.i+1} of ${t.n.length}`}</small><b>${esc(n)}</b><small>${sub}</small></div></div>
+   ${t.dir?'':`<div class="rtb">${t.n.map((x,i)=>`<i class="${i<t.i?'dn':i===t.i?'on':''}"></i>`).join('')}</div>`}
+   <div class="mcbtn">${real?`<button class="btn s" data-act="rtSteps">Steps</button>`:''}${t.dir?'':`<button class="btn s" data-act="rtList">Stops</button>`}<a class="btn ${t.dir?'p':'s'}" target="_blank" rel="noopener" href="${esc(dirUrl(g))}">${t.dir?'Open in Google Maps':'Navigate'}</a>${t.dir?'':`<button class="btn p" data-act="rtHere">I’m here</button>`}</div></div>`; }
+const MVR={LEFT:-90,RIGHT:90,SLIGHT_LEFT:-45,SLIGHT_RIGHT:45,SHARP_LEFT:-135,SHARP_RIGHT:135};
+function rtSteps(){ const t=RT, r=t&&t.r; if(!r||!r.legs) return; const k=t.dir?0:t.from?t.i:Math.max(0,t.i-1), lg=r.legs[k], to=t.n[t.from?k:k+1]||t.n[t.i]; SHEET={kind:'info'};
+  openSheet('Way to '+esc(to),`<div class="hint" style="margin-top:0">${fkm(lg.km)} · about ${fmin(lg.min)} with the traffic now</div><ol class="rstp">${(lg.steps||[]).map(s=>{ const L_=String(s.t||'Continue').split('\n'), m=String(s.m||''), u=/UTURN/.test(m)?180:MVR[Object.keys(MVR).filter(x=>m.endsWith(x)).sort((a,b)=>b.length-a.length)[0]]||0; return `<li><i style="--r:${u}deg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 10.500 12 4.500l6 6"/></svg></i><div class="grow"><b>${esc(L_[0])}</b>${L_[1]?`<small>${esc(L_.slice(1).join(' '))}</small>`:''}</div><span class="mono">${s.km?fkm(s.km):''}</span></li>`; }).join('')}</ol>`,
+   `<button class="btn s" data-act="closeSheet">Close</button><a class="btn p w" target="_blank" rel="noopener" href="${esc(dirUrl(geoN(to)))}">Open in Google Maps</a>`); }
+function rtList(){ const t=RT; if(!t) return; SHEET={kind:'info'}; const r=t.r, pts=t.n.map(geoN), w=pts.slice(0,-1).slice(0,9).map(g=>g.join(',')).join('|');
+  const url=`https://www.google.com/maps/dir/?api=1&destination=${pts[pts.length-1].join(',')}${w?'&waypoints='+encodeURIComponent(w):''}&travelmode=driving`;
+  openSheet('Your visit',`<div class="hint" style="margin-top:0">${pl(t.n.length,'shop')}${r?' · '+fkm(r.km)+(r.path?' · about '+fmin(r.min)+' of driving':' in straight lines'):''}</div><ol class="rlist rvs">${t.n.map((n,i)=>{ const c=cliN(n), l=r&&r.legs[t.from?i:i-1]; return `<li class="${i<t.i?'dn':i===t.i?'on':''}" data-act="rtAt" data-i="${i}"><span class="rn">${i<t.i?'✓':i+1}</span>${AV('c',n,'')}<div class="grow"><b>${esc(n)}</b><small>${num(c['Overdue'])>0?'overdue '+rs(c['Overdue']):num(c['Balance'])>0?'owes '+rs(c['Balance']):'settled'}</small></div>${l?`<span class="rld">${fkm(l.km)}${l.min?`<br>${fmin(l.min)}`:''}</span>`:''}</li>`; }).join('')}</ol><div class="hint" style="margin-top:14px">Tap a shop to go there next.</div>`,
+   `<button class="btn s" data-act="rpOpen">Edit</button><a class="btn p w" target="_blank" rel="noopener" href="${esc(url)}">All in Google Maps</a>`); }
+/* choosing the shops for a visit */
+function rpGroups(){ const today=new Date(D.today+'T00:00:00').getDay(), on=D.clients.filter(geoOf); return {today:['Collect today',on.filter(c=>{ const p=payDay(c['Shop name']); return num(c['Balance'])>0&&p&&p.d===today; })],over:['Overdue',on.filter(c=>num(c['Overdue'])>0)],owes:['Owes',on.filter(c=>num(c['Balance'])>0)],all:['All',on]}; }
+function rpOpen(){ const g=rpGroups(); if(!g.all[1].length) return toast('Place a shop on the map first'); if(SHEET) SHEET=null;
+  const k=['today','over'].find(x=>g[x][1].length); RP={best:RT&&!RT.dir?!!RT.best:true,s:RT&&!RT.dir?RT.n.slice():k?rpTake(g[k][1]):[]}; rpDraw(); if(!MYPOS) locNow().then(p=>{ if(p&&SHEET&&SHEET.kind==='rplan') rpDraw(); }); }
+const rpTake=a=>a.slice().sort((x,y)=>num(y['Overdue'])-num(x['Overdue'])||num(y['Balance'])-num(x['Balance'])).slice(0,RPMAX).map(c=>c['Shop name']);
+function rpDraw(){ SHEET={kind:'rplan'}; const g=rpGroups(), s=RP.s, same=a=>{ const t=rpTake(a); return t.length===s.length&&t.every(n=>s.includes(n)); }, all=g.all[1].slice().sort((a,b)=>MYPOS?gdist(MYPOS,geoOf(a))-gdist(MYPOS,geoOf(b)):num(b['Overdue'])-num(a['Overdue'])||num(b['Balance'])-num(a['Balance']));
+  openSheet('Plan a visit',`<div class="rpq">${Object.keys(g).map(k=>`<button class="${g[k][1].length&&same(g[k][1])?'on':''}" ${g[k][1].length?'':'disabled'} data-act="rpQ" data-k="${k}">${g[k][0]} <small>${g[k][1].length}</small></button>`).join('')}</div>
+   <div class="ios plain rpl">${all.map(c=>{ const n=c['Shop name'], i=s.indexOf(n); return `<div class="r ${i>=0?'on':''}" data-act="rpT" data-n="${esc(n)}" role="checkbox" aria-checked="${i>=0}"><span class="rpc">${i>=0?(RP.best?ICON.check:i+1):''}</span>${AV('c',n,'')}<div class="t"><b>${esc(n)}</b><small>${[MYPOS?fkm(gdist(MYPOS,geoOf(c)))+' away':c['Area'],num(c['Overdue'])>0?`<span class="bad">overdue ${rs(c['Overdue'])}</span>`:num(c['Balance'])>0?'owes '+rs(c['Balance']):'settled'].filter(Boolean).join(' · ')}</small></div></div>`; }).join('')}</div>
+   <div class="ios plain"><div class="r static"><div class="t"><b>Shortest way</b><small>${RP.best?'The app puts the shops in the best order':'You go in the order you tap them'}</small></div><button class="sw ${RP.best?'on':''}" data-act="rpB" role="switch" aria-checked="${RP.best}" aria-label="Shortest way"><i></i></button></div></div>`,
+   `<button class="btn s" data-act="closeSheet">Cancel</button><button class="btn p w" data-act="rpGo" ${s.length?'':'disabled'}>${s.length?`Show the way to ${pl(s.length,'shop')}`:'Choose shops'}</button>`); }
+/* the buttons and the small print sit just above whatever card is showing */
+function mapFit(){ const v=document.querySelector('.mapv'); if(!v) return; const c=v.querySelector('.mapcard'), h=v.getBoundingClientRect(); if(c) v.style.setProperty('--mcb',Math.max(innerWidth<900?0:150,Math.round(h.height-c.offsetTop+12))+'px'); else v.style.removeProperty('--mcb'); if(!c&&innerWidth<900) v.style.setProperty('--mcb','calc(env(safe-area-inset-bottom) + 96px)'); compSync(); gmLift(); }
+/* Google's logo and terms must stay readable, so they ride just above the bottom bar */
+function gmLift(){ if(!GM) return; const sa=sfB(), ph=innerWidth<900, up=ph?(sa>=20?'13px':'calc(env(safe-area-inset-bottom) + 76px)'):'', sd=ph&&sa>=20?'30px':''; GM._box.querySelectorAll('.gm-style-cc,.gmnoprint,a[href*="maps.google.com/maps?"]').forEach(e=>{ let t=null; for(let p=e;p&&p!==GM._box;p=p.parentElement) if(p.style.position==='absolute'&&p.style.bottom==='0px') t=p; if(t){ t.style.marginBottom=up; t.style.marginLeft=t.style.marginRight=sd; } }); }
+function sfB(){ if(sfB.v==null){ const e=document.createElement('div'); e.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-bottom)'; document.body.appendChild(e); sfB.v=e.offsetHeight; e.remove(); } return sfB.v; }
+/* compass: shows only while the map is turned away from north */
+function mapHead(){ const h=gOn()?(GM&&GM.getHeading()||0):(LMAP?LMAP.getBearing():0); return ((h%360)+540)%360-180; }
+function compSync(){ const b=document.getElementById('mcomp'); if(!b) return; const h=mapHead(); b.classList.toggle('on',Math.abs(h)>.8); b.firstElementChild.style.transform=`rotate(${-h}deg)`; }
+function mapNorth(){ if(!gOn()){ if(LMAP) LMAP.easeTo({bearing:0,duration:500}); return; } if(!GM) return; const h0=mapHead(), t0=performance.now(), st=t=>{ const k=Math.min(1,(t-t0)/500), e=1-Math.pow(1-k,3); GM.moveCamera({heading:h0*(1-e)}); if(k<1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
+/* moving the map slims the bottom bar, like scrolling does; a tap on the map gives it back */
+(function(){ let s=null, n=0; const on=e=>e.target.closest&&e.target.closest('#gmap,#lmap');
+  addEventListener('pointerdown',e=>{ if(!on(e)){ s=null; return; } n=e.isPrimary?1:n+1; if(n>1) gSlim(true); if(e.isPrimary) s=[e.clientX,e.clientY,0]; },true);
+  addEventListener('pointermove',e=>{ if(s&&e.isPrimary&&!s[2]&&Math.hypot(e.clientX-s[0],e.clientY-s[1])>12){ s[2]=1; gSlim(true); } },true);
+  addEventListener('pointerup',e=>{ if(s&&e.isPrimary){ if(!s[2]&&n<2) gSlim(false); s=null; } },true); })();
+Object.assign(ACT,{ mapNorth:()=>mapNorth(), rpOpen:()=>rpOpen(), rtEnd:()=>rtEnd(), rtSteps:()=>rtSteps(), rtList:()=>rtList(),
+  rtTo:e=>rtGo([e.dataset.n],{dir:1}), mapPick:e=>{ MAPSEL=e.dataset.n; render(true); },
+  rtNext:()=>{ if(RT.i>=RT.n.length-1){ rtEnd(); return toast('Visit finished'); } RT.i++; rtKeep(); render(true); mapGo(geoN(RT.n[RT.i]),null); },
+  rtAt:e=>{ RT.i=+e.dataset.i; rtKeep(); closeSheet(); render(true); mapGo(geoN(RT.n[RT.i]),null); },
+  rpQ:e=>{ RP.s=rpTake(rpGroups()[e.dataset.k][1]); rpDraw(); }, rpB:()=>{ RP.best=!RP.best; rpDraw(); },
+  rpT:e=>{ const n=e.dataset.n, i=RP.s.indexOf(n); if(i>=0) RP.s.splice(i,1); else if(RP.s.length>=RPMAX) return toast('Up to '+RPMAX+' shops in one visit'); else RP.s.push(n); rpDraw(); },
+  rpGo:()=>rtGo(RP.s.slice(),{best:RP.best}) });
+Object.assign(ACT,{
+  mapF:e=>{ FS=null; MAPX=0; MAPF=e.dataset.v; MAPSEL=null; if(RT){ RT=null; rtClear(); rtKeep(); } render(true); },
+  mapClose:()=>{ MAPSEL=null; MAPX=0; render(true); },
+  mapShow:e=>{ RT=null; rtClear(); MAPF='all'; MAPSEL=e.dataset.n; MAPPLACE=null; go('map'); },
+  mapList:()=>mapListSheet(),
+  mapPlace:e=>{ MAPPLACE=e.dataset.n; MAPSEL=null; if(SHEET) closeSheet(); if(VIEW!=='map') go('map'); else render(true);
+    setTimeout(()=>{ const c=D.clients.find(x=>x['Shop name']===MAPPLACE); const g=c&&geoOf(c); const M=gOn()?GM:LMAP; if(!M) return; if(MAP3D){ MAP3D=false; map3dSet(false,true); render(true); } if(g) mapGo(g,16); else if(M.getZoom()<14) M.setZoom(14); },150); },
+  map3d:e=>{ if(!(gOn()?GM:LMAP)) return; MAP3D=!MAP3D; e.classList.toggle('on',MAP3D); e.innerHTML=`<b>${MAP3D?'2D':'3D'}</b>`; map3dSet(MAP3D); },
+  mapPlaceCancel:()=>{ MAPPLACE=null; render(true); },
+  mapPlaceSave:async e=>{ const M=gOn()?GM:LMAP; if(!M||!MAPPLACE) return; const c=M.getCenter(), v=x=>+(typeof x==='function'?x.call(c):x).toFixed(5), g=[v(c.lat),v(c.lng)], n=MAPPLACE, k=mediaKey('c',n);
+    MEDIA.geo[k]=g; LS.set('media',JSON.stringify(MEDIA)); MAPPLACE=null; MAPSEL=n; render(true);
+    try{ const m=await call('appSetGeo',k,g[0],g[1]); MEDIA.geo=m.geo||MEDIA.geo; LS.set('media',JSON.stringify(MEDIA)); toast('Pinned '+n); }catch(x){ toast('Could not save: '+(x&&x.message||x)); } },
+  mapMe:()=>{ if(!navigator.geolocation) return toast('Location is not available here'); toast('Finding you…');
+    navigator.geolocation.getCurrentPosition(p=>{ const M=gOn()?GM:LMAP; if(!M) return; const g=[p.coords.latitude,p.coords.longitude]; mapGo(g,Math.max(M.getZoom(),15)); MYPOS=g;
+      if(gOn()) return gmMe(); lmMe(g); },
+      ()=>toast(window.__GATE?'Allow location for Safari in iPhone Settings':'Location is blocked here. Try the home-screen app.'),{enableHighAccuracy:true,timeout:9000}); }
+});
+function lmMe(g){ if(lmMe.dot) lmMe.dot.remove(); const el=document.createElement('div'); el.className='mdot'; lmMe.dot=new maplibregl.Marker({element:el}).setLngLat([g[1],g[0]]).addTo(LMAP); }
+/* ---------- Google Maps ----------
+ * With a key (Settings live in the sheet's App Settings): a full Google map with the shop pictures, one-finger moves, tilt and rotate.
+ * Without one: Google's free embed, which shows one shop at a time and decides its own gestures. */
+ICON.menu='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8h16M4 16h10"/></svg>'; ICON.grid='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'; ICON.rows='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>';
+ICON.layers='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3.500 9 4.800-9 4.800-9-4.800z"/><path d="m3.500 12.500 8.500 4.500 8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg>';
+let GMTR=null, GMRT=[]; /* traffic and the drawn route */
+let GM=null, GMBAD=false, GPINS=[], MYPOS=null, GMDOT=null, GPinC=null;
+function gKey(){ return D&&D.settings?String(D.settings['Google Maps key']||'').trim():''; }
+function gOn(){ return !!MAPG&&!!gKey()&&!GMBAD; }
+window.gm_authFailure=()=>{ GMBAD=true; GM=null; MAPG=''; if(VIEW==='map') render(true); toast('Google did not accept the map key. Check it in the map’s layers button.'); };
+function gmLoad(){ if(gmLoad.p) return gmLoad.p; return gmLoad.p=new Promise((ok,no)=>{ window.__gmok=()=>ok(); const s=document.createElement('script'); s.async=true; s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(gKey())+'&v=weekly&loading=async&callback=__gmok&language=en&region=PK'; s.onerror=()=>{ gmLoad.p=null; s.remove(); no(new Error('Google Maps could not load. Check your internet.')); }; document.head.appendChild(s); }); }
+/* the map is made once and kept, so coming back to it is instant and counts as one load */
+async function gmMount(){ const dark=document.documentElement.dataset.theme==='dark'; let el=document.getElementById('gmap'); if(!el) return;
+  if(GM&&GM._dark!==dark){ GPINS.forEach(p=>p.setMap(null)); GPINS=[]; GMDOT=null; GMTR=null; GMRT=[]; GAR=[]; gmMount.cam={c:GM.getCenter(),z:GM.getZoom(),t:GM.getTilt(),h:GM.getHeading()}; GM._box.remove(); GM=null; }
+  if(!GM){ if(gmMount.busy) return; gmMount.busy=true;
+    try{ await gmLoad(); const {Map:GMap,RenderingType:RT}=await google.maps.importLibrary('maps'); el=document.getElementById('gmap'); if(!el||!gOn()) return;
+      const box=document.createElement('div'); box.className='gmbox'; el.appendChild(box); const pts=D.clients.map(geoOf).filter(Boolean);
+      const c=pts.length?[pts.reduce((a,p)=>a+p[0],0)/pts.length,pts.reduce((a,p)=>a+p[1],0)/pts.length]:LAHORE;
+      const m=new GMap(box,{center:{lat:c[0],lng:c[1]},zoom:12,renderingType:RT.VECTOR,tiltInteractionEnabled:true,headingInteractionEnabled:true,isFractionalZoomEnabled:true,gestureHandling:'greedy',disableDefaultUI:true,keyboardShortcuts:false,clickableIcons:false,colorScheme:dark?'DARK':'LIGHT',mapTypeId:MAPG==='k'?'hybrid':'roadmap',backgroundColor:dark?'#1C1D20':'#F0ECE2'});
+      m._box=box; m._dark=dark; GM=m; const rdy=()=>box.classList.add('rdy'); google.maps.event.addListenerOnce(m,'tilesloaded',rdy); setTimeout(rdy,1500);
+      m.addListener('heading_changed',compSync); m.addListener('idle',()=>{ gmLift(); pinZoom(); }); m.addListener('zoom_changed',pinZoom);
+      m.addListener('click',()=>{ if(window.__mzoom) return; if(MAPSEL&&!MAPPLACE){ MAPSEL=null; render(true); } });
+      const cam=gmMount.cam; gmMount.cam=null; if(cam) m.moveCamera({center:cam.c,zoom:cam.z,tilt:cam.t||0,heading:cam.h||0}); else if(!MAPSEL&&!MAPPLACE&&pts.length>1){ const b=new google.maps.LatLngBounds(); pts.forEach(p=>b.extend({lat:p[0],lng:p[1]})); m.fitBounds(b,{top:130,bottom:200,left:46,right:70}); }
+    }catch(x){ GMBAD=true; MAPG=''; toast(String(x&&x.message||x)); setTimeout(()=>{ GMBAD=false; },60000); if(VIEW==='map') render(true); return; }finally{ gmMount.busy=false; } }
+  else if(GM._box.parentNode!==el) el.appendChild(GM._box);
+  gmTraffic(); gmPins(); areaDraw(); rtBack(); const s=MAPSEL&&!MAPPLACE&&D.clients.find(x=>x['Shop name']===MAPSEL), g=s&&geoOf(s); if(g&&gmMount.sel!==MAPSEL) mapGo(g,Math.max(GM.getZoom(),14)); gmMount.sel=MAPSEL; }
+function gmPin(el,g){ if(!GPinC) GPinC=class extends google.maps.OverlayView{ constructor(e,p){ super(); this.e=e; this.p=new google.maps.LatLng(p[0],p[1]); e.style.position='absolute'; }
+    onAdd(){ this.getPanes().overlayMouseTarget.appendChild(this.e); } onRemove(){ this.e.remove(); }
+    draw(){ const q=this.getProjection().fromLatLngToDivPixel(this.p); if(q){ this.e.style.left=q.x+'px'; this.e.style.top=q.y+'px'; } } };
+  const o=new GPinC(el,g); o.setMap(GM); return o; }
+function gmPins(){ if(!GM) return; GPINS.forEach(p=>p.setMap(null)); GPINS=pinSet().map(([e,g,a])=>{ e.classList.add(a?'gc':'gp'); return gmPin(e,g); }); pinZoom(); }
+function gmTraffic(){ if(!GM) return; if(UIP.traf&&!GMTR) GMTR=new google.maps.TrafficLayer(); if(GMTR) GMTR.setMap(UIP.traf?GM:null); }
+/* coming back to the map: today's visit carries on where it was, and its line is drawn again if the map was rebuilt */
+function rtBack(){ if(!RT&&!rtBack.done){ rtBack.done=1; let s=null; try{ s=JSON.parse(LS.get('route','')||'null'); }catch(e){} if(s&&s.d===D.today&&!MAPSEL&&!MAPPLACE){ const n=s.n.filter(geoN); if(n.length&&n.length===s.n.length) return rtGo(n,{i:Math.min(s.i,n.length-1),from:s.from}); } }
+  if(RT&&RT.r&&!RT.busy&&!GMRT.length&&!(LMAP&&LMAP.getLayer&&LMAP.getLayer('rt'))) rtDraw(false); }
+/* the real drive along the roads, with its distance and time */
+async function gmRoute(from,stops,best){ const {Route}=await google.maps.importLibrary('routes'); const ll=g=>({lat:g[0],lng:g[1]}), a=from?stops:stops.slice(1);
+  const q={origin:ll(from||stops[0]),destination:ll(a[a.length-1]),intermediates:a.slice(0,-1).map(g=>({location:ll(g)})),travelMode:'DRIVING',routingPreference:'TRAFFIC_AWARE',fields:['path','distanceMeters','durationMillis','legs']};
+  let r=null; if(best&&from&&q.intermediates.length>1) try{ r=await Route.computeRoutes(Object.assign({},q,{optimizeWaypointOrder:true,fields:q.fields.concat('optimizedIntermediateWaypointIndices')})); }catch(e){ console.warn(e); } const opt=r&&r.routes&&r.routes[0]; if(!opt) r=await Route.computeRoutes(q);
+  const x=r.routes&&r.routes[0]; if(!x) throw new Error('no route'); const oi=opt&&x.optimizedIntermediateWaypointIndices;
+  return {ord:oi&&oi.length===q.intermediates.length&&oi.every(i=>i>=0)?[...oi,stops.length-1]:null,path:x.path,km:x.distanceMeters/1000,min:x.durationMillis/60000,legs:x.legs.map(l=>({km:l.distanceMeters/1000,min:l.durationMillis/60000,steps:(l.steps||[]).map(s=>({t:s.instructions,m:s.maneuver,km:(s.distanceMeters||0)/1000}))}))}; }
+async function gmFind(q){ const {Place}=await google.maps.importLibrary('places'); const r=await Place.searchByText({textQuery:q,fields:['displayName','formattedAddress','location'],locationBias:{center:{lat:LAHORE[0],lng:LAHORE[1]},radius:30000},maxResultCount:5,language:'en',region:'pk'}); return r.places||[]; }
+let GFR=[];
+document.addEventListener('submit',async e=>{ if(e.target.id!=='gmQ') return; e.preventDefault(); const i=e.target.querySelector('input'), q=i.value.trim(), o=$('#gmR'); if(!q||!o) return; i.blur(); o.innerHTML='<small>Searching…</small>';
+  try{ GFR=await gmFind(q); const n=$('#gmR'); if(n) n.innerHTML=GFR.length?GFR.map((p,k)=>`<button data-act="gmPick" data-i="${k}"><b>${esc(p.displayName)}</b><small>${esc(p.formattedAddress||'')}</small></button>`).join(''):'<small>Nothing found. Try the market or street name.</small>'; }catch(x){ console.warn(x); const n=$('#gmR'); if(n) n.innerHTML='<small>Search is not available right now. Move the map instead.</small>'; } });
+Object.assign(ACT,{ gmPick:e=>{ const p=GFR[+e.dataset.i], c=p&&p.location; if(!c) return; mapGo([c.lat(),c.lng()],17); $('#gmR').innerHTML=''; }, gmTraf:e=>{ UIP.traf=UIP.traf?0:1; e.classList.toggle('on',!!UIP.traf); saveUI(); gmTraffic(); } });
+function gmMe(){ if(GMDOT) GMDOT.setMap(null); const e=document.createElement('div'); e.className='mdot gd'; GMDOT=gmPin(e,MYPOS); }
+function map3dSet(on,now){ if(!gOn()){ if(!LMAP) return; const o=on?{pitch:58,bearing:-18,zoom:Math.max(LMAP.getZoom(),14.6)}:{pitch:0,bearing:0}; return now?LMAP.jumpTo(o):LMAP.easeTo(Object.assign(o,{duration:on?900:700})); }
+  if(!GM) return; const a={t:GM.getTilt()||0,h:GM.getHeading()||0,z:GM.getZoom()}, h0=a.h>180?a.h-360:a.h, b=on?{t:60,h:-18,z:Math.max(a.z,16.5)}:{t:0,h:0,z:a.z}, t0=performance.now(), D_=now?1:800, c=GM.getCenter();
+  const step=t=>{ const k=Math.min(1,(t-t0)/D_), e=1-Math.pow(1-k,3); GM.moveCamera({center:c,tilt:a.t+(b.t-a.t)*e,heading:h0+(b.h-h0)*e,zoom:a.z+(b.z-a.z)*e}); if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+/* get Google's code ready in the background, so the first opening is quick; only opening the map counts as a load */
+setTimeout(()=>{ if(gKey()) gmLoad().catch(()=>{}); },5000);
+/* little drawings of each map, so the choice is made by eye */
+const MLP={m:`<svg viewBox="0 0 150 92" preserveAspectRatio="xMidYMid slice"><path fill="#EFEDE6" d="M0 0h150v92H0z"/><path fill="#CFE6C6" d="M0 0h44v30q-22 10-44 4zM104 58h46v34h-40z"/><path d="M-4 74q50-16 78-40T154 6" stroke="#A9D3E8" stroke-width="11" fill="none"/><path d="M-4 48h158M52-4v100M112-4v100M-4 22h60M52 72h102" stroke="#fff" stroke-width="5" fill="none"/><path d="M-4 90 154 34" stroke="#F8C96A" stroke-width="6" fill="none"/><path d="M82 26a9 9 0 0 1 9 9c0 7-9 15-9 15s-9-8-9-15a9 9 0 0 1 9-9z" fill="#A8452C"/><circle cx="82" cy="35" r="3.400" fill="#fff"/></svg>`,
+ k:`<svg viewBox="0 0 150 92" preserveAspectRatio="xMidYMid slice"><path fill="#4C5B3E" d="M0 0h150v92H0z"/><path fill="#5F7047" d="M0 0h50v40H0zM100 50h50v42h-50z"/><path fill="#75684D" d="M56 0h40v42H56zM0 50h46v42H0z"/>${[[60,6],[74,6],[60,20],[78,22],[6,56],[22,56],[8,72],[28,74],[58,56],[76,58],[62,74],[106,8],[122,10],[108,26],[128,28]].map((p,i)=>`<path d="M${p[0]} ${p[1]}h11v9h-11z" fill="${['#B9AE98','#9C8C75','#C9BFAC','#A5654B'][i%4]}"/><path d="M${p[0]+11} ${p[1]+2}v9h-9l-2-2h9V${p[1]}z" fill="#1F2619" opacity=".45"/>`).join('')}<path d="M-4 46h158M52-4v100M100-4v100" stroke="#8D8A82" stroke-width="4" fill="none"/><path d="M-4 86q54 4 84-18t74-60" stroke="#2F4F5A" stroke-width="9" fill="none"/></svg>`,
+ '':`<svg viewBox="0 0 150 92" preserveAspectRatio="xMidYMid slice"><path fill="#F5F2EA" d="M0 0h150v92H0z"/><path fill="#D9E5CC" d="M0 60h50v32H0zM110 0h40v30h-40z"/><path d="M-4 40h158M60-4v100M112-4v100" stroke="#fff" stroke-width="5"/><path d="M-4 84 154 10" stroke="#F5CE8E" stroke-width="6"/><circle cx="82" cy="42" r="10" fill="#A8452C" stroke="#fff" stroke-width="2.500"/></svg>`};
+/* ---------- the map with one finger: double tap, keep the second tap down and slide to zoom ---------- */
+(function(){ let last=0,lx=0,ly=0,dt=0,dx=0,dy=0,z=null,raf=0,mute=0;
+  const on=e=>GM&&MAPG&&VIEW==='map'&&e.target.closest&&e.target.closest('.gmbox')&&!e.target.closest('.gp,.gc,.gd,a,button');
+  const kill=e=>{ e.stopImmediatePropagation(); if(e.cancelable) e.preventDefault(); }, MP=a=>{ const s=Math.sin(a*Math.PI/180); return 128-256*Math.log((1+s)/(1-s))/(4*Math.PI); }, IM=y=>(2*Math.atan(Math.exp((128-y)*2*Math.PI/256))-Math.PI/2)*180/Math.PI;
+  const start=e=>{ const b=GM._box.getBoundingClientRect(), c=GM.getCenter(), z0=GM.getZoom(), h=(GM.getHeading()||0)*Math.PI/180, ox=e.clientX-b.left-b.width/2, oy=e.clientY-b.top-b.height/2, wx=ox*Math.cos(h)-oy*Math.sin(h), wy=ox*Math.sin(h)+oy*Math.cos(h), k=Math.pow(2,z0);
+    z={id:e.pointerId,y:e.clientY,x:e.clientX,z0,zn:z0,wx,wy,fx:(c.lng()+180)/360*256+wx/k,fy:MP(c.lat())+wy/k,mv:0}; window.__mzoom=1; };
+  const put=v=>{ if(!z||!GM) return; v=Math.max(4,Math.min(21,v)); const k=Math.pow(2,v); GM.moveCamera({zoom:v,center:{lat:IM(z.fy-z.wy/k),lng:(z.fx-z.wx/k)/256*360-180}}); };
+  const stop=q=>{ mute=Date.now()+450; const Z=z; setTimeout(()=>{ if(!z) window.__mzoom=0; },500); if(q||Z.mv){ z=null; return; } /* a plain double tap goes one step closer */ const t0=performance.now(), step=t=>{ if(z!==Z) return; const k=Math.min(1,(t-t0)/260); put(Z.z0+(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); else z=null; }; requestAnimationFrame(step); };
+  addEventListener('pointerdown',e=>{ if(z&&z.id!==e.pointerId){ kill(e); return; } if(e.pointerType==='mouse'||!e.isPrimary||!on(e)){ last=0; return; } const n=Date.now(); if(n-last<320&&Math.hypot(e.clientX-lx,e.clientY-ly)<44){ last=0; start(e); kill(e); return; } dt=n; dx=e.clientX; dy=e.clientY; },{capture:true,passive:false});
+  addEventListener('pointermove',e=>{ if(!z) return; kill(e); if(e.pointerId!==z.id) return; const d=z.y-e.clientY; if(!z.mv&&Math.abs(d)<5) return; z.mv=1; z.zn=z.z0+(UIP.mzd==='down'?-d:d)/105; if(!raf) raf=requestAnimationFrame(()=>{ raf=0; if(z) put(z.zn); }); },{capture:true,passive:false});
+  addEventListener('pointerup',e=>{ if(z){ kill(e); if(e.pointerId===z.id) stop(); return; } const n=Date.now(); last=0; if(dt&&n-dt<260&&Math.hypot(e.clientX-dx,e.clientY-dy)<12&&on(e)){ last=n; lx=e.clientX; ly=e.clientY; } dt=0; },{capture:true,passive:false});
+  addEventListener('pointercancel',e=>{ if(z){ kill(e); stop(1); } last=0; dt=0; },{capture:true,passive:false});
+  ['touchstart','touchmove','touchend','touchcancel','mousedown','mousemove','mouseup','click','dblclick'].forEach(k=>addEventListener(k,e=>{ if((z||Date.now()<mute&&!/^touchstart|^mousedown/.test(k))&&e.target.closest&&e.target.closest('.gmbox')) kill(e); },{capture:true,passive:false})); })();
+ACT.mZd=e=>{ UIP.mzd=e.dataset.v; saveUI(); e.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e)); };
+function mapLay(){ SHEET={kind:'info'}; const k=gKey(), cur=MAPG||'', sw=(on,act,l,s)=>`<div class="r static"><div class="t"><b>${l}</b>${s?`<small>${s}</small>`:''}</div><button class="sw ${on?'on':''}" data-act="${act}" role="switch" aria-checked="${!!on}" aria-label="${l}"><i></i></button></div>`;
+  /* our own map is only offered while Google is not connected; it also steps in by itself if Google does not answer */
+  openSheet('Choose map',`<div class="mly">${(k?[['m','Map'],['k','Satellite']]:[['','Aabroo'],['m','Google'],['k','Satellite']]).map(x=>`<button class="${cur===x[0]?'on':''}" data-act="mapSet" data-v="${x[0]}"><i>${MLP[x[0]]}</i><b>${x[1]}</b></button>`).join('')}</div>
+   <div class="ios plain">${gOn()?sw(UIP.traf,'gmTraf','Live traffic'):''}${sw(UIP.mfade!==0,'mFade','Fade by last visit','Paler after 2 weeks, palest after a month')}<div class="r static"><div class="t"><b>Shade areas</b></div><div class="seg mseg2">${[['','Off'],['owed','Owed'],['sold','Sold']].map(x=>`<button class="${(UIP.marea||'')===x[0]?'on':''}" data-act="mArea" data-v="${x[0]}">${x[1]}</button>`).join('')}</div></div>${gOn()?`<div class="r static"><div class="t"><b>One finger zoom</b><small>Double tap, hold, slide this way to get closer</small></div><div class="seg mseg2">${[['up','Up'],['down','Down']].map(x=>`<button class="${(UIP.mzd||'up')===x[0]?'on':''}" data-act="mZd" data-v="${x[0]}">${x[1]}</button>`).join('')}</div></div>`:''}</div>${ROLEU()?'':`<div class="ios plain"><div class="r" data-act="gKeyS"><div class="t"><b>${k?'Google Maps key':'Connect Google Maps'}</b><small>${k?'Connected':'Adds search, routes, traffic and 3D'}</small></div><span class="chev">›</span></div></div>`}`,`<button class="btn s w" data-act="closeSheet">Done</button>`); }
+function gKeySheet(){ SHEET={kind:'info'}; const k=gKey(); openSheet('Google Maps key',`<div class="hint" style="margin-top:0">Google gives each app a key. Do this once, on your laptop.</div>
+   <ol class="gsteps"><li><b>To try it free, with no card:</b> open <a target="_blank" rel="noopener" href="https://developers.google.com/maps/documentation/javascript/demo-key">Google’s demo key page</a>, sign in, and press Get a Demo Key. It is meant for testing and stops at 100 map openings a day.</li><li><b>To keep it for good:</b> in <a target="_blank" rel="noopener" href="https://console.cloud.google.com/google/maps-apis/credentials">Google Cloud</a>, add billing, turn on Maps JavaScript API and create a key. The first 10,000 map openings each month are free.</li><li>Under Website restrictions, allow only <code>https://aabroorice.github.io/*</code> and <code>https://*.googleusercontent.com/*</code>.</li><li>Paste the key here.</li></ol>
+   ${fld('Key',`<input class="in" id="gKeyIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Starts with AIza" value="${esc(k)}">`)}`,`${k?'<button class="btn s" data-act="gKeyOff">Disconnect</button>':'<button class="btn s" data-act="closeSheet">Cancel</button>'}<button class="btn p w" data-act="gKeySave">Save key</button>`); }
+async function gKeySave(btn,v){ if(v&&!/^AIza[\w-]{30,45}$/.test(v)) return toast('That does not look like a Google key. It starts with AIza.'); await busy(btn,async()=>{ await call('appSaveSettings',{'Google Maps key':v},null); D.settings['Google Maps key']=v; if(window.google&&window.google.maps){ /* Google reads the key once per start */ UIP.map=v?'m':''; saveUI(); closeSheet(); toast(v?'Saved. Close and open the app to use the new key.':'Disconnected'); if(!v){ MAPG=''; render(true); } return; } GMBAD=false; MAPG=v?'m':''; UIP.map=MAPG; saveUI(); closeSheet(); toast(v?'Google Maps connected':'Disconnected'); render(true); }); }
+/* no key: our own map shows at once underneath while Google's page loads on top */
+function mapGoogle(){ const cs=D.clients.filter(geoOf), c=cs.find(x=>x['Shop name']===MAPSEL)||cs[0], g=c?geoOf(c):LAHORE; if(c) MAPSEL=c['Shop name']; setTimeout(mapMount,0);
+  return `<div class="mapv mapgv"><div id="lmap"></div><iframe class="gmf" title="Google Maps" onload="this.classList.add('rdy')" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${g[0]},${g[1]}&z=${c?16:12}&t=${MAPG==='k'?'h':'m'}&hl=en&output=embed"></iframe>
+   <div class="mapbar">${back('more','Business')}<div class="mapchips"><button data-act="mapSet" data-v="">Aabroo map</button><button class="${MAPG==='m'?'on':''}" data-act="mapSet" data-v="m">Google</button><button class="${MAPG==='k'?'on':''}" data-act="mapSet" data-v="k">Satellite</button></div></div>
+   <div class="gmshops">${ROLEU()?'':`<button class="gmcn" data-act="gKeyS">${ICON.pin}<span>See all your shops</span></button>`}${cs.map(x=>`<button class="${x===c?'on':''}" data-act="mapGS" data-n="${esc(x['Shop name'])}">${AV('c',x['Shop name'])}<span>${esc(x['Shop name'])}</span></button>`).join('')}</div></div>`; }
+/* ===================== round 26: the map does more ===================== */
+/* when did somebody last go to a shop: a visit marked on the map, a delivery, or a collection */
+function lastVisit(c){ const n=c['Shop name'], d=[shDates('vis')[c['Client ID']]]; D.collections.forEach(x=>{ if(x['Client']===n) d.push(String(x['Date']||'').slice(0,10)); }); D.orders.forEach(o=>{ if(o['Client']===n&&o['Status']==='Delivered') d.push(String(o['Delivered on']||'').slice(0,10)); }); return d.filter(x=>x&&x<=D.today).sort().pop()||''; }
+const agoD=d=>{ const n=days(D.today,d); return n<=0?'today':n===1?'yesterday':n+' days ago'; };
+function visMark(n){ const c=cliN(n); if(!c) return; shMark('vis',c['Client ID']); }
+/* today's round: whoever is overdue, usually pays today, or has reached their collection date */
+function roundPick(){ const g=rpGroups(), s=new Set(), out=[]; [g.over[1],g.today[1],g.owes[1].filter(c=>c['Next collection']&&c['Next collection']<=D.today)].forEach(a=>a.forEach(c=>{ if(!s.has(c)&&shDates('vis')[c['Client ID']]!==D.today&&!D.collections.some(x=>x['Client']===c['Shop name']&&x['Date']===D.today)){ s.add(c); out.push(c); } })); return out; }
+function roundGo(){ const a=roundPick(); if(!a.length) return toast('Nobody to visit today. Enjoy the quiet.'); rtGo(rpTake(a),{best:1}); }
+/* ---- pins: pictures only from far away, amounts close up, one bubble when shops truly sit on top of each other ---- */
+function mapZ(){ return gOn()?(GM?GM.getZoom():12):LMAP?LMAP.getZoom()+1:12; }
+function pinPx(g,z){ const w=256*Math.pow(2,z), s=Math.sin(g[0]*Math.PI/180); return [(g[1]+180)/360*w,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*w]; }
+function pinGroups(list){ const z=mapZ(), T=innerWidth<900?16:12, gs=[]; list.forEach(c=>{ const p=pinPx(geoOf(c),z), lone=RT||MAPSEL===c['Shop name']||z>=17; const g=!lone&&gs.find(x=>!x.lone&&Math.hypot(x.p[0]-p[0],x.p[1]-p[1])<T); if(g){ g.c.push(c); const n=g.c.length; g.p=[g.p[0]+(p[0]-g.p[0])/n,g.p[1]+(p[1]-g.p[1])/n]; } else gs.push({p,c:[c],lone}); }); return gs; }
+const grpKey=gs=>gs.filter(g=>g.c.length>1).map(g=>g.c.map(c=>c['Client ID']).join('+')).join('|');
+function grpEl(a){ const ov=a.some(c=>num(c['Overdue'])>0), d=document.createElement('div'); d.className='mpinw'; d.style.zIndex=2; d.style.cursor='pointer'; d.innerHTML=`<div class="mpin mgrp ${ov?'ov':''}"><span class="mgs">${a.slice(0,3).map(c=>AV('c',c['Shop name'],'')).join('')}</span><b>${a.length}</b><span class="mtag">${rsk(a.reduce((t,c)=>t+num(c['Balance']),0))}</span></div>`;
+  d.addEventListener('click',e=>{ e.stopPropagation(); mapFitTo(a.map(geoOf)); }); return d; }
+function mapFitTo(gs,t){ t=t||0; const dv=gOn()?GM&&GM.getDiv():LMAP&&LMAP.getContainer(); if(!dv||!dv.offsetHeight){ if(t<40&&VIEW==='map') setTimeout(()=>mapFitTo(gs,t+1),50); return; } const same=gs.every(g=>gdist(g,gs[0])<.03); if(same) return mapGo(gs[0],gOn()?18:17); const pad={top:150,bottom:innerWidth<900?230:120,left:60,right:80}; if(gOn()){ const b=new google.maps.LatLngBounds(); gs.forEach(g=>b.extend({lat:g[0],lng:g[1]})); GM.fitBounds(b,pad); } else LMAP.fitBounds(gs.reduce((b,g)=>b.extend([g[1],g[0]]),new maplibregl.LngLatBounds()),{padding:pad,maxZoom:16,duration:600}); }
+/* what stands on the map now, as [element, place, anchor] */
+let PSIG='';
+function pinSet(){ const list=pinClients().filter(c=>geoOf(c)&&c['Shop name']!==MAPPLACE), gs=pinGroups(list); PSIG=grpKey(gs); const out=gs.map(g=>g.c.length>1?[grpEl(g.c),(a=>[a.reduce((t,x)=>t+x[0],0)/a.length,a.reduce((t,x)=>t+x[1],0)/a.length])(g.c.map(geoOf))]:[mapPinEl(g.c[0]),geoOf(g.c[0])]);
+  areaList().forEach(a=>{ const e=document.createElement('div'); e.className='mpinw mar'; e.innerHTML=`<b>${esc(a.n)}</b><small>${rs(a.v)}</small>`; e.style.pointerEvents='none'; out.push([e,a.top,'c']); });
+  if(FS) FS.r.forEach((p,i)=>{ const e=document.createElement('div'); e.className='mpinw'; e.style.cursor='pointer'; e.style.zIndex=FS.sel===i?4:2; e.innerHTML=`<div class="mfnd ${FS.sel===i?'sel':''}">${ICON.client}</div>`; e.addEventListener('click',ev=>{ ev.stopPropagation(); fsPick(i); }); out.push([e,[p.location.lat(),p.location.lng()]]); });
+  return out; }
+function pinZoom(){ const v=document.querySelector('.mapv'); if(!v) return; v.classList.toggle('zlow',mapZ()<13.4); clearTimeout(pinZoom.t); pinZoom.t=setTimeout(()=>{ if(VIEW!=='map'||!(gOn()?GM:LMAP)||MAPPLACE) return; if(grpKey(pinGroups(pinClients().filter(c=>geoOf(c))))!==PSIG) mapPins(); },120); }
+/* ---- areas shaded by what they owe, or what they bought this month ---- */
+let GAR=[];
+function areaList(){ const m=UIP.marea; if(!m||RT||MAPPLACE) return []; const by={}; D.clients.forEach(c=>{ const g=geoOf(c), a=String(c['Area']||'').trim(); if(!g||!a) return; const v=m==='sold'?D.orders.filter(o=>o['Client']===c['Shop name']&&o['Status']!=='Cancelled'&&inMonth(o['Order date'])).reduce((t,o)=>t+num(o['Invoice total']),0):num(c['Balance']); const x=by[a]=by[a]||{n:a,v:0,g:[]}; x.v+=v; x.g.push(g); });
+  const L_=Object.values(by), mx=Math.max(1,...L_.map(x=>x.v)); L_.forEach(x=>{ x.c=[x.g.reduce((t,g)=>t+g[0],0)/x.g.length,x.g.reduce((t,g)=>t+g[1],0)/x.g.length]; x.r=Math.max(.45,...x.g.map(g=>gdist(g,x.c)+.35)); x.k=x.v/mx; x.top=[x.c[0]-x.r/111.3,x.c[1]]; }); return L_; }
+function areaDraw(){ GAR.forEach(c=>c.setMap(null)); GAR=[]; if(LMAP&&LMAP.getLayer){ try{ if(LMAP.getLayer('ar')){ LMAP.removeLayer('ar'); LMAP.removeLayer('arl'); LMAP.removeSource('ar'); } }catch(e){} } const L_=areaList(); if(!L_.length) return; const col=UIP.marea==='sold'?'#2E7D4F':'#C2412A';
+  if(gOn()){ if(!GM) return; L_.forEach(a=>GAR.push(new google.maps.Circle({map:GM,center:{lat:a.c[0],lng:a.c[1]},radius:a.r*1000,fillColor:col,fillOpacity:.07+.27*a.k,strokeColor:col,strokeOpacity:.5,strokeWeight:1,clickable:false}))); return; }
+  if(!LMAP) return; const ring=a=>[...Array(49)].map((_,i)=>{ const t=i/48*2*Math.PI; return [a.c[1]+a.r/(111.3*Math.cos(a.c[0]*Math.PI/180))*Math.cos(t),a.c[0]+a.r/111.3*Math.sin(t)]; });
+  const go=()=>{ if(LMAP.getSource('ar')||!UIP.marea) return; LMAP.addSource('ar',{type:'geojson',data:{type:'FeatureCollection',features:L_.map(a=>({type:'Feature',properties:{o:.07+.27*a.k},geometry:{type:'Polygon',coordinates:[ring(a)]}}))}}); LMAP.addLayer({id:'ar',type:'fill',source:'ar',paint:{'fill-color':col,'fill-opacity':['get','o']}}); LMAP.addLayer({id:'arl',type:'line',source:'ar',paint:{'line-color':col,'line-opacity':.45,'line-width':1}}); }; try{ go(); }catch(x){ LMAP.once('idle',()=>{ try{ go(); }catch(y){} }); } }
+/* ---- shops on Google: found by kind, or by typing a name. One sheet that slides between small, half and full ---- */
+let FS=null, MSO=false;
+const FSQ=['Kiryana store','Rice shop','Wholesale grocery','Supermarket','Restaurant'];
+const fsAt=p=>[p.location.lat(),p.location.lng()], fsAddr=p=>String(p.formattedAddress||'').replace(/^[A-Z0-9]{4}\+\w+,?\s*/,'').replace(/,\s*(Lahore|Punjab|Pakistan|\d{5}).*$/,'');
+async function fsRun(q,typed){ const h=FS?Math.max(1,FS.h):1, me=FS={q,typed,r:[],busy:1,sel:-1,h,nw:!FS}; MAPSEL=null; MAPX=0; MSO=false; render(true); me.nw=0;
+  try{ const c=GM.getCenter(), at=[c.lat(),c.lng()], {Place}=await google.maps.importLibrary('places'); const x=await Place.searchByText({textQuery:q,fields:['displayName','formattedAddress','location'],locationBias:{center:{lat:at[0],lng:at[1]},radius:typed?20000:2500},maxResultCount:typed?8:15,language:'en',region:'pk'}); if(FS!==me) return;
+    const mine=D.clients.map(geoOf).filter(Boolean); me.r=(x.places||[]).filter(p=>p.location&&(typed||!mine.some(g=>gdist(g,fsAt(p))<.04))); me.r.forEach(p=>{ p._d=gdist(at,fsAt(p)); }); if(!typed) me.r.sort((a,b)=>a._d-b._d); }catch(x){ console.warn(x); me.err=1; }
+  if(FS!==me) return; me.busy=0; if(VIEW!=='map') return; if(typed&&me.r.length===1) return fsPick(0); render(true); if(me.r.length) mapFitTo(me.r.slice(0,8).map(fsAt)); }
+function fsPick(i){ FS.sel=i; if(i>=0&&FS.h<1) FS.h=1; render(true); const p=FS.r[i]; if(!p) return; mapGo(fsAt(p),Math.max(mapZ(),16)); fsMore(p); }
+/* what Google knows about one shop. Asked once, only for a shop that was opened; whatever is refused is simply left out */
+async function fsMore(p){ if(p._m) return; p._m={busy:1}; const m=p._m, ask=f=>p.fetchFields({fields:f});
+  try{ await ask(['photos','primaryTypeDisplayName','rating','userRatingCount','regularOpeningHours','utcOffsetMinutes','businessStatus','nationalPhoneNumber','editorialSummary']); }catch(x){ console.warn(x); try{ await ask(['photos','primaryTypeDisplayName']); }catch(y){ m.err=1; } }
+  try{ m.ph=(p.photos||[]).slice(0,4).map(f=>({u:f.getURI({maxWidth:640,maxHeight:480}),by:((f.authorAttributions||[])[0]||{}).displayName||''})); }catch(x){ m.ph=[]; }
+  try{ if(p.businessStatus==='CLOSED_PERMANENTLY') m.shut=1; else m.open=fsOpenNow(p); }catch(x){}
+  /* the free key gives no photo files, but Google's own small card may show them; tapping it opens all of them */
+  if(!m.err&&!m.ph.length&&p.id) try{ await google.maps.importLibrary('places'); m.ui=!!customElements.get('gmp-place-details-compact'); }catch(x){}
+  m.busy=0; if(FS&&FS.r[FS.sel]===p&&VIEW==='map'){ const b=document.querySelector('.fsd'); if(b) b.outerHTML=fsDetail(p); } }
+function fsOpenNow(p){ const P=p.regularOpeningHours&&p.regularOpeningHours.periods; if(!P||!P.length) return; const t=new Date(Date.now()+(p.utcOffsetMinutes==null?300:p.utcOffsetMinutes)*6e4), now=t.getUTCDay()*1440+t.getUTCHours()*60+t.getUTCMinutes(), at=x=>x.day*1440+x.hour*60+x.minute;
+  return P.some(z=>{ if(!z.close) return true; const a=at(z.open); let b=at(z.close); if(b<=a) b+=10080; return (now>=a&&now<b)||(now+10080>=a&&now+10080<b); }); }
+const fsUi=p=>`<div class="fsg"><gmp-place-details-compact orientation="vertical" truncation-preferred><gmp-place-details-place-request place="${esc(p.id)}"></gmp-place-details-place-request><gmp-place-content-config><gmp-place-media lightbox-preferred></gmp-place-media></gmp-place-content-config></gmp-place-details-compact></div>`;
+function fsDetail(p){ const m=p._m||{busy:1}, w=p.regularOpeningHours&&p.regularOpeningHours.weekdayDescriptions, td=w&&w[(new Date(D.today+'T00:00:00').getDay()+6)%7], ph=String(p.nationalPhoneNumber||''), i=FS.sel;
+  const pic=m.busy?'<div class="fsp"><i class="sk"></i><i class="sk"></i></div>':m.ph&&m.ph.length?`<div class="fsp">${m.ph.map(f=>`<figure><img src="${esc(f.u)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${f.by?`<figcaption>${esc(f.by)}</figcaption>`:''}</figure>`).join('')}</div>`:m.ui?fsUi(p):'';
+  const st=m.shut?'<b class="bad">Closed for good</b>':m.open===true?'<b class="okc">Open now</b>':m.open===false?'<b class="bad">Closed now</b>':'';
+  return `<div class="fsd">${pic}<div class="fsn"><small>${[p.primaryTypeDisplayName&&esc(p.primaryTypeDisplayName),p.rating?`★ ${p.rating.toFixed(1)}${p.userRatingCount?' ('+p.userRatingCount+')':''}`:'',st].filter(Boolean).join(' · ')||(m.busy?'Looking it up…':fkm(p._d)+' away')}</small>${p.editorialSummary?`<p>${esc(p.editorialSummary)}</p>`:''}</div>
+   <div class="fsi"><div>${ICON.pin}<span>${esc(fsAddr(p)||'No address given')}</span></div>${td?`<div>${ICON.clock||ICON.check}<span>${esc(td)}</span></div>`:''}${ph?`<a href="tel:${esc(ph.replace(/[^\d+]/g,''))}">${ICON.phone}<span>${esc(ph)}</span></a>`:''}</div>
+   <div class="mcbtn"><button class="btn p" data-act="fsSave" data-i="${i}">Save as a draft</button><a class="btn s" target="_blank" rel="noopener" href="${esc(dirUrl(fsAt(p)))}">Directions</a></div></div>`; }
+function fsCard(){ const s=FS.r[FS.sel], n=FS.r.length;
+  return `<div class="mapcard fsc ${FS.nw?'nw':''}" data-h="${FS.h}"><button class="mch" data-act="fsH" aria-label="Resize"></button><div class="fst">${s?`<button class="fsb" data-act="fsAll" aria-label="Back to the list">‹</button>`:''}<div class="grow"><b>${s?esc(s.displayName):FS.typed?esc(FS.q):'Find shops'}</b><small>${s?fkm(s._d)+' from the middle of the map':FS.busy?'Searching…':FS.err?'Not available right now':n?pl(n,FS.typed?'place':'shop')+' found':'None found here'}</small></div><button class="fsx" data-act="fsOff" aria-label="Close">×</button></div>
+   ${s?`<div class="fsl">${fsDetail(s)}</div>`:`${FS.typed?'':`<div class="fsq">${FSQ.map(q=>`<button class="${FS.q===q?'on':''}" data-act="fsQ" data-v="${q}">${q}</button>`).join('')}</div>`}<div class="fsl">${FS.busy?[1,2,3].map(()=>'<div class="fsr"><i class="sk"></i></div>').join(''):n?FS.r.map((p,i)=>`<div class="fsr" data-act="fsAt" data-i="${i}"><i class="fsk">${i+1}</i><div class="grow"><b>${esc(p.displayName)}</b><small>${esc(fsAddr(p))}</small></div><em>${fkm(p._d)}</em></div>`).join(''):`<small class="fsno">${FS.err?'Google may be busy, or today’s free searches are used up. Try again later.':'Move the map or try another word.'}</small>`}</div>${FS.busy||FS.typed?'':`<button class="btn s w fsre" data-act="fsQ" data-v="${esc(FS.q)}">Search this part of the map</button>`}`}</div>`; }
+function fsSize(h){ if(!FS) return; FS.h=h; const c=document.querySelector('.fsc'); if(!c) return; c.style.height=''; c.dataset.h=h; setTimeout(mapFit,360); }
+(function(){ let c=null,y0=0,h0=0,dy=0,t0=0; const end=()=>{ if(!c) return; const e=c, v=dy/(Date.now()-t0+1), d=dy; c=null; e.classList.remove('drag'); if(!FS) return; const up=d<-34||v<-.4, dn=d>34||v>.4; if(dn&&FS.h===0){ ACT.fsOff(); return; } fsSize(up?Math.min(2,FS.h+(d<-260?2:1)):dn?Math.max(0,FS.h-(d>260?2:1)):FS.h); };
+  document.addEventListener('touchstart',e=>{ const m=e.target.closest&&e.target.closest('.fsc'); if(!m||e.touches.length>1||e.target.closest('.fsx,.fsb')||!e.target.closest('.mch,.fst')) return; c=m; y0=e.touches[0].clientY; h0=m.offsetHeight; dy=0; t0=Date.now(); m.classList.add('drag'); },{passive:true});
+  onTouch('touchmove',e=>{ if(!c) return; dy=e.touches[0].clientY-y0; if(e.cancelable) e.preventDefault(); c.style.height=Math.max(64,Math.min(innerHeight*.8,h0-dy))+'px'; },{passive:false});
+  onTouch('touchend',end); onTouch('touchcancel',end); })();
+/* ---- search on the map: your own shops as you type, all of Google when you ask ---- */
+function msTop(){ return MSO?`<form class="msf" id="msF">${ICON.search}<input id="msI" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="${gOn()?'A shop, market or street':'Search your shops'}" aria-label="Search the map"><button type="button" data-act="msOff" aria-label="Close search">×</button></form>`:`<button class="mapfab mss" data-act="msOn" aria-label="Search the map">${ICON.search}</button>`; }
+function msList(q){ const o=document.getElementById('msR'); if(!o) return; q=q.trim(); const w=q.toLowerCase(); if(!q){ o.innerHTML=''; return; }
+  const a=D.clients.filter(c=>(c['Shop name']+' '+(c['Area']||'')+' '+(c['Contact person']||'')).toLowerCase().includes(w)).slice(0,5);
+  o.innerHTML=a.map(c=>`<button data-act="msGo" data-n="${esc(c['Shop name'])}">${AV('c',c['Shop name'],'')}<span class="grow"><b>${esc(c['Shop name'])}</b><small>${esc(c['Area']||'')}${geoOf(c)?'':(c['Area']?' · ':'')+'not on the map yet'}</small></span><em class="mono">${num(c['Balance'])>0?rs(c['Balance']):''}</em></button>`).join('')+(gOn()?`<button class="msg" data-act="msWeb"><i>${ICON.search}</i><span class="grow"><b>Search Google for “${esc(q)}”</b></span></button>`:a.length?'':'<small>No shop with that name</small>'); }
+document.addEventListener('input',e=>{ if(e.target.id==='msI') msList(e.target.value); });
+document.addEventListener('submit',e=>{ if(e.target.id!=='msF') return; e.preventDefault(); msSend(); });
+function msSend(){ const i=document.getElementById('msI'), q=i?i.value.trim():''; if(!q) return; i.blur(); if(gOn()&&GM){ RT=null; rtClear(); fsRun(q,1); } else { const b=document.querySelector('#msR button'); if(b) b.click(); } }
+/* ---- Street View ---- */
+async function svOpen(n){ const g=geoN(n); if(!g) return; if(!gKey()||GMBAD){ window.open(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${g[0]},${g[1]}`,'_blank','noopener'); return; }
+  SHEET={kind:'sv'}; openSheet(esc(n),`<div class="svb" id="svb"><small>Looking for a street photo…</small></div>`,`<button class="btn s" data-act="closeSheet">Close</button><a class="btn p w" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${g[0]},${g[1]}">Open in Google Maps</a>`);
+  const no=t=>{ const b=$('#svb'); if(b) b.classList.add('no'), b.innerHTML=`<div class="svn">${ICON.pin}<b>${t}</b><small>You can add your own shop photo as the cover instead.</small></div>`; };
+  try{ await gmLoad(); const {StreetViewService}=await google.maps.importLibrary('streetView'); const r=await new StreetViewService().getPanorama({location:{lat:g[0],lng:g[1]},radius:150}); const b=$('#svb'); if(!b) return; const at=r.data.location.latLng, y=Math.sin((g[1]-at.lng())*Math.PI/180)*Math.cos(g[0]*Math.PI/180), x=Math.cos(at.lat()*Math.PI/180)*Math.sin(g[0]*Math.PI/180)-Math.sin(at.lat()*Math.PI/180)*Math.cos(g[0]*Math.PI/180)*Math.cos((g[1]-at.lng())*Math.PI/180);
+    /* Google's own window: the free key does not cover street photos, and asking with it switches the whole map off */
+    b.innerHTML=`<iframe title="Street View" allow="fullscreen" src="https://www.google.com/maps?layer=c&panoid=${encodeURIComponent(r.data.location.pano)}&cbll=${at.lat()},${at.lng()}&cbp=11,${Math.round((Math.atan2(y,x)*180/Math.PI+360)%360)},0,0,0&output=svembed"></iframe><span class="svd">${fkm(gdist(g,[at.lat(),at.lng()]))} from the shop</span>`; }catch(x){ no(/ZERO|No results/i.test(String(x&&(x.code||x.message)))?'No street photo near this shop':'Street View is not available right now'); } }
+/* ---- a visit notices when you arrive ---- */
+let RTW=null;
+function rtWatch(){ const on=RT&&!RT.dir&&VIEW==='map'&&navigator.geolocation; if(!on){ if(RTW!=null){ navigator.geolocation.clearWatch(RTW); RTW=null; } return; } if(RTW!=null) return;
+  RTW=navigator.geolocation.watchPosition(p=>{ if(!RT||RT.dir||VIEW!=='map'){ rtWatch(); return; } MYPOS=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)]; if(gOn()){ if(GM) gmMe(); } else if(LMAP) lmMe(MYPOS); const g=geoN(RT.n[RT.i]); if(g&&RT.at!==RT.i&&p.coords.accuracy<150&&gdist(MYPOS,g)<.1) rtArrive(); },()=>{},{enableHighAccuracy:true,maximumAge:10000}); }
+function rtArrive(){ if(!RT||RT.dir) return; RT.at=RT.i; visMark(RT.n[RT.i]); buzz('pull'); render(true); }
+function arrCard(){ const n=RT.n[RT.i], c=cliN(n), ph=c['Phone'], last=RT.i>=RT.n.length-1, o=ordersOf(n).filter(x=>x['Status']!=='Cancelled').sort(byDateDesc('Order date'))[0], od=num(c['Overdue']);
+  return `<div class="mapcard rtc arrc"><button class="mcx" data-act="rtEnd" aria-label="End">×</button><div class="mctop" data-act="openClient" data-id="${esc(c['Client ID'])}">${AV('c',n,'')}<div class="grow" style="min-width:0"><small class="rtk">${ICON.check} You are at stop ${RT.i+1} of ${RT.n.length}</small><b>${esc(n)}</b></div></div>
+   <div class="mcs"><div><small>Owes</small><b class="mono">${rs(c['Balance'])}</b></div><div><small>Overdue</small><b class="mono ${od>0?'badc':''}">${rs(od)}</b></div><div><small>Last order</small><b>${o?fd(o['Order date']):'None yet'}</b></div></div>
+   <div class="mcbtn"><button class="btn p" data-act="newColl" data-client="${esc(n)}">Record collection</button>${ph?`<a class="btn s ib" href="tel:${esc(telNum(ph))}" aria-label="Call">${ICON.phone}</a>`:''}<button class="btn s" data-act="rtNext">${last?'Finish':'Next stop'}</button></div></div>`; }
+/* ---- the shop card: drag it up for everything, down to put it away ---- */
+let MAPX=0;
+function mapCard(){ const c=cliN(MAPSEL); if(!c) return ''; const n=c['Shop name'], ph=c['Phone'], g=geoOf(c), p=payDay(n), od=num(c['Overdue']), lv=lastVisit(c);
+  return `<div class="mapcard mccl ${MAPX?'mup':''}"><button class="mch" data-act="mapUp" aria-label="${MAPX?'Less':'More'}"></button><button class="mcx" data-act="mapClose" aria-label="Close">×</button><div class="mctop">${AV('c',n,'')}<div class="grow" style="min-width:0"><b>${esc(n)}</b><small>${[c['Area'],p&&p.d>=0?'pays '+DOWS[p.d]:'',lv?'visited '+agoD(lv):''].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</small></div><div class="mcbal"><span>${od>0?'Overdue':'Owes'}</span><b class="mono ${od>0?'bad':''}">${rs(od>0?od:c['Balance'])}</b></div></div>
+   <div class="mcbtn"><button class="btn s" data-act="openClient" data-id="${esc(c['Client ID'])}">Open</button>${ph?`<a class="btn s" href="tel:${esc(telNum(ph))}">Call</a>`:''}${g?`<button class="btn p" data-act="rtTo" data-n="${esc(n)}">Directions</button>`:''}</div>
+   ${MAPX?mapMore(c,lv):''}</div>`; }
+function mapMore(c,lv){ const n=c['Shop name'], ph=c['Phone'], k=n.replace(/"/g,''), ev=ordersOf(n).filter(o=>o['Status']!=='Cancelled').map(o=>({d:o['Order date'],o})).concat(collsOf(n).map(x=>({d:x['Date'],x}))).sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,4);
+  return `<div class="mcm"><div class="mcs"><div><small>Owes</small><b class="mono">${rs(c['Balance'])}</b></div><div><small>Credit used</small><b>${Math.round(num(c['Balance'])/limitOf(c)*100)}%</b></div><div><small>Next collection</small><b>${num(c['Balance'])>0&&c['Next collection']?fd(c['Next collection']):'None'}</b></div></div>
+   <div class="mca"><button data-act="newColl" data-client="${esc(n)}"><i>${ICON.coll}</i>Collection</button><button data-act="newOrder" data-client="${esc(n)}"><i>${ICON.box}</i>Order</button>${ph?`<a target="_blank" rel="noopener" data-rem="${esc(c['Client ID'])}" href="${esc(waLink(ph,reminderText(c)))}"><i class="wa">${ICON.wa}</i>Remind</a>`:''}<button data-act="svOpen" data-n="${esc(n)}"><i>${ICON.eye}</i>Street</button><button data-act="visNow" data-n="${esc(n)}"><i class="${lv===D.today?'on':''}">${ICON.check}</i>Visited</button><button data-act="mapPlace" data-n="${esc(n)}"><i>${ICON.pin}</i>Move pin</button></div>
+   <div class="mcl">${ev.map(e=>e.o?`<div data-act="openOrder" data-id="${esc(e.o['Order ID'])}"><span>${fd(e.d)}</span><b>Order, ${pl(num(e.o['Bags'])||linesOf(e.o['Order ID']).reduce((t,l)=>t+num(l['Bags']),0),'bag')}</b><em class="mono">${rs(e.o['Invoice total'])}</em></div>`:`<div data-act="openColl" data-id="${esc(e.x['Collection ID'])}"><span>${fd(e.d)}</span><b>Paid${e.x['Method']?', '+esc(e.x['Method']):''}</b><em class="mono okc">+ ${rs(e.x['Amount'])}</em></div>`).join('')||'<small>Nothing recorded yet</small>'}</div></div>`; }
+(function(){ let y0=0,x0=0,dy=0,c=null,t0=0; const end=()=>{ if(!c) return; const e=c, v=dy/(Date.now()-t0+1); c=null; e.style.transition='transform .32s cubic-bezier(.2,.9,.25,1.1)'; if(!MAPX&&(dy<-46||v<-.45)){ MAPX=1; render(true); return; } if(dy>46||v>.45){ if(MAPX){ MAPX=0; render(true); } else ACT.mapClose(); return; } e.style.transform=''; };
+  document.addEventListener('touchstart',e=>{ const m=e.target.closest&&e.target.closest('.mccl'); if(!m||e.touches.length>1||e.target.closest('.mcbtn,.mcx,.mca,.mcl')) return; if(MAPX&&!e.target.closest('.mch,.mctop')) return; c=m; y0=e.touches[0].clientY; x0=e.touches[0].clientX; dy=0; t0=Date.now(); m.style.animation='none'; m.style.transition='none'; },{passive:true});
+  onTouch('touchmove',e=>{ if(!c) return; dy=e.touches[0].clientY-y0; if(e.cancelable&&Math.abs(dy)>4) e.preventDefault(); const k=!MAPX&&dy<0?-Math.pow(-dy,.8):dy<0?dy*.15:dy; c.style.transform=`translate3d(0,${k}px,0)`; },{passive:false});
+  onTouch('touchend',end); onTouch('touchcancel',end); })();
+const mapPlaceOf=n=>iaShow('Not on the map yet','Put '+n+' on the map now?',[['Later'],['Place it',()=>{ MAPPLACE=n; render(true); }]]);
+function mapMini(off){ const r=roundPick(); return r.length?`<div class="mapcard mcr"><div class="mcrr"><div class="mgs">${r.slice(0,3).map(c=>AV('c',c['Shop name'],'')).join('')}</div><div class="grow"><b>Today’s round</b><small>${pl(Math.min(RPMAX,r.length),'shop')} · ${rs(r.slice(0,RPMAX).reduce((t,c)=>t+(num(c['Overdue'])||num(c['Balance'])),0))}</small></div><button class="btn p" data-act="roundGo">Start</button></div>${off.length?`<button class="mcro" data-act="mapList">${ICON.pin}${pl(off.length,'shop')} not on the map yet<span>Place</span></button>`:''}</div>`
+  :off.length?`<div class="mapcard mcmini"><div class="grow"><b>${off.length} not on the map yet</b><small>Place them once, and they stay put</small></div><button class="btn s" data-act="mapList">Place</button></div>`:''; }
+Object.assign(ACT,{ roundGo:()=>roundGo(), rtHere:()=>rtArrive(), svOpen:e=>svOpen(e.dataset.n), mapUp:()=>{ MAPX=MAPX?0:1; render(true); }, visNow:e=>{ visMark(e.dataset.n); render(true); toast(e.dataset.n+' visited today'); },
+  fsOpen:()=>{ if(!gOn()||!GM) return toast('Choose Google Maps in the layers button first'); RT=null; rtClear(); fsRun(FSQ[0]); }, fsOff:()=>{ const c=document.querySelector('.fsc'), go=()=>{ FS=null; render(true); }; if(!c||calm()) return go(); c.classList.add('out'); setTimeout(go,220); }, fsQ:e=>fsRun(e.dataset.v), fsAt:e=>fsPick(+e.dataset.i), fsAll:()=>{ FS.sel=-1; render(true); }, fsH:()=>fsSize(FS.h===1?2:1),
+  msOn:()=>{ MSO=true; render(true); const i=document.getElementById('msI'); if(i) i.focus({preventScroll:true}); }, msOff:()=>{ MSO=false; render(true); }, msWeb:()=>msSend(),
+  msGo:e=>{ const n=e.dataset.n, c=cliN(n); MSO=false; FS=null; if(!geoOf(c)){ render(true); return mapPlaceOf(n); } if(RT){ RT=null; rtClear(); rtKeep(); } MAPF='all'; MAPSEL=n; render(true); mapGo(geoOf(c),Math.max(mapZ(),15)); },
+  fsSave:async e=>{ const p=FS&&FS.r[+e.dataset.i]; if(!p) return; await busy(e,async()=>{ if(!p.nationalPhoneNumber) try{ await p.fetchFields({fields:['nationalPhoneNumber']}); }catch(x){} dfOpen('',{client:String(p.displayName||''),phone:String(p.nationalPhoneNumber||'').replace(/[^\d+]/g,''),note:String(p.formattedAddress||'')+'\nhttps://maps.google.com/?q='+p.location.lat().toFixed(5)+','+p.location.lng().toFixed(5)}); }); toast('Saved in Draft orders'); },
+  mArea:e=>{ UIP.marea=e.dataset.v; saveUI(); e.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e)); mapPins(); areaDraw(); }, mFade:e=>{ UIP.mfade=UIP.mfade===0?1:0; e.classList.toggle('on',UIP.mfade!==0); saveUI(); mapPins(); } });
+</script>
